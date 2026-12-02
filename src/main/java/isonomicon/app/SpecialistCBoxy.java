@@ -38,7 +38,7 @@ public class SpecialistCBoxy extends ApplicationAdapter {
     public static final int SCREEN_HEIGHT = 512;//720;
     public static final boolean TURNTABLE = true;
     public static final boolean PNG = true;
-    public static final boolean GIF = false;
+    public static final boolean GIF = true;
     public static final boolean CUBES = false;
 
     private BoxyRenderer renderer;
@@ -140,7 +140,7 @@ public class SpecialistCBoxy extends ApplicationAdapter {
         if(GIF) {
             gif = new AnimatedGif();
             gif.setDitherAlgorithm(AppConfig.DITHER);
-            gif.palette = new QualityPalette();
+            gif.palette = new QualityPalette(new Pixmap(Gdx.files.local("assets/palettes/c/yam4mod.png")));
             gif.setDitherStrength(AppConfig.STRENGTH);
         }
         Gdx.files.local("out/vox").mkdirs();
