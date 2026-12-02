@@ -415,32 +415,33 @@ public class BoxyRenderer {
         VoxMaterial m;
         final int step = 1 << shrink;
 
-        int fullShadow = SHADOW_INDEX << 24 | 128 << 16 | 255;
+        if(shadows) {
+            int fullShadow = SHADOW_INDEX << 24 | 128 << 16 | 255;
 //        Region fringeShadow = blobShadow.current.copy().fringe();
 //        shadowPixmap.setColor(fullShadow);
-        for (vx = 0; vx < size + (2 << shrink); vx++) {
-            for (vy = 0; vy < size + (2 << shrink); vy++) {
-                if (blobShadow.current.contains(vx, vy)) {
-                    ox = vx - hsp - (1 << shrink);
-                    oy = vy - hsp - (1 << shrink);
-                    oz = 0;
-                    tx = ox * x_x + oy * y_x + oz * z_x + size;
-                    ty = ox * x_y + oy * y_y + oz * z_y + size;
+            for (vx = 0; vx < size + (2 << shrink); vx++) {
+                for (vy = 0; vy < size + (2 << shrink); vy++) {
+                    if (blobShadow.current.contains(vx, vy)) {
+                        ox = vx - hsp - (1 << shrink);
+                        oy = vy - hsp - (1 << shrink);
+                        oz = 0;
+                        tx = ox * x_x + oy * y_x + oz * z_x + size;
+                        ty = ox * x_y + oy * y_y + oz * z_y + size;
 
-                    final int
-                            xx = (int) (0.5f + Math.max(0, (size + ty - tx) * distortHXY + 1)),
-                            yy = (int) (0.5f + Math.max(0, (size * ((distortVXY) * 3) - distortVXY * (tx + ty)) + 1));
+                        final int
+                                xx = (int) (0.5f + Math.max(0, (size + ty - tx) * distortHXY + 1)),
+                                yy = (int) (0.5f + Math.max(0, (size * ((distortVXY) * 3) - distortVXY * (tx + ty)) + 1));
 
-                    for (int px = (xx >> shrink), ix = -3; ix <= 3; ix++) {
-                        for (int py = (yy >> shrink), iy = -3; iy <= 3; iy++) {
-                            if(ix * ix + iy * iy > 10) continue;
-                            shadowPixmap.drawPixel(px + ix, py + iy, fullShadow);
+                        for (int px = (xx >> shrink), ix = -3; ix <= 3; ix++) {
+                            for (int py = (yy >> shrink), iy = -3; iy <= 3; iy++) {
+                                if (ix * ix + iy * iy > 10) continue;
+                                shadowPixmap.drawPixel(px + ix, py + iy, fullShadow);
+                            }
                         }
                     }
                 }
             }
         }
-
         for (int sx = 0; sx <= xSize; sx++) {
             for (int sy = 0; sy <= ySize; sy++) {
                 if((v = voxels[sx][sy]) != -1) {

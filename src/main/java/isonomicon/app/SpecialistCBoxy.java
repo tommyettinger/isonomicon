@@ -39,7 +39,7 @@ public class SpecialistCBoxy extends ApplicationAdapter {
     public static final boolean TURNTABLE = true;
     public static final boolean PNG = true;
     public static final boolean GIF = false;
-    public static final boolean CUBES = true;
+    public static final boolean CUBES = false;
 
     private BoxyRenderer renderer;
     private VoxModel voxels;
@@ -53,7 +53,7 @@ public class SpecialistCBoxy extends ApplicationAdapter {
         VoxIOExtended.GENERAL = true;
         VoxIOExtended.SCALE = true;
         VoxIOExtended.SOAK = false;
-        Tools3D.SHADOWS = true;
+        Tools3D.SHADOWS = !CUBES;
         BoxyRenderer.SHADOW_INDEX = (byte) 2;
         BoxyRenderer.shrink = 2;
 
