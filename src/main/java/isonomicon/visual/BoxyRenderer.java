@@ -415,10 +415,9 @@ public class BoxyRenderer {
         VoxMaterial m;
         final int step = 1 << shrink;
 
-        int deepShadow = SHADOW_INDEX << 24 | 128 << 16;
-        int weakShadow = SHADOW_INDEX << 24 | 128 << 16 | 255;
+        int fullShadow = SHADOW_INDEX << 24 | 128 << 16 | 255;
 //        Region fringeShadow = blobShadow.current.copy().fringe();
-//        shadowPixmap.setColor(weakShadow);
+//        shadowPixmap.setColor(fullShadow);
         for (vx = 0; vx < size + (2 << shrink); vx++) {
             for (vy = 0; vy < size + (2 << shrink); vy++) {
                 if (blobShadow.current.contains(vx, vy)) {
@@ -435,33 +434,12 @@ public class BoxyRenderer {
                     for (int px = (xx >> shrink), ix = -3; ix <= 3; ix++) {
                         for (int py = (yy >> shrink), iy = -3; iy <= 3; iy++) {
                             if(ix * ix + iy * iy > 10) continue;
-//                            int alpha = shadowPixmap.getPixel(px, py) & 0xFF;
-//                            alpha = Math.max(alpha, Math.min(64, (int)(RoughMath.expRougher(-0.125f * (ix * ix + iy * iy)) * 64)));
-                            shadowPixmap.drawPixel(px + ix, py + iy, weakShadow);
+                            shadowPixmap.drawPixel(px + ix, py + iy, fullShadow);
                         }
                     }
-//                    shadowPixmap.fillCircle((xx >> shrink), (yy >> shrink), 4);
                 }
             }
         }
-//        shadowPixmap.setColor(deepShadow);
-//        for (vx = 0; vx < size + (2 << shrink); vx++) {
-//            for (vy = 0; vy < size + (2 << shrink); vy++) {
-//                if (blobShadow.current.contains(vx, vy)) {
-//                    ox = vx - hsp - 2;
-//                    oy = vy - hsp - 2;
-//                    oz = 0;
-//                    tx = ox * x_x + oy * y_x + oz * z_x + size;
-//                    ty = ox * x_y + oy * y_y + oz * z_y + size;
-//
-//                    final int
-//                            xx = (int) (0.5f + Math.max(0, (size + ty - tx) * distortHXY + 1)),
-//                            yy = (int) (0.5f + Math.max(0, (size * ((distortVXY) * 3) - distortVXY * (tx + ty)) + 1));
-//
-//                    shadowPixmap.fillCircle((xx >> shrink), (yy >> shrink), 1);
-//                }
-//            }
-//        }
 
         for (int sx = 0; sx <= xSize; sx++) {
             for (int sy = 0; sy <= ySize; sy++) {
