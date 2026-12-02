@@ -17,6 +17,7 @@ import com.badlogic.gdx.utils.GdxRuntimeException;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.TimeUtils;
 import com.github.tommyettinger.anim8.AnimatedGif;
+import com.github.tommyettinger.anim8.Dithered;
 import com.github.tommyettinger.anim8.FastPNG;
 import com.github.tommyettinger.anim8.QualityPalette;
 import isonomicon.io.LittleEndianDataInputStream;
@@ -55,7 +56,7 @@ public class SpecialistCBoxy extends ApplicationAdapter {
         VoxIOExtended.SOAK = false;
         Tools3D.SHADOWS = !CUBES;
         BoxyRenderer.SHADOW_INDEX = (byte) 2;
-        BoxyRenderer.shrink = 2;
+        BoxyRenderer.shrink = 1;
 
 //        if(args != null && args.length > 0)
 //            inputs = args;
@@ -139,8 +140,10 @@ public class SpecialistCBoxy extends ApplicationAdapter {
 //        png8 = new PNG8();
         if(GIF) {
             gif = new AnimatedGif();
-            gif.setDitherAlgorithm(AppConfig.DITHER);
+            gif.setDitherAlgorithm(Dithered.DitherAlgorithm.WREN);
+//            gif.setDitherAlgorithm(AppConfig.DITHER);
             gif.palette = new QualityPalette(new Pixmap(Gdx.files.local("assets/palettes/c/yam4mod.png")));
+//            gif.setDitherStrength(1f);
             gif.setDitherStrength(AppConfig.STRENGTH);
         }
         Gdx.files.local("out/vox").mkdirs();
