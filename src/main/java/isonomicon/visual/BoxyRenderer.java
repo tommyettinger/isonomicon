@@ -37,7 +37,7 @@ public class BoxyRenderer {
     public static int distortHXY = 2, distortVXY = 1, distortVZ = 2; // ground truth for isometric
     public static boolean CORNER_OUTLINES = true;
     public static int outline = 4;
-    public static final float fidget = 0f;
+    public static final float fidget = 0.5f;
 //    public static final float fidget = distortVZ == 2 ? 0.5f : 0f;
 
     public final Stuff[] stuffs;
