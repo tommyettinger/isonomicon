@@ -54,7 +54,7 @@ public class SpecialistCBoxy extends ApplicationAdapter {
         VoxIOExtended.GENERAL = true;
         VoxIOExtended.SCALE = true;
         VoxIOExtended.SOAK = false;
-        Tools3D.SHADOWS = !CUBES;
+        Tools3D.SHADOWS = false;
         BoxyRenderer.SHADOW_INDEX = (byte) 2;
         BoxyRenderer.shrink = 1;
 
@@ -174,7 +174,8 @@ public class SpecialistCBoxy extends ApplicationAdapter {
                     renderer.drawModelSimple(voxels, i * 0.25f, 0f, 0f, f, 0, 0, 0);
                     if(PNG) {
                         png.write(Gdx.files.local("out/c/boxy/special_lab/" + name + '/' + name + "_angle" + i + "_" + f + ".png"), renderer.palettePixmap);
-                        png.write(Gdx.files.local("out/c/boxy/special_lab/" + name + '/' + name + "_shadow_angle" + i + "_" + f + ".png"), renderer.shadowPixmap);
+                        if(Tools3D.SHADOWS)
+                            png.write(Gdx.files.local("out/c/boxy/special_lab/" + name + '/' + name + "_shadow_angle" + i + "_" + f + ".png"), renderer.shadowPixmap);
                     }
                     renderer.shadowPixmap.drawPixmap(renderer.palettePixmap, 0, 0);
                     t.draw(renderer.shadowPixmap, 0, 0);
