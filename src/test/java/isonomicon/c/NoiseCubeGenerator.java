@@ -29,6 +29,7 @@ public class NoiseCubeGenerator extends ApplicationAdapter {
                             "Nick",
                             "Ridge",
                             "Valley",
+                            "Internal"
                     },
                     new IntIntToIntBiFunction[]{
                             (x, y) -> CUBE_SIZE,
@@ -37,6 +38,7 @@ public class NoiseCubeGenerator extends ApplicationAdapter {
                             Math::max,
                             (x, y) -> CUBE_SIZE - Math.abs(x - y),
                             (x, y) -> Math.abs(x - y),
+                            (x, y) -> CUBE_SIZE,
                     });
 
     @Override
@@ -44,31 +46,32 @@ public class NoiseCubeGenerator extends ApplicationAdapter {
         byte[][][] data = new byte[SIZE][SIZE][SIZE];
         for (Map.Entry<String, IntIntToIntBiFunction> e : SHAPES.entrySet()) {
 
-            fillRock(data, Hasher.hashBulk64(121L, e.getKey()), e.getValue());
+            fillRock(data, Hasher.hashBulk64(121L, e.getKey()), e.getValue(), e.getKey());
             VoxIOExtended.writeVOX("specialized/c/cubes/" + "Rock_" + e.getKey() + ".vox", data, Coloring.YAM4, null);
             ArrayTools.fill(data, (byte) 0);
-            fillRockMossTop(data, Hasher.hashBulk64(1211L, e.getKey()), e.getValue());
+            fillRockMossTop(data, Hasher.hashBulk64(1211L, e.getKey()), e.getValue(), e.getKey());
             VoxIOExtended.writeVOX("specialized/c/cubes/" + "Rock_Moss_" + e.getKey() + ".vox", data, Coloring.YAM4, null);
             ArrayTools.fill(data, (byte) 0);
-            fillRockLichenTop(data, Hasher.hashBulk64(1212L, e.getKey()), e.getValue());
+            fillRockLichenTop(data, Hasher.hashBulk64(1212L, e.getKey()), e.getValue(), e.getKey());
             VoxIOExtended.writeVOX("specialized/c/cubes/" + "Rock_Lichen_" + e.getKey() + ".vox", data, Coloring.YAM4, null);
             ArrayTools.fill(data, (byte) 0);
-            fillSand(data, Hasher.hashBulk64(122L, e.getKey()), e.getValue());
+            fillSand(data, Hasher.hashBulk64(122L, e.getKey()), e.getValue(), e.getKey());
             VoxIOExtended.writeVOX("specialized/c/cubes/" + "Sand_" + e.getKey() + ".vox", data, Coloring.YAM4, null);
             ArrayTools.fill(data, (byte) 0);
-            fillEarth(data, Hasher.hashBulk64(123L, e.getKey()), e.getValue());
+            fillEarth(data, Hasher.hashBulk64(123L, e.getKey()), e.getValue(), e.getKey());
             VoxIOExtended.writeVOX("specialized/c/cubes/" + "Earth_" + e.getKey() + ".vox", data, Coloring.YAM4, null);
             ArrayTools.fill(data, (byte) 0);
-            fillEarthGrassTop(data, Hasher.hashBulk64(1231L, e.getKey()), e.getValue());
+            fillEarthGrassTop(data, Hasher.hashBulk64(1231L, e.getKey()), e.getValue(), e.getKey());
             VoxIOExtended.writeVOX("specialized/c/cubes/" + "Earth_Grass_" + e.getKey() + ".vox", data, Coloring.YAM4, null);
             ArrayTools.fill(data, (byte) 0);
-            fillDry(data, Hasher.hashBulk64(124L, e.getKey()), e.getValue());
+            fillDry(data, Hasher.hashBulk64(124L, e.getKey()), e.getValue(), e.getKey());
             VoxIOExtended.writeVOX("specialized/c/cubes/" + "Dry_" + e.getKey() + ".vox", data, Coloring.YAM4, null);
             ArrayTools.fill(data, (byte) 0);
-            fillDryGrassTop(data, Hasher.hashBulk64(1241L, e.getKey()), e.getValue());
+            fillDryGrassTop(data, Hasher.hashBulk64(1241L, e.getKey()), e.getValue(), e.getKey());
             VoxIOExtended.writeVOX("specialized/c/cubes/" + "Dry_Grass_" + e.getKey() + ".vox", data, Coloring.YAM4, null);
             ArrayTools.fill(data, (byte) 0);
 
+            /*
             INoise base;
             base = new CellularNoise(Hasher.hashBulk64(1234L, e.getKey()), CellularNoise.NoiseType.DISTANCE);
             fillGradient(data, base, e.getValue());
@@ -90,26 +93,12 @@ public class NoiseCubeGenerator extends ApplicationAdapter {
             fillGradient(data, base, e.getValue());
             VoxIOExtended.writeVOX("specialized/c/test/" + "Gradient_" + e.getKey() + "_" + INoise.Serializer.serialize(base) + ".vox", data, Coloring.YAM4, null);
             ArrayTools.fill(data, (byte) 0);
+             */
         }
         Gdx.app.exit();
     }
 
-    public void fillEarth(byte[][][] data, long seed, IntIntToIntBiFunction topFinder){
-        INoise noise = new NoiseWrapper(new CellularNoise(seed, CellularNoise.NoiseType.DISTANCE), 0.15f, NoiseWrapper.RIDGED_MULTI, 1);
-        for (int x = 0; x < CUBE_SIZE; x++) {
-            for (int y = 0; y < CUBE_SIZE; y++) {
-                int top = topFinder.applyAsInt(x, y);
-                for (int z = 0; z < top; z++) {
-                    float n = noise.getNoise(x, y, z);
-                    data[x + OFFSET][y + OFFSET][z] = (byte)(n > 0.9f ? 35 : n > 0.1f ? 19 : 18);
-                }
-                float n = noise.getNoise(x, y, top);
-                data[x + OFFSET][y + OFFSET][top] = (byte)(n > 0.9f ? 35 : n > 0.1f ? 0 : 18);
-            }
-        }
-    }
-
-    public void fillEarthGrassTop(byte[][][] data, long seed, IntIntToIntBiFunction topFinder) {
+    public void fillEarth(byte[][][] data, long seed, IntIntToIntBiFunction topFinder, String shape){
         INoise noise = new NoiseWrapper(new CellularNoise(seed, CellularNoise.NoiseType.DISTANCE), 0.15f, NoiseWrapper.RIDGED_MULTI, 1);
         for (int x = 0; x < CUBE_SIZE; x++) {
             for (int y = 0; y < CUBE_SIZE; y++) {
@@ -118,20 +107,39 @@ public class NoiseCubeGenerator extends ApplicationAdapter {
                     float n = noise.getNoise(x, y, z);
                     data[x + OFFSET][y + OFFSET][z] = (byte) (n > 0.9f ? 35 : n > 0.1f ? 19 : 18);
                 }
-                int rn = BlueNoise.getSeeded(x, y, (int) seed);
-                int bn = (rn + 10) / 40;
-                for (int z = 0; z < 2; z++) {
-                    data[x + OFFSET][y + OFFSET][top + z] = 17;
+                if (!"Internal".equals(shape)) {
+                    float n = noise.getNoise(x, y, top);
+                    data[x + OFFSET][y + OFFSET][top] = (byte) (n > 0.9f ? 35 : n > 0.1f ? 0 : 18);
                 }
-                for (int z = Math.min(0, bn); z <= Math.max(0, bn); z++) {
-                    data[x + OFFSET][y + OFFSET][top + 2 + z] = (byte)((rn & 7) < 2 ? 95 : 96);
+            }
+        }
+    }
+
+    public void fillEarthGrassTop(byte[][][] data, long seed, IntIntToIntBiFunction topFinder, String shape) {
+        INoise noise = new NoiseWrapper(new CellularNoise(seed, CellularNoise.NoiseType.DISTANCE), 0.15f, NoiseWrapper.RIDGED_MULTI, 1);
+        for (int x = 0; x < CUBE_SIZE; x++) {
+            for (int y = 0; y < CUBE_SIZE; y++) {
+                int top = topFinder.applyAsInt(x, y);
+                for (int z = 0; z < top; z++) {
+                    float n = noise.getNoise(x, y, z);
+                    data[x + OFFSET][y + OFFSET][z] = (byte) (n > 0.9f ? 35 : n > 0.1f ? 19 : 18);
+                }
+                if(!"Internal".equals(shape)) {
+                    int rn = BlueNoise.getSeeded(x, y, (int) seed);
+                    int bn = (rn + 10) / 40;
+                    for (int z = 0; z < 2; z++) {
+                        data[x + OFFSET][y + OFFSET][top + z] = 17;
+                    }
+                    for (int z = Math.min(0, bn); z <= Math.max(0, bn); z++) {
+                        data[x + OFFSET][y + OFFSET][top + 2 + z] = (byte) ((rn & 7) < 2 ? 95 : 96);
+                    }
                 }
             }
         }
     }
 
 
-    public void fillDry(byte[][][] data, long seed, IntIntToIntBiFunction topFinder) {
+    public void fillDry(byte[][][] data, long seed, IntIntToIntBiFunction topFinder, String shape) {
         INoise noise = new NoiseWrapper(new CellularNoise(seed, CellularNoise.NoiseType.DISTANCE), 0.19f, NoiseWrapper.RIDGED_MULTI, 1);
         for (int x = 0; x < CUBE_SIZE; x++) {
             for (int y = 0; y < CUBE_SIZE; y++) {
@@ -140,14 +148,16 @@ public class NoiseCubeGenerator extends ApplicationAdapter {
                     float n = noise.getNoise(x, y, z);
                     data[x + OFFSET][y + OFFSET][z] = (byte) (n > 0.9f ? 35 : n > 0.1f ? 19 : 18);
                 }
-                int rn = BlueNoise.getSeeded(x, y, (int) seed);
-                float n = noise.getNoise(x, y, top);
-                data[x + OFFSET][y + OFFSET][top] = (byte)(n > 0.9f ? 35 : n > -0.1f ? 0 : ((rn & 15) < 5 ? 20 : 18));
+                if (!"Internal".equals(shape)) {
+                    int rn = BlueNoise.getSeeded(x, y, (int) seed);
+                    float n = noise.getNoise(x, y, top);
+                    data[x + OFFSET][y + OFFSET][top] = (byte) (n > 0.9f ? 35 : n > -0.1f ? 0 : ((rn & 15) < 5 ? 20 : 18));
+                }
             }
         }
     }
 
-    public void fillDryGrassTop(byte[][][] data, long seed, IntIntToIntBiFunction topFinder) {
+    public void fillDryGrassTop(byte[][][] data, long seed, IntIntToIntBiFunction topFinder, String shape) {
         INoise noise = new NoiseWrapper(new CellularNoise(seed, CellularNoise.NoiseType.DISTANCE), 0.19f, NoiseWrapper.RIDGED_MULTI, 1);
         for (int x = 0; x < CUBE_SIZE; x++) {
             for (int y = 0; y < CUBE_SIZE; y++) {
@@ -156,19 +166,21 @@ public class NoiseCubeGenerator extends ApplicationAdapter {
                     float n = noise.getNoise(x, y, z);
                     data[x + OFFSET][y + OFFSET][z] = (byte) (n > 0.9f ? 35 : n > 0.1f ? 19 : 18);
                 }
-                int rn = BlueNoise.getSeeded(x, y, (int) seed);
-                int bn = (rn & 3) == 3 ? 0 : (rn + 10) / 40;
-                for (int z = 0; z < 2; z++) {
-                    data[x + OFFSET][y + OFFSET][top + z] = (byte)((rn & 15 + z) < 5 ? 20 : 18);
-                }
-                for (int z = Math.min(0, bn); z <= Math.max(0, bn); z++) {
-                    data[x + OFFSET][y + OFFSET][top + 2 + z] = (byte)((rn & 3) == 3 ? ((rn & 15) < 5 ? 20 : 18) : (rn & 3) + 148);
+                if(!"Internal".equals(shape)) {
+                    int rn = BlueNoise.getSeeded(x, y, (int) seed);
+                    int bn = (rn & 3) == 3 ? 0 : (rn + 10) / 40;
+                    for (int z = 0; z < 2; z++) {
+                        data[x + OFFSET][y + OFFSET][top + z] = (byte) ((rn & 15 + z) < 5 ? 20 : 18);
+                    }
+                    for (int z = Math.min(0, bn); z <= Math.max(0, bn); z++) {
+                        data[x + OFFSET][y + OFFSET][top + 2 + z] = (byte) ((rn & 3) == 3 ? ((rn & 15) < 5 ? 20 : 18) : (rn & 3) + 148);
+                    }
                 }
             }
         }
     }
 
-    public void fillSand(byte[][][] data, long seed, IntIntToIntBiFunction topFinder) {
+    public void fillSand(byte[][][] data, long seed, IntIntToIntBiFunction topFinder, String shape) {
         INoise noise = new NoiseWrapper(new FoamNoise(seed), 0.14f, NoiseWrapper.RIDGED_MULTI, 1);
         for (int x = 0; x < CUBE_SIZE; x++) {
             for (int y = 0; y < CUBE_SIZE; y++) {
@@ -176,14 +188,16 @@ public class NoiseCubeGenerator extends ApplicationAdapter {
                 for (int z = 0; z < top; z++) {
                     data[x + OFFSET][y + OFFSET][z] = 20;
                 }
-                float n = noise.getNoise(x, y);
-                data[x + OFFSET][y + OFFSET][top] = (byte)(n < 0.85f ? 20 : 0);
-                data[x + OFFSET][y + OFFSET][top + 1] = (byte)(n < 0.7f ? 20 : 0);
+                if (!"Internal".equals(shape)) {
+                    float n = noise.getNoise(x, y);
+                    data[x + OFFSET][y + OFFSET][top] = (byte) (n < 0.85f ? 20 : 0);
+                    data[x + OFFSET][y + OFFSET][top + 1] = (byte) (n < 0.7f ? 20 : 0);
+                }
             }
         }
     }
 
-    public void fillRock(byte[][][] data, long seed, IntIntToIntBiFunction topFinder) {
+    public void fillRock(byte[][][] data, long seed, IntIntToIntBiFunction topFinder, String shape) {
         INoise noise = new NoiseWrapper(new CellularNoise(seed, CellularNoise.NoiseType.DISTANCE), 0.14f, NoiseWrapper.RIDGED_MULTI, 1);
         final float threshold = 0.04f;
         for (int x = 1; x < CUBE_SIZE - 1; x++) {
@@ -223,18 +237,20 @@ public class NoiseCubeGenerator extends ApplicationAdapter {
             }
         }
 
-        for (int x = 0; x < CUBE_SIZE; x++) {
-            for (int y = 0; y < CUBE_SIZE; y++) {
-                int top = topFinder.applyAsInt(x, y);
-                float n = noise.getNoiseWithSeed(x, y, seed+4);
-                data[x + OFFSET][y + OFFSET][top] = (byte)(n > threshold ? 0 : 32);
-                data[x + OFFSET][y + OFFSET][top+1] = (byte)(n > threshold - 0.1f ? 0 : 32);
-                data[x + OFFSET][y + OFFSET][top+2] = (byte)(n > threshold - 0.2f ? 0 : 32);
+        if(!"Internal".equals(shape)) {
+            for (int x = 0; x < CUBE_SIZE; x++) {
+                for (int y = 0; y < CUBE_SIZE; y++) {
+                    int top = topFinder.applyAsInt(x, y);
+                    float n = noise.getNoiseWithSeed(x, y, seed + 4);
+                    data[x + OFFSET][y + OFFSET][top] = (byte) (n > threshold ? 0 : 32);
+                    data[x + OFFSET][y + OFFSET][top + 1] = (byte) (n > threshold - 0.1f ? 0 : 32);
+                    data[x + OFFSET][y + OFFSET][top + 2] = (byte) (n > threshold - 0.2f ? 0 : 32);
+                }
             }
         }
     }
 
-    public void fillRockMossTop(byte[][][] data, long seed, IntIntToIntBiFunction topFinder) {
+    public void fillRockMossTop(byte[][][] data, long seed, IntIntToIntBiFunction topFinder, String shape) {
         INoise cracks = new NoiseWrapper(new CellularNoise(seed, CellularNoise.NoiseType.DISTANCE), 0.14f, NoiseWrapper.RIDGED_MULTI, 1);
         INoise moss = new NoiseWrapper(new PerlueNoise(~seed), 0.1f, NoiseWrapper.FBM, 1);
         final float threshold = 0.04f;
@@ -275,23 +291,26 @@ public class NoiseCubeGenerator extends ApplicationAdapter {
             }
         }
 
-        for (int x = 0; x < CUBE_SIZE; x++) {
-            for (int y = 0; y < CUBE_SIZE; y++) {
-                int top = topFinder.applyAsInt(x, y);
-                float n = cracks.getNoiseWithSeed(x, y, seed+4);
-                // stuff 32 is raw stone
-                data[x + OFFSET][y + OFFSET][top] = (byte)(n > threshold ? 0 : 32);
-                data[x + OFFSET][y + OFFSET][top+1] = (byte)(n > threshold - 0.1f ? 0 : 32);
-                boolean t = n > threshold - 0.2f;
-                data[x + OFFSET][y + OFFSET][top+2] = (byte)(t ? 0 : 32);
-                if(!t && Math.sqrt(moss.getNoise(x, y) * 0.5f + 0.5f) > (Math.max(Math.abs(x + 0.5f - CUBE_SIZE * 0.5f), Math.abs(y + 0.5f - CUBE_SIZE * 0.5f)) + 0.6f) / (CUBE_SIZE * 0.5f)){
-                    data[x + OFFSET][y + OFFSET][top+3] = 94; // stuff 94 is moss
+        if(!"Internal".equals(shape)) {
+            for (int x = 0; x < CUBE_SIZE; x++) {
+                for (int y = 0; y < CUBE_SIZE; y++) {
+                    int top = topFinder.applyAsInt(x, y);
+                    float n = cracks.getNoiseWithSeed(x, y, seed + 4);
+                    // stuff 32 is raw stone
+                    data[x + OFFSET][y + OFFSET][top] = (byte) (n > threshold ? 0 : 32);
+                    data[x + OFFSET][y + OFFSET][top + 1] = (byte) (n > threshold - 0.1f ? 0 : 32);
+                    boolean t = n > threshold - 0.2f;
+                    data[x + OFFSET][y + OFFSET][top + 2] = (byte) (t ? 0 : 32);
+                    if (!t && Math.sqrt(moss.getNoise(x, y) * 0.5f + 0.5f) > (Math.max(Math.abs(x + 0.5f - CUBE_SIZE * 0.5f), Math.abs(y + 0.5f - CUBE_SIZE * 0.5f)) + 0.6f) / (CUBE_SIZE * 0.5f)) {
+                        data[x + OFFSET][y + OFFSET][top + 3] = 94; // stuff 94 is moss
+                    }
                 }
             }
         }
     }
 
-    public void fillRockLichenTop(byte[][][] data, long seed, IntIntToIntBiFunction topFinder) {
+
+    public void fillRockLichenTop(byte[][][] data, long seed, IntIntToIntBiFunction topFinder, String shape) {
         INoise cracks = new NoiseWrapper(new CellularNoise(seed, CellularNoise.NoiseType.DISTANCE), 0.14f, NoiseWrapper.RIDGED_MULTI, 1);
         INoise lichen = new NoiseWrapper(new PerlueNoise(~seed), 0.19f, NoiseWrapper.FBM, 3);
         final float threshold = 0.04f;
@@ -332,17 +351,19 @@ public class NoiseCubeGenerator extends ApplicationAdapter {
             }
         }
 
-        for (int x = 0; x < CUBE_SIZE; x++) {
-            for (int y = 0; y < CUBE_SIZE; y++) {
-                int top = topFinder.applyAsInt(x, y);
-                float n = cracks.getNoiseWithSeed(x, y, seed+4);
-                // stuff 32 is raw stone
-                data[x + OFFSET][y + OFFSET][top] = (byte)(n > threshold ? 0 : 32);
-                data[x + OFFSET][y + OFFSET][top+1] = (byte)(n > threshold - 0.1f ? 0 : 32);
-                boolean t = n > threshold - 0.2f;
-                data[x + OFFSET][y + OFFSET][top+2] = (byte)(t ? 0 : 32);
-                if(!t && Math.pow(lichen.getNoise(x, y) * 0.7f + 0.4f, 0.9f) > (Math.max(Math.abs(x + 0.5f - CUBE_SIZE * 0.5f), Math.abs(y + 0.5f - CUBE_SIZE * 0.5f)) + 0.6f) / (CUBE_SIZE * 0.5f)){
-                    data[x + OFFSET][y + OFFSET][top+2] = (byte) (150 + (BlueNoise.getSeeded(x, y, (int)seed) >> 31)); // stuff 150 is dried plant high
+        if(!"Internal".equals(shape)) {
+            for (int x = 0; x < CUBE_SIZE; x++) {
+                for (int y = 0; y < CUBE_SIZE; y++) {
+                    int top = topFinder.applyAsInt(x, y);
+                    float n = cracks.getNoiseWithSeed(x, y, seed + 4);
+                    // stuff 32 is raw stone
+                    data[x + OFFSET][y + OFFSET][top] = (byte) (n > threshold ? 0 : 32);
+                    data[x + OFFSET][y + OFFSET][top + 1] = (byte) (n > threshold - 0.1f ? 0 : 32);
+                    boolean t = n > threshold - 0.2f;
+                    data[x + OFFSET][y + OFFSET][top + 2] = (byte) (t ? 0 : 32);
+                    if (!t && Math.pow(lichen.getNoise(x, y) * 0.7f + 0.4f, 0.9f) > (Math.max(Math.abs(x + 0.5f - CUBE_SIZE * 0.5f), Math.abs(y + 0.5f - CUBE_SIZE * 0.5f)) + 0.6f) / (CUBE_SIZE * 0.5f)) {
+                        data[x + OFFSET][y + OFFSET][top + 2] = (byte) (150 + (BlueNoise.getSeeded(x, y, (int) seed) >> 31)); // stuff 150 is dried plant high
+                    }
                 }
             }
         }
