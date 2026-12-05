@@ -40,7 +40,7 @@ public class SpecialistCBoxy extends ApplicationAdapter {
     public static final boolean TURNTABLE = true;
     public static final boolean PNG = true;
     public static final boolean GIF = true;
-    public static final boolean CUBES = false;
+    public static final boolean CUBES = true;
 
     private BoxyRenderer renderer;
     private VoxModel voxels;
