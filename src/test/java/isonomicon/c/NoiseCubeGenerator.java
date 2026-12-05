@@ -33,10 +33,10 @@ public class NoiseCubeGenerator extends ApplicationAdapter {
                     new IntIntToIntBiFunction[]{
                             (x, y) -> CUBE_SIZE,
                             (x, y) -> x,
-                            Math::min,
-                            Math::max,
-                            (x, y) -> CUBE_SIZE - Math.abs(x - y),
-                            (x, y) -> Math.abs(x - y),
+                            (x, y) -> (int)(-0.5f * ((float)Math.sqrt((x - y) * (x - y) + 4) - x - y)), //Math::min,
+                            (x, y) -> (int)(0.5f * ((float)Math.sqrt((x - y) * (x - y) + 4) + x + y)), //Math::max,
+                            (x, y) -> (int)(CUBE_SIZE - Math.sqrt((x - y) * (x - y) + 2)),//(x, y) -> CUBE_SIZE - Math.abs(x - y),
+                            (x, y) -> (int)Math.sqrt((x - y) * (x - y) + 2),//(x, y) -> Math.abs(x - y),
                     });
 
     @Override
