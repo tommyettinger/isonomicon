@@ -100,22 +100,25 @@ public class NoiseCubeGenerator extends ApplicationAdapter {
         INoise noise = new NoiseWrapper(new CellularNoise(seed, CellularNoise.NoiseType.DISTANCE), 0.15f, NoiseWrapper.RIDGED_MULTI, 1);
         for (int x = 0; x < CUBE_SIZE; x++) {
             for (int y = 0; y < CUBE_SIZE; y++) {
-                int top = Math.max(0, topFinder.applyAsInt(x, y) - 1);
+                int top = (topFinder.applyAsInt(x, y) - 1);
                 for (int z = 0; z < top; z++) {
                     float n = noise.getNoise(x, y, z);
                     data[x + OFFSET][y + OFFSET][z] = (byte) (n > 0.9f ? 35 : n > 0.1f ? 19 : 18);
                 }
-                float n = noise.getNoise(x, y, top);
-                data[x + OFFSET][y + OFFSET][top] = (byte) (n > 0.9f ? 35 : n > 0.1f ? 0 : 18);
+                if (top >= 0 && top < CUBE_SIZE) {
+                    float n = noise.getNoise(x, y, top);
+                    data[x + OFFSET][y + OFFSET][top] = (byte) (n > 0.9f ? 35 : n > 0.1f ? 0 : 18);
+                }
             }
         }
+
     }
 
     public void fillEarthGrassTop(byte[][][] data, long seed, IntIntToIntBiFunction topFinder, String shape) {
         INoise noise = new NoiseWrapper(new CellularNoise(seed, CellularNoise.NoiseType.DISTANCE), 0.15f, NoiseWrapper.RIDGED_MULTI, 1);
         for (int x = 0; x < CUBE_SIZE; x++) {
             for (int y = 0; y < CUBE_SIZE; y++) {
-                int top = Math.max(0, topFinder.applyAsInt(x, y) - 5);
+                int top = (topFinder.applyAsInt(x, y) - 5);
                 for (int z = 0; z < top; z++) {
                     float n = noise.getNoise(x, y, z);
                     data[x + OFFSET][y + OFFSET][z] = (byte) (n > 0.9f ? 35 : n > 0.1f ? 19 : 18);
@@ -139,14 +142,16 @@ public class NoiseCubeGenerator extends ApplicationAdapter {
         INoise noise = new NoiseWrapper(new CellularNoise(seed, CellularNoise.NoiseType.DISTANCE), 0.19f, NoiseWrapper.RIDGED_MULTI, 1);
         for (int x = 0; x < CUBE_SIZE; x++) {
             for (int y = 0; y < CUBE_SIZE; y++) {
-                int top = Math.max(0, topFinder.applyAsInt(x, y) - 1);
+                int top = (topFinder.applyAsInt(x, y) - 1);
                 for (int z = 0; z < top; z++) {
                     float n = noise.getNoise(x, y, z);
                     data[x + OFFSET][y + OFFSET][z] = (byte) (n > 0.9f ? 35 : n > 0.1f ? 19 : 18);
                 }
-                int rn = BlueNoise.getSeeded(x, y, (int) seed);
-                float n = noise.getNoise(x, y, top);
-                data[x + OFFSET][y + OFFSET][top] = (byte) (n > 0.9f ? 35 : n > -0.1f ? 0 : ((rn & 15) < 5 ? 20 : 18));
+                if (top >= 0 && top < CUBE_SIZE) {
+                    int rn = BlueNoise.getSeeded(x, y, (int) seed);
+                    float n = noise.getNoise(x, y, top);
+                    data[x + OFFSET][y + OFFSET][top] = (byte) (n > 0.9f ? 35 : n > -0.1f ? 0 : ((rn & 15) < 5 ? 20 : 18));
+                }
             }
         }
     }
@@ -155,7 +160,7 @@ public class NoiseCubeGenerator extends ApplicationAdapter {
         INoise noise = new NoiseWrapper(new CellularNoise(seed, CellularNoise.NoiseType.DISTANCE), 0.19f, NoiseWrapper.RIDGED_MULTI, 1);
         for (int x = 0; x < CUBE_SIZE; x++) {
             for (int y = 0; y < CUBE_SIZE; y++) {
-                int top = Math.max(0, topFinder.applyAsInt(x, y) - 5);
+                int top = (topFinder.applyAsInt(x, y) - 5);
                 for (int z = 0; z < top; z++) {
                     float n = noise.getNoise(x, y, z);
                     data[x + OFFSET][y + OFFSET][z] = (byte) (n > 0.9f ? 35 : n > 0.1f ? 19 : 18);
@@ -178,13 +183,15 @@ public class NoiseCubeGenerator extends ApplicationAdapter {
         INoise noise = new NoiseWrapper(new FoamNoise(seed), 0.14f, NoiseWrapper.RIDGED_MULTI, 1);
         for (int x = 0; x < CUBE_SIZE; x++) {
             for (int y = 0; y < CUBE_SIZE; y++) {
-                int top = Math.max(0, topFinder.applyAsInt(x, y) - 2);
+                int top = (topFinder.applyAsInt(x, y) - 2);
                 for (int z = 0; z < top; z++) {
                     data[x + OFFSET][y + OFFSET][z] = 20;
                 }
                 float n = noise.getNoise(x, y);
-                data[x + OFFSET][y + OFFSET][top] = (byte) (n < 0.85f ? 20 : 0);
-                data[x + OFFSET][y + OFFSET][top + 1] = (byte) (n < 0.7f ? 20 : 0);
+                if(top >= 0 && top < CUBE_SIZE)
+                    data[x + OFFSET][y + OFFSET][top] = (byte) (n < 0.85f ? 20 : 0);
+                if(top + 1 >= 0 && top + 1 < CUBE_SIZE)
+                    data[x + OFFSET][y + OFFSET][top + 1] = (byte) (n < 0.7f ? 20 : 0);
             }
         }
     }
@@ -194,7 +201,7 @@ public class NoiseCubeGenerator extends ApplicationAdapter {
         final float threshold = 0.04f;
         for (int x = 1; x < CUBE_SIZE - 1; x++) {
             for (int y = 1; y < CUBE_SIZE - 1; y++) {
-                int top = Math.max(0, topFinder.applyAsInt(x, y) - 3);
+                int top = (topFinder.applyAsInt(x, y) - 3);
                 for (int z = 0; z < top; z++) {
                     data[x + OFFSET][y + OFFSET][z] = 32;
                 }
@@ -230,11 +237,14 @@ public class NoiseCubeGenerator extends ApplicationAdapter {
         }
         for (int x = 0; x < CUBE_SIZE; x++) {
             for (int y = 0; y < CUBE_SIZE; y++) {
-                int top = Math.max(0, topFinder.applyAsInt(x, y) - 3);
+                int top = (topFinder.applyAsInt(x, y) - 3);
                 float n = noise.getNoiseWithSeed(x, y, seed + 4);
-                data[x + OFFSET][y + OFFSET][top] = (byte) (n > threshold ? 0 : 32);
-                data[x + OFFSET][y + OFFSET][top + 1] = (byte) (n > threshold - 0.1f ? 0 : 32);
-                data[x + OFFSET][y + OFFSET][top + 2] = (byte) (n > threshold - 0.2f ? 0 : 32);
+                if(top >= 0 && top < CUBE_SIZE)
+                    data[x + OFFSET][y + OFFSET][top] = (byte) (n > threshold ? 0 : 32);
+                if(top + 1 >= 0 && top + 1 < CUBE_SIZE)
+                    data[x + OFFSET][y + OFFSET][top + 1] = (byte) (n > threshold - 0.1f ? 0 : 32);
+                if(top + 2 >= 0 && top + 2 < CUBE_SIZE)
+                    data[x + OFFSET][y + OFFSET][top + 2] = (byte) (n > threshold - 0.2f ? 0 : 32);
             }
         }
     }
@@ -246,7 +256,7 @@ public class NoiseCubeGenerator extends ApplicationAdapter {
         final float threshold = 0.04f;
         for (int x = 1; x < CUBE_SIZE - 1; x++) {
             for (int y = 1; y < CUBE_SIZE - 1; y++) {
-                int top = Math.max(0, topFinder.applyAsInt(x, y) - 4);
+                int top = (topFinder.applyAsInt(x, y) - 4);
                 for (int z = 0; z < top; z++) {
                     data[x + OFFSET][y + OFFSET][z] = 32;
                 }
@@ -283,15 +293,19 @@ public class NoiseCubeGenerator extends ApplicationAdapter {
 
         for (int x = 0; x < CUBE_SIZE; x++) {
             for (int y = 0; y < CUBE_SIZE; y++) {
-                int top = Math.max(0, topFinder.applyAsInt(x, y) - 4);
+                int top = (topFinder.applyAsInt(x, y) - 4);
                 float n = cracks.getNoiseWithSeed(x, y, seed + 4);
                 // stuff 32 is raw stone
-                data[x + OFFSET][y + OFFSET][top    ] = (byte) (n > threshold ? 0 : 32);
-                data[x + OFFSET][y + OFFSET][top + 1] = (byte) (n > threshold - 0.1f ? 0 : 32);
+                if(top >= 0 && top < CUBE_SIZE)
+                    data[x + OFFSET][y + OFFSET][top    ] = (byte) (n > threshold ? 0 : 32);
+                if(top + 1 >= 0 && top + 1 < CUBE_SIZE)
+                    data[x + OFFSET][y + OFFSET][top + 1] = (byte) (n > threshold - 0.1f ? 0 : 32);
                 boolean t = n > threshold - 0.2f;
-                data[x + OFFSET][y + OFFSET][top + 2] = (byte) (t ? 0 : 32);
-                if (!t && Math.sqrt(moss.getNoise(x, y) * 0.5f + 0.5f) > (Math.max(Math.abs(x + 0.5f - CUBE_SIZE * 0.5f), Math.abs(y + 0.5f - CUBE_SIZE * 0.5f)) + 0.6f) / (CUBE_SIZE * 0.5f)) {
-                    data[x + OFFSET][y + OFFSET][top + 3] = 94; // stuff 94 is moss
+                if(top + 2 >= 0 && top + 2 < CUBE_SIZE)
+                    data[x + OFFSET][y + OFFSET][top + 2] = (byte) (t ? 0 : 32);
+                if(top + 3 >= 0 && top + 3 < CUBE_SIZE)
+                    if (!t && Math.sqrt(moss.getNoise(x, y) * 0.5f + 0.5f) > (Math.max(Math.abs(x + 0.5f - CUBE_SIZE * 0.5f), Math.abs(y + 0.5f - CUBE_SIZE * 0.5f)) + 0.6f) / (CUBE_SIZE * 0.5f)) {
+                        data[x + OFFSET][y + OFFSET][top + 3] = 94; // stuff 94 is moss
                 }
             }
         }
@@ -304,7 +318,7 @@ public class NoiseCubeGenerator extends ApplicationAdapter {
         final float threshold = 0.04f;
         for (int x = 1; x < CUBE_SIZE - 1; x++) {
             for (int y = 1; y < CUBE_SIZE - 1; y++) {
-                int top = Math.max(0, topFinder.applyAsInt(x, y) - 3);
+                int top = (topFinder.applyAsInt(x, y) - 3);
                 for (int z = 0; z < top; z++) {
                     data[x + OFFSET][y + OFFSET][z] = 32;
                 }
@@ -341,19 +355,22 @@ public class NoiseCubeGenerator extends ApplicationAdapter {
 
         for (int x = 0; x < CUBE_SIZE; x++) {
             for (int y = 0; y < CUBE_SIZE; y++) {
-                int top = Math.max(0, topFinder.applyAsInt(x, y) - 3);
+                int top = (topFinder.applyAsInt(x, y) - 3);
                 float n = cracks.getNoiseWithSeed(x, y, seed + 4);
                 // stuff 32 is raw stone
-                data[x + OFFSET][y + OFFSET][top    ] = (byte) (n > threshold ? 0 : 32);
-                data[x + OFFSET][y + OFFSET][top + 1] = (byte) (n > threshold - 0.1f ? 0 : 32);
+                if(top >= 0 && top < CUBE_SIZE)
+                    data[x + OFFSET][y + OFFSET][top    ] = (byte) (n > threshold ? 0 : 32);
+                if(top + 1 >= 0 && top + 1 < CUBE_SIZE)
+                    data[x + OFFSET][y + OFFSET][top + 1] = (byte) (n > threshold - 0.1f ? 0 : 32);
                 boolean t = n > threshold - 0.2f;
-                if (t)
-                    data[x + OFFSET][y + OFFSET][top + 2] = (byte) 0;
-                else if (Math.pow(lichen.getNoise(x, y) * 0.7f + 0.4f, 0.9f) > (Math.max(Math.abs(x + 0.5f - CUBE_SIZE * 0.5f), Math.abs(y + 0.5f - CUBE_SIZE * 0.5f)) + 0.6f) / (CUBE_SIZE * 0.5f)) {
-                    data[x + OFFSET][y + OFFSET][top + 2] = (byte) (150 + (BlueNoise.getSeeded(x, y, (int) seed) >> 31)); // stuff 150 is dried plant high
-                } else
-                    data[x + OFFSET][y + OFFSET][top + 2] = (byte) 32;
-
+                if(top + 2 >= 0 && top + 2 < CUBE_SIZE) {
+                    if (t)
+                        data[x + OFFSET][y + OFFSET][top + 2] = (byte) 0;
+                    else if (Math.pow(lichen.getNoise(x, y) * 0.7f + 0.4f, 0.9f) > (Math.max(Math.abs(x + 0.5f - CUBE_SIZE * 0.5f), Math.abs(y + 0.5f - CUBE_SIZE * 0.5f)) + 0.6f) / (CUBE_SIZE * 0.5f)) {
+                        data[x + OFFSET][y + OFFSET][top + 2] = (byte) (150 + (BlueNoise.getSeeded(x, y, (int) seed) >> 31)); // stuff 150 is dried plant high
+                    } else
+                        data[x + OFFSET][y + OFFSET][top + 2] = (byte) 32;
+                }
             }
         }
     }
