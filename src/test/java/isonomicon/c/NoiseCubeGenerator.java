@@ -100,15 +100,13 @@ public class NoiseCubeGenerator extends ApplicationAdapter {
         INoise noise = new NoiseWrapper(new CellularNoise(seed, CellularNoise.NoiseType.DISTANCE), 0.15f, NoiseWrapper.RIDGED_MULTI, 1);
         for (int x = 0; x < CUBE_SIZE; x++) {
             for (int y = 0; y < CUBE_SIZE; y++) {
-                int top = topFinder.applyAsInt(x, y);
+                int top = Math.max(0, topFinder.applyAsInt(x, y) - 1);
                 for (int z = 0; z < top; z++) {
                     float n = noise.getNoise(x, y, z);
                     data[x + OFFSET][y + OFFSET][z] = (byte) (n > 0.9f ? 35 : n > 0.1f ? 19 : 18);
                 }
-                if (!"Internal".equals(shape)) {
-                    float n = noise.getNoise(x, y, top);
-                    data[x + OFFSET][y + OFFSET][top] = (byte) (n > 0.9f ? 35 : n > 0.1f ? 0 : 18);
-                }
+                float n = noise.getNoise(x, y, top);
+                data[x + OFFSET][y + OFFSET][top] = (byte) (n > 0.9f ? 35 : n > 0.1f ? 0 : 18);
             }
         }
     }
@@ -117,20 +115,20 @@ public class NoiseCubeGenerator extends ApplicationAdapter {
         INoise noise = new NoiseWrapper(new CellularNoise(seed, CellularNoise.NoiseType.DISTANCE), 0.15f, NoiseWrapper.RIDGED_MULTI, 1);
         for (int x = 0; x < CUBE_SIZE; x++) {
             for (int y = 0; y < CUBE_SIZE; y++) {
-                int top = topFinder.applyAsInt(x, y);
+                int top = Math.max(0, topFinder.applyAsInt(x, y) - 5);
                 for (int z = 0; z < top; z++) {
                     float n = noise.getNoise(x, y, z);
                     data[x + OFFSET][y + OFFSET][z] = (byte) (n > 0.9f ? 35 : n > 0.1f ? 19 : 18);
                 }
-                if(!"Internal".equals(shape)) {
-                    int rn = BlueNoise.getSeeded(x, y, (int) seed);
-                    int bn = (rn + 10) / 40;
-                    for (int z = 0; z < 2; z++) {
+                int rn = BlueNoise.getSeeded(x, y, (int) seed);
+                int bn = (rn + 10) / 40; // min is -2, max is 3
+                for (int z = 0; z < 2; z++) {
+                    if(top + z >= 0 && top + z < CUBE_SIZE)
                         data[x + OFFSET][y + OFFSET][top + z] = 17;
-                    }
-                    for (int z = Math.min(0, bn); z <= Math.max(0, bn); z++) {
+                }
+                for (int z = Math.min(0, bn); z <= Math.max(0, bn); z++) {
+                    if(top + 2 + z >= 0 && top + 2 + z < CUBE_SIZE)
                         data[x + OFFSET][y + OFFSET][top + 2 + z] = (byte) ((rn & 7) < 2 ? 95 : 96);
-                    }
                 }
             }
         }
@@ -141,16 +139,14 @@ public class NoiseCubeGenerator extends ApplicationAdapter {
         INoise noise = new NoiseWrapper(new CellularNoise(seed, CellularNoise.NoiseType.DISTANCE), 0.19f, NoiseWrapper.RIDGED_MULTI, 1);
         for (int x = 0; x < CUBE_SIZE; x++) {
             for (int y = 0; y < CUBE_SIZE; y++) {
-                int top = topFinder.applyAsInt(x, y);
+                int top = Math.max(0, topFinder.applyAsInt(x, y) - 1);
                 for (int z = 0; z < top; z++) {
                     float n = noise.getNoise(x, y, z);
                     data[x + OFFSET][y + OFFSET][z] = (byte) (n > 0.9f ? 35 : n > 0.1f ? 19 : 18);
                 }
-                if (!"Internal".equals(shape)) {
-                    int rn = BlueNoise.getSeeded(x, y, (int) seed);
-                    float n = noise.getNoise(x, y, top);
-                    data[x + OFFSET][y + OFFSET][top] = (byte) (n > 0.9f ? 35 : n > -0.1f ? 0 : ((rn & 15) < 5 ? 20 : 18));
-                }
+                int rn = BlueNoise.getSeeded(x, y, (int) seed);
+                float n = noise.getNoise(x, y, top);
+                data[x + OFFSET][y + OFFSET][top] = (byte) (n > 0.9f ? 35 : n > -0.1f ? 0 : ((rn & 15) < 5 ? 20 : 18));
             }
         }
     }
@@ -159,20 +155,20 @@ public class NoiseCubeGenerator extends ApplicationAdapter {
         INoise noise = new NoiseWrapper(new CellularNoise(seed, CellularNoise.NoiseType.DISTANCE), 0.19f, NoiseWrapper.RIDGED_MULTI, 1);
         for (int x = 0; x < CUBE_SIZE; x++) {
             for (int y = 0; y < CUBE_SIZE; y++) {
-                int top = topFinder.applyAsInt(x, y);
+                int top = Math.max(0, topFinder.applyAsInt(x, y) - 5);
                 for (int z = 0; z < top; z++) {
                     float n = noise.getNoise(x, y, z);
                     data[x + OFFSET][y + OFFSET][z] = (byte) (n > 0.9f ? 35 : n > 0.1f ? 19 : 18);
                 }
-                if(!"Internal".equals(shape)) {
-                    int rn = BlueNoise.getSeeded(x, y, (int) seed);
-                    int bn = (rn & 3) == 3 ? 0 : (rn + 10) / 40;
-                    for (int z = 0; z < 2; z++) {
+                int rn = BlueNoise.getSeeded(x, y, (int) seed);
+                int bn = (rn & 3) == 3 ? 0 : (rn + 10) / 40; // min is -2, max is 3
+                for (int z = 0; z < 2; z++) {
+                    if(top + z >= 0 && top + z < CUBE_SIZE)
                         data[x + OFFSET][y + OFFSET][top + z] = (byte) ((rn & 15 + z) < 5 ? 20 : 18);
-                    }
-                    for (int z = Math.min(0, bn); z <= Math.max(0, bn); z++) {
+                }
+                for (int z = Math.min(0, bn); z <= Math.max(0, bn); z++) {
+                    if(top + 2 + z >= 0 && top + 2 + z < CUBE_SIZE)
                         data[x + OFFSET][y + OFFSET][top + 2 + z] = (byte) ((rn & 3) == 3 ? ((rn & 15) < 5 ? 20 : 18) : (rn & 3) + 148);
-                    }
                 }
             }
         }
