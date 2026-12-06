@@ -25,4 +25,30 @@ public class Tools3DTest {
         Assert.assertEquals(8, result);
         Assert.assertEquals(8, Tools3D.count(empty, 2));
     }
+
+    @Test
+    public void testKeepMinSizeParts() {
+        byte[][][] separated = new byte[8][8][8];
+        for (int x = 0; x < 2; x++) {
+            for (int y = 0; y < 2; y++) {
+                for (int z = 0; z < 2; z++) {
+                    separated[x][y][z] = 8;
+                }
+            }
+        }
+
+        separated[7][7][7] = 1;
+
+        separated[0][7][6] = 2;
+        separated[0][7][7] = 2;
+
+        Assert.assertEquals(1, Tools3D.count(separated, 1));
+        Assert.assertEquals(2, Tools3D.count(separated, 2));
+        Assert.assertEquals(8, Tools3D.count(separated, 8));
+
+        byte[][][] kept = Tools3D.keepMinSizeParts(separated, 3);
+
+        Assert.assertEquals(8, Tools3D.count(kept));
+        Assert.assertEquals(8, Tools3D.count(kept, 8));
+    }
 }
