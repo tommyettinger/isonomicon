@@ -545,16 +545,6 @@ public class Tools3D {
     {
         final int xs = base.length, ys = base[0].length, zs = base[0][0].length;
         int size = count(base), totalSize = 0;
-        /*
-        for (int x = 0; x < xs; x++) {
-            for (int y = 0; y < ys; y++) {
-                for (int z = 0; z < zs; z++) {
-                    if(base[x][y][z] != 0 && bounds[x][y][z] != 0)
-                        size++;
-                }
-            }
-        }
-        */
 
         byte[][][] nx = deepCopy(base);
         byte t;
