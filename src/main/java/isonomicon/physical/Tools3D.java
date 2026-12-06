@@ -40,6 +40,27 @@ public class Tools3D {
         }
         return target;
     }
+
+
+    /**
+     * Inserts the non-empty cells from {@code voxels} into {@code into}. The two byte 3D arrays must have equal size.
+     * @param voxels the source 3D voxel array; will not be modified
+     * @param into the target 3D voxel array; will receive data from {@code voxels} and be modified in-place
+     */
+    public static void insert(byte[][][] voxels, byte[][][] into) {
+        final int xLimit = voxels.length;
+        final int yLimit = voxels[0].length;
+        final int zLimit = voxels[0][0].length;
+        for (int x = 0; x < xLimit; x++) {
+            for (int y = 0; y < yLimit; y++) {
+                for (int z = 0; z < zLimit; z++) {
+                    if (into[x][y][z] == 0 && voxels[x][y][z] != 0)
+                        into[x][y][z] = voxels[x][y][z];
+                }
+            }
+        }
+    }
+
     public static void fill(byte[][][] array3d, int value) {
         final int depth = array3d.length;
         final int breadth = depth == 0 ? 0 : array3d[0].length;
@@ -540,7 +561,16 @@ public class Tools3D {
             }
         }
     }
-    
+
+    /**
+     * Flood-fills through bounds from non-empty cells in base and copies the flooded cells from bounds into base.
+     * Typically, base contains only a few non-zero voxels. Everything that is contiguous in bounds and has a voxel
+     * that also exists in base will get left in base after this completes.
+     *
+     * @param base only used as effectively a 3D boolean array; values that are 0 won't flood, values that are not 0 will
+     * @param bounds the actual model to fill into base; the bytes in this will be kept where anything could flood-fill out from base
+     * @return the size of the flooded area
+     */
     public static int flood(byte[][][] base, byte[][][] bounds)
     {
         final int xs = base.length, ys = base[0].length, zs = base[0][0].length;
