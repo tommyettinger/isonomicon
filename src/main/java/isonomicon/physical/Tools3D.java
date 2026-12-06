@@ -653,6 +653,46 @@ public class Tools3D {
         return choice;
     }
 
+    /**
+     * Copies all contiguous areas from {@code voxels} of at least the given {@code minSize} (in total voxels) into a
+     * new 3D voxel array and returns it.
+     *
+     * @param voxels a 3D voxel array that will not be modified
+     * @param minSize the minimum number of contiguous voxels required to keep a part
+     * @return a new 3D voxel array containing only contiguous parts from voxels that were at least the minimum size
+     */
+    public static byte[][][] keepMinSizeParts(byte[][][] voxels, int minSize)
+    {
+        final int xs = voxels.length, ys = voxels[0].length, zs = voxels[0][0].length;
+        int fst = firstTight(voxels);
+
+        byte[][][] remaining = deepCopy(voxels), filled = new byte[xs][ys][zs],
+                choice = new byte[xs][ys][zs];
+        while (fst >= 0) {
+            fill(filled, 0);
+            int x = fst / (ys * zs);
+            int y = (fst / zs) % ys;
+            int z = fst % zs;
+            filled[x][y][z] = voxels[x][y][z];
+            int currentSize = flood(filled, remaining);
+            if(currentSize >= minSize)
+            {
+                insert(filled, choice);
+            }
+
+            for (x = 0; x < xs; x++) {
+                for (y = 0; y < ys; y++) {
+                    for (z = 0; z < zs; z++) {
+                        if(filled[x][y][z] != 0)
+                            remaining[x][y][z] = 0;
+                    }
+                }
+            }
+            fst = firstTight(remaining);
+        }
+        return choice;
+    }
+
     public static byte[][][] translateCopy(byte[][][] voxels, int xMove, int yMove, int zMove)
     {
         int xs, ys, zs;
