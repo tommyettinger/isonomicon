@@ -10,6 +10,7 @@ import com.github.tommyettinger.ds.ObjectObjectOrderedMap;
 import com.github.tommyettinger.function.IntIntToIntBiFunction;
 import com.github.yellowstonegames.grid.*;
 import isonomicon.io.extended.VoxIOExtended;
+import isonomicon.physical.Tools3D;
 import isonomicon.visual.Coloring;
 
 import java.util.Map;
@@ -45,28 +46,28 @@ public class NoiseCubeGenerator extends ApplicationAdapter {
         for (Map.Entry<String, IntIntToIntBiFunction> e : SHAPES.entrySet()) {
 
             fillRock(data, Hasher.hashBulk64(121L, e.getKey()), e.getValue(), e.getKey());
-            VoxIOExtended.writeVOX("specialized/c/cubes/" + "Rock_" + e.getKey() + ".vox", data, Coloring.YAM4, null);
+            VoxIOExtended.writeVOX("specialized/c/cubes/" + "Rock_" + e.getKey() + ".vox", Tools3D.keepMinSizeParts(data, CUBE_SIZE * CUBE_SIZE), Coloring.YAM4, null);
             ArrayTools.fill(data, (byte) 0);
             fillRockMossTop(data, Hasher.hashBulk64(1211L, e.getKey()), e.getValue(), e.getKey());
-            VoxIOExtended.writeVOX("specialized/c/cubes/" + "Rock_Moss_" + e.getKey() + ".vox", data, Coloring.YAM4, null);
+            VoxIOExtended.writeVOX("specialized/c/cubes/" + "Rock_Moss_" + e.getKey() + ".vox", Tools3D.keepMinSizeParts(data, CUBE_SIZE * CUBE_SIZE), Coloring.YAM4, null);
             ArrayTools.fill(data, (byte) 0);
             fillRockLichenTop(data, Hasher.hashBulk64(1212L, e.getKey()), e.getValue(), e.getKey());
-            VoxIOExtended.writeVOX("specialized/c/cubes/" + "Rock_Lichen_" + e.getKey() + ".vox", data, Coloring.YAM4, null);
+            VoxIOExtended.writeVOX("specialized/c/cubes/" + "Rock_Lichen_" + e.getKey() + ".vox", Tools3D.keepMinSizeParts(data, CUBE_SIZE * CUBE_SIZE), Coloring.YAM4, null);
             ArrayTools.fill(data, (byte) 0);
             fillSand(data, Hasher.hashBulk64(122L, e.getKey()), e.getValue(), e.getKey());
-            VoxIOExtended.writeVOX("specialized/c/cubes/" + "Sand_" + e.getKey() + ".vox", data, Coloring.YAM4, null);
+            VoxIOExtended.writeVOX("specialized/c/cubes/" + "Sand_" + e.getKey() + ".vox", Tools3D.keepMinSizeParts(data, CUBE_SIZE * CUBE_SIZE), Coloring.YAM4, null);
             ArrayTools.fill(data, (byte) 0);
             fillEarth(data, Hasher.hashBulk64(123L, e.getKey()), e.getValue(), e.getKey());
-            VoxIOExtended.writeVOX("specialized/c/cubes/" + "Earth_" + e.getKey() + ".vox", data, Coloring.YAM4, null);
+            VoxIOExtended.writeVOX("specialized/c/cubes/" + "Earth_" + e.getKey() + ".vox", Tools3D.keepMinSizeParts(data, CUBE_SIZE * CUBE_SIZE), Coloring.YAM4, null);
             ArrayTools.fill(data, (byte) 0);
             fillEarthGrassTop(data, Hasher.hashBulk64(1231L, e.getKey()), e.getValue(), e.getKey());
-            VoxIOExtended.writeVOX("specialized/c/cubes/" + "Earth_Grass_" + e.getKey() + ".vox", data, Coloring.YAM4, null);
+            VoxIOExtended.writeVOX("specialized/c/cubes/" + "Earth_Grass_" + e.getKey() + ".vox", Tools3D.keepMinSizeParts(data, CUBE_SIZE * CUBE_SIZE), Coloring.YAM4, null);
             ArrayTools.fill(data, (byte) 0);
             fillDry(data, Hasher.hashBulk64(124L, e.getKey()), e.getValue(), e.getKey());
-            VoxIOExtended.writeVOX("specialized/c/cubes/" + "Dry_" + e.getKey() + ".vox", data, Coloring.YAM4, null);
+            VoxIOExtended.writeVOX("specialized/c/cubes/" + "Dry_" + e.getKey() + ".vox", Tools3D.keepMinSizeParts(data, CUBE_SIZE * CUBE_SIZE), Coloring.YAM4, null);
             ArrayTools.fill(data, (byte) 0);
             fillDryGrassTop(data, Hasher.hashBulk64(1241L, e.getKey()), e.getValue(), e.getKey());
-            VoxIOExtended.writeVOX("specialized/c/cubes/" + "Dry_Grass_" + e.getKey() + ".vox", data, Coloring.YAM4, null);
+            VoxIOExtended.writeVOX("specialized/c/cubes/" + "Dry_Grass_" + e.getKey() + ".vox", Tools3D.keepMinSizeParts(data, CUBE_SIZE * CUBE_SIZE), Coloring.YAM4, null);
             ArrayTools.fill(data, (byte) 0);
 
             /*
