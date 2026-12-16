@@ -752,107 +752,107 @@ public class Stuff {
     }
 
     public static final IntIntMap REMAP_B_TO_C = IntIntMap.withPrimitive(
-            0,   0, /* transparent */
-            1,  16, /* glossy leather */
-            2,  16, /* matte leather */
-            3,  27, /* rusted metal */
-            4,   7, /* dull metal */
-            5,  10, /* scratched metal */
-            6,  13, /* polished metal */
-            7,  50, /* snow */
-            8, 149, /* sickly leaf */
-            9, 159, /* unripe fruit or bud */
-            10, 202, /* acid */
-            11, 110, /* mold */
-            12, 94, /* moss */
-            13, 96, /* cactus plant */
-            14, 96, /* matte leaf */
-            15, 95, /* glossy leaf */
-            16, -1, /* succulent plant */
-            17, -1, /* gas */
-            18, -1, /* fine scales */
-            19, -1, /* base scales */
-            20, -1, /* accented scales */
-            21, -1, /* deep water */
-            22, -1, /* slow water */
-            23, -1, /* fast water */
-            24, -1, /* wet stone */
-            25, -1, /* ice */
-            26, -1, /* shining mark */
-            27, -1, /* accented mark */
-            28, -1, /* bold mark */
-            29, -1, /* deep mark */
-            30, -1, /* coal */
-            31, -1, /* ore */
-            32, -1, /* raw stone */
-            33, -1, /* worked stone */
-            34, -1, /* chipped stone */
-            35, -1, /* magic crystal */
-            36, -1, /* ectoplasm */
-            37, -1, /* tentacle */
-            38, -1, /* apparition */
-            39, -1, /* drink */
-            40, -1, /* marked cloth */
-            41, -1, /* base cloth */
-            42, -1, /* highlight cloth */
-            43, -1, /* shiny cloth */
-            44, -1, /* sand */
-            45, -1, /* rubble */
-            46, -1, /* dry dirt */
-            47, -1, /* wet dirt or mud */
-            48, -1, /* marked fluff */
-            49, -1, /* base fluff */
-            50, -1, /* highlight fluff */
-            51, -1, /* scar */
-            52, -1, /* base skin */
-            53, -1, /* nose */
-            54, -1, /* freckle */
-            55, -1, /* ears */
-            56, -1, /* overripe fruit or rot */
-            57, -1, /* lips blood gore */
-            58, -1, /* knotted wood */
-            59, -1, /* old wood */
-            60, -1, /* fresh wood */
-            61, -1, /* gold */
-            62, -1, /* ripe fruit or flower */
-            63, -1, /* bone beak claw */
+              0,   0, /* transparent */
+              1,  16, /* glossy leather */
+              2,   3, /* matte leather */
+              3,  27, /* rusted metal */
+              4,   7, /* dull metal */
+              5,  10, /* scratched metal */
+              6,  13, /* polished metal */
+              7,  50, /* snow */
+              8, 149, /* sickly leaf */
+              9, 159, /* unripe fruit or bud */
+             10, 202, /* acid */
+             11, 110, /* mold */
+             12,  94, /* moss */
+             13,  96, /* cactus plant */
+             14,  96, /* matte leaf */
+             15,  95, /* glossy leaf */
+             16, 208, /* succulent plant */
+             17, 204, /* gas */
+             18, 165, /* fine scales */
+             19, 164, /* base scales */
+             20, 180, /* accented scales */
+             21,  51, /* deep water */
+             22,  52, /* slow water */
+             23,  53, /* fast water */
+             24,  62, /* wet stone */
+             25,  60, /* ice */
+             26,  99, /* shining mark */
+             27, 102, /* accented mark */
+             28, 101, /* bold mark */
+             29, 100, /* deep mark */
+             30,   5, /* coal */
+             31,  34, /* ore */
+             32, -1, /* raw stone */
+             33, -1, /* worked stone */
+             34, -1, /* chipped stone */
+             35, -1, /* magic crystal */
+             36, -1, /* ectoplasm */
+             37, -1, /* tentacle */
+             38, -1, /* apparition */
+             39, -1, /* drink */
+             40, -1, /* marked cloth */
+             41, -1, /* base cloth */
+             42, -1, /* highlight cloth */
+             43, -1, /* shiny cloth */
+             44, -1, /* sand */
+             45, -1, /* rubble */
+             46, -1, /* dry dirt */
+             47, -1, /* wet dirt or mud */
+             48, -1, /* marked fluff */
+             49, -1, /* base fluff */
+             50, -1, /* highlight fluff */
+             51, -1, /* scar */
+             52, -1, /* base skin */
+             53, -1, /* nose */
+             54, -1, /* freckle */
+             55, -1, /* ears */
+             56, -1, /* overripe fruit or rot */
+             57, -1, /* lips blood gore */
+             58, -1, /* knotted wood */
+             59, -1, /* old wood */
+             60, -1, /* fresh wood */
+             61, -1, /* gold */
+             62, -1, /* ripe fruit or flower */
+             63, -1, /* bone beak claw */
 
-            64, -1, /* dark glass */
-            65, -1, /* dark eye */
-            66, -1, /* shadow */
-            67, -1, /* smoke */
-            68, -1, /* gray glass */
-            69, -1, /* dead eye */
-            70, -1, /* steam */
-            71, -1, /* light eye */
-            72, -1, /* radioactive glow */
-            73, -1, /* miasma */
-            74, -1, /* rustling leaf */
-            75, -1, /* miasma spawner */
-            76, -1, /* strobe off */
-            77, -1, /* vigor spawner */
-            78, -1, /* green glass */
-            79, -1, /* vigor particle */
-            80, -1, /* strobe on */
-            81, -1, /* constant light */
-            82, -1, /* ice glint */
-            83, -1, /* chill particle */
-            84, -1, /* chill spawner */
-            85, -1, /* splash lowest */
-            86, -1, /* splash rise */
-            87, -1, /* splash highest */
-            88, -1, /* splash curl */
-            89, -1, /* metal glint */
-            90, -1, /* blue glass */
-            91, -1, /* speech particle */
-            92, -1, /* speech spawner */
-            93, -1, /* dread spawner */
-            94, -1, /* dread particle */
-            95, -1, /* stored energy */
-            96, -1, /* shock spawner */
-            97, -1, /* shock particle */
-            98, -1, /* crystal glint */
-            99, -1, /* sludge bubble */
+             64, -1, /* dark glass */
+             65, -1, /* dark eye */
+             66, -1, /* shadow */
+             67, -1, /* smoke */
+             68, -1, /* gray glass */
+             69, -1, /* dead eye */
+             70, -1, /* steam */
+             71, -1, /* light eye */
+             72, -1, /* radioactive glow */
+             73, -1, /* miasma */
+             74, -1, /* rustling leaf */
+             75, -1, /* miasma spawner */
+             76, -1, /* strobe off */
+             77, -1, /* vigor spawner */
+             78, -1, /* green glass */
+             79, -1, /* vigor particle */
+             80, -1, /* strobe on */
+             81, -1, /* constant light */
+             82, -1, /* ice glint */
+             83, -1, /* chill particle */
+             84, -1, /* chill spawner */
+             85, -1, /* splash lowest */
+             86, -1, /* splash rise */
+             87, -1, /* splash highest */
+             88, -1, /* splash curl */
+             89, -1, /* metal glint */
+             90, -1, /* blue glass */
+             91, -1, /* speech particle */
+             92, -1, /* speech spawner */
+             93, -1, /* dread spawner */
+             94, -1, /* dread particle */
+             95, -1, /* stored energy */
+             96, -1, /* shock spawner */
+             97, -1, /* shock particle */
+             98, -1, /* crystal glint */
+             99, -1, /* sludge bubble */
             100, -1, /* purple glass */
             101, -1, /* toxic sludge */
             102, -1, /* void */
