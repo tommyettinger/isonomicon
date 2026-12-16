@@ -882,54 +882,54 @@ public class Stuff {
             126, 143, /* gold glint */
             127, 144, /* fiery spark */
 
-            128, -1, /* vanishing shadow */
-            129, -1, /* matte leather swap 0 */
-            130, -1, /* matte leather swap 1 */
-            131, -1, /* dull metal swap 0 */
-            132, -1, /* dull metal swap 1 */
-            133, -1, /* scratched metal swap 0 */
-            134, -1, /* scratched metal swap 1 */
-            135, -1, /* vanishing flash */
-            136, -1, /* radiation pulse 0 */
-            137, -1, /* radiation pulse 1 */
-            138, -1, /* radiation pulse 2 */
-            139, -1, /* radiation pulse 3 */
-            140, -1, /* flickering light off */
-            141, -1, /* flickering light on */
-            142, -1, /* cycling light 0 */
-            143, -1, /* cycling light 1 */
-            144, -1, /* cycling light 2 */
-            145, -1, /* cycling light 3 */
-            146, -1, /* gleaming metal */
+            128,   8, /* vanishing shadow */
+            129,   3, /* matte leather swap 0 */
+            130,   3, /* matte leather swap 1 */
+            131,  46, /* dull metal swap 0 */
+            132,  47, /* dull metal swap 1 */
+            133,  48, /* scratched metal swap 0 */
+            134,  49, /* scratched metal swap 1 */
+            135, 153, /* vanishing flash */
+            136,  42, /* radiation pulse 0 */
+            137,  43, /* radiation pulse 1 */
+            138,  44, /* radiation pulse 2 */
+            139,  45, /* radiation pulse 3 */
+            140,  40, /* flickering light off */
+            141,  41, /* flickering light on */
+            142,  36, /* cycling light 0 */
+            143,  37, /* cycling light 1 */
+            144,  38, /* cycling light 2 */
+            145,  39, /* cycling light 3 */
+            146,  14, /* gleaming metal */
             147, -1, /* unused 147 */
             148, -1, /* unused 148 */
             149, -1, /* unused 149 */
             150, -1, /* unused 150 */
             151, -1, /* unused 151 */
             152, -1, /* unused 152 */
-            153, -1, /* broken glass */
-            154, -1, /* glowing mark 0 */
-            155, -1, /* glowing mark 1 */
-            156, -1, /* glowing mark 2 */
-            157, -1, /* glowing mark 3 */
+            153,  54, /* broken glass */
+            154, 227, /* glowing mark 0 */
+            155, 228, /* glowing mark 1 */
+            156, 229, /* glowing mark 2 */
+            157, 230, /* glowing mark 3 */
             158, -1, /* unused 158 */
             159, -1, /* unused 159 */
             160, -1, /* unused 160 */
             161, -1, /* unused 161 */
             162, -1, /* unused 162 */
-            163, -1, /* terminal space 0 */
-            164, -1, /* terminal space 1 */
-            165, -1, /* terminal space 2 */
-            166, -1, /* terminal space 3 */
+            163,  66, /* terminal space 0 */
+            164,  67, /* terminal space 1 */
+            165,  68, /* terminal space 2 */
+            166,  69, /* terminal space 3 */
             167, -1, /* unused 167 */
             168, -1, /* unused 168 */
             169, -1, /* unused 169 */
             170, -1, /* unused 170 */
             171, -1, /* unused 171 */
-            172, -1, /* glowing base 0 */
-            173, -1, /* glowing base 1 */
-            174, -1, /* glowing base 2 */
-            175, -1, /* glowing base 3 */
+            172, 245, /* glowing base 0 */
+            173, 246, /* glowing base 1 */
+            174, 247, /* glowing base 2 */
+            175, 248, /* glowing base 3 */
             176, -1, /* unused 176 */
             177, -1, /* unused 177 */
             178, -1, /* unused 178 */
@@ -948,7 +948,7 @@ public class Stuff {
             191, -1, /* unused 191 */
 
             192, -1, /* unused 192 */
-            193, -1, /* head to neck */
+            193, 221, /* head to neck */
             194, -1, /* unused 194 */
             195, -1, /* unused 195 */
             196, -1, /* unused 196 */
@@ -956,16 +956,16 @@ public class Stuff {
             198, -1, /* unused 198 */
             199, -1, /* unused 199 */
             200, -1, /* unused 200 */
-            201, -1, /* primary weapon front */
-            202, -1, /* primary weapon rear */
+            201, 233, /* primary weapon front */
+            202, 234, /* primary weapon rear */
             203, -1, /* unused 203 */
             204, -1, /* unused 204 */
             205, -1, /* unused 205 */
             206, -1, /* unused 206 */
             207, -1, /* unused 207 */
             208, -1, /* unused 208 */
-            209, -1, /* secondary weapon front */
-            210, -1, /* secondary weapon rear */
+            209, 236, /* secondary weapon front */
+            210, 237, /* secondary weapon rear */
             211, -1, /* unused 211 */
             212, -1, /* unused 212 */
             213, -1, /* unused 213 */
@@ -995,7 +995,7 @@ public class Stuff {
             237, -1, /* unused 237 */
             238, -1, /* unused 238 */
             239, -1, /* unused 239 */
-            240, -1, /* floor reserved */
+            240, 240, /* floor reserved */
             241, -1, /* unused 241 */
             242, -1, /* unused 242 */
             243, -1, /* unused 243 */
@@ -1010,7 +1010,7 @@ public class Stuff {
             252, -1, /* unused 252 */
             253, -1, /* unused 253 */
             254, -1, /* unused 254 */
-            255, -1 /* connector sentinel */
+            255, 255 /* connector sentinel */
     );
 
     public static void evolve(byte[][][] model, int frame){
