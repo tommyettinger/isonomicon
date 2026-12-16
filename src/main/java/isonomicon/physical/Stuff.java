@@ -784,22 +784,22 @@ public class Stuff {
              29, 100, /* deep mark */
              30,   5, /* coal */
              31,  34, /* ore */
-             32, -1, /* raw stone */
-             33, -1, /* worked stone */
-             34, -1, /* chipped stone */
-             35, -1, /* magic crystal */
-             36, -1, /* ectoplasm */
-             37, -1, /* tentacle */
-             38, -1, /* apparition */
-             39, -1, /* drink */
-             40, -1, /* marked cloth */
-             41, -1, /* base cloth */
-             42, -1, /* highlight cloth */
-             43, -1, /* shiny cloth */
-             44, -1, /* sand */
-             45, -1, /* rubble */
-             46, -1, /* dry dirt */
-             47, -1, /* wet dirt or mud */
+             32,  32, /* raw stone */
+             33,  33, /* worked stone */
+             34,  35, /* chipped stone */
+             35,  74, /* magic crystal */
+             36, 198, /* ectoplasm */
+             37, 104, /* tentacle */
+             38, 197, /* apparition */
+             39, 139, /* drink */
+             40, 187, /* marked cloth */
+             41, 134, /* base cloth */
+             42, 188, /* highlight cloth */
+             43, 135, /* shiny cloth */
+             44,  20, /* sand */
+             45,  19, /* rubble */
+             46,  18, /* dry dirt */
+             47,  17, /* wet dirt or mud */
              48, -1, /* marked fluff */
              49, -1, /* base fluff */
              50, -1, /* highlight fluff */
