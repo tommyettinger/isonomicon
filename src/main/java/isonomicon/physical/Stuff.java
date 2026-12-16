@@ -817,24 +817,24 @@ public class Stuff {
              62, 158, /* ripe fruit or flower */
              63,  90, /* bone beak claw */
 
-             64, -1, /* dark glass */
-             65, -1, /* dark eye */
-             66, -1, /* shadow */
-             67, -1, /* smoke */
-             68, -1, /* gray glass */
-             69, -1, /* dead eye */
-             70, -1, /* steam */
-             71, -1, /* light eye */
-             72, -1, /* radioactive glow */
-             73, -1, /* miasma */
-             74, -1, /* rustling leaf */
-             75, -1, /* miasma spawner */
-             76, -1, /* strobe off */
-             77, -1, /* vigor spawner */
-             78, -1, /* green glass */
-             79, -1, /* vigor particle */
-             80, -1, /* strobe on */
-             81, -1, /* constant light */
+             64,   6, /* dark glass */
+             65,   4, /* dark eye */
+             66,   2, /* shadow */
+             67,  31, /* smoke */
+             68,  12, /* gray glass */
+             69,  11, /* dead eye */
+             70, 241, /* steam */
+             71,  25, /* light eye */
+             72, 161, /* radioactive glow */
+             73, 235, /* miasma */
+             74,  92, /* rustling leaf */
+             75, 235, /* miasma spawner */
+             76, 160, /* strobe off */
+             77, 166, /* vigor spawner */
+             78, 238, /* green glass */
+             79, 168, /* vigor particle */
+             80, 162, /* strobe on */
+             81, 153, /* constant light */
              82, -1, /* ice glint */
              83, -1, /* chill particle */
              84, -1, /* chill spawner */
