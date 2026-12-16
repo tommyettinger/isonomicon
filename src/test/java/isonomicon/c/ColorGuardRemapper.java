@@ -36,6 +36,9 @@ public class ColorGuardRemapper extends ApplicationAdapter {
                 for(byte[][][] grid : model.grids){
                     Tools3D.remap(grid, Stuff.REMAP_B_TO_C);
                 }
+                // make sure that a connector sentinel is present if it should be.
+                if(model.grids.get(0)[10][10][0] == 0)
+                    model.grids.get(0)[10][10][0] = -1;
                 VoxIOExtended.writeVOX(fh.path(), VoxIOExtended.mergeModelSimple(model, 0, 0, 0, 0), Coloring.YAM4);
             }
         }
