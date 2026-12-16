@@ -835,26 +835,26 @@ public class Stuff {
              79, 168, /* vigor particle */
              80, 162, /* strobe on */
              81, 153, /* constant light */
-             82, -1, /* ice glint */
-             83, -1, /* chill particle */
-             84, -1, /* chill spawner */
-             85, -1, /* splash lowest */
-             86, -1, /* splash rise */
-             87, -1, /* splash highest */
-             88, -1, /* splash curl */
-             89, -1, /* metal glint */
-             90, -1, /* blue glass */
-             91, -1, /* speech particle */
-             92, -1, /* speech spawner */
-             93, -1, /* dread spawner */
-             94, -1, /* dread particle */
-             95, -1, /* stored energy */
-             96, -1, /* shock spawner */
-             97, -1, /* shock particle */
-             98, -1, /* crystal glint */
-             99, -1, /* sludge bubble */
-            100, -1, /* purple glass */
-            101, -1, /* toxic sludge */
+             82, 55, /* ice glint */
+             83, 174, /* chill particle */
+             84, 173, /* chill spawner */
+             85,  56, /* splash lowest */
+             86,  57, /* splash rise */
+             87,  58, /* splash highest */
+             88,  59, /* splash curl */
+             89,  70, /* metal glint */
+             90, 244, /* blue glass */
+             91, 219, /* speech particle */
+             92, 218, /* speech spawner */
+             93, 200, /* dread spawner */
+             94, 199, /* dread particle */
+             95, 207, /* stored energy */
+             96, 107, /* shock spawner */
+             97, 108, /* shock particle */
+             98,  75, /* crystal glint */
+             99, 203, /* sludge bubble */
+            100, 249, /* purple glass */
+            101, 202, /* toxic sludge */
             102, -1, /* void */
             103, -1, /* evil eye */
             104, -1, /* red glass */
