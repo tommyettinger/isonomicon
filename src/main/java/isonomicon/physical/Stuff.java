@@ -1,5 +1,7 @@
 package isonomicon.physical;
 
+import com.github.tommyettinger.ds.IntIntMap;
+import com.github.tommyettinger.ds.IntIntOrderedMap;
 import com.github.tommyettinger.ds.IntObjectMap;
 import com.github.yellowstonegames.core.WeightedTable;
 import com.github.yellowstonegames.grid.LongPointHash;
@@ -748,6 +750,268 @@ public class Stuff {
             MATERIALS_C.put(i, STUFFS_C[i].material);
         }
     }
+
+    public static final IntIntMap REMAP_B_TO_C = IntIntMap.withPrimitive(
+            0,   0, /* transparent */
+            1,  16, /* glossy leather */
+            2,  16, /* matte leather */
+            3,  27, /* rusted metal */
+            4,   7, /* dull metal */
+            5,  10, /* scratched metal */
+            6,  13, /* polished metal */
+            7,  50, /* snow */
+            8, 149, /* sickly leaf */
+            9, 159, /* unripe fruit or bud */
+            10, 202, /* acid */
+            11, 110, /* mold */
+            12, 94, /* moss */
+            13, 96, /* cactus plant */
+            14, 96, /* matte leaf */
+            15, 95, /* glossy leaf */
+            16, -1, /* succulent plant */
+            17, -1, /* gas */
+            18, -1, /* fine scales */
+            19, -1, /* base scales */
+            20, -1, /* accented scales */
+            21, -1, /* deep water */
+            22, -1, /* slow water */
+            23, -1, /* fast water */
+            24, -1, /* wet stone */
+            25, -1, /* ice */
+            26, -1, /* shining mark */
+            27, -1, /* accented mark */
+            28, -1, /* bold mark */
+            29, -1, /* deep mark */
+            30, -1, /* coal */
+            31, -1, /* ore */
+            32, -1, /* raw stone */
+            33, -1, /* worked stone */
+            34, -1, /* chipped stone */
+            35, -1, /* magic crystal */
+            36, -1, /* ectoplasm */
+            37, -1, /* tentacle */
+            38, -1, /* apparition */
+            39, -1, /* drink */
+            40, -1, /* marked cloth */
+            41, -1, /* base cloth */
+            42, -1, /* highlight cloth */
+            43, -1, /* shiny cloth */
+            44, -1, /* sand */
+            45, -1, /* rubble */
+            46, -1, /* dry dirt */
+            47, -1, /* wet dirt or mud */
+            48, -1, /* marked fluff */
+            49, -1, /* base fluff */
+            50, -1, /* highlight fluff */
+            51, -1, /* scar */
+            52, -1, /* base skin */
+            53, -1, /* nose */
+            54, -1, /* freckle */
+            55, -1, /* ears */
+            56, -1, /* overripe fruit or rot */
+            57, -1, /* lips blood gore */
+            58, -1, /* knotted wood */
+            59, -1, /* old wood */
+            60, -1, /* fresh wood */
+            61, -1, /* gold */
+            62, -1, /* ripe fruit or flower */
+            63, -1, /* bone beak claw */
+
+            64, -1, /* dark glass */
+            65, -1, /* dark eye */
+            66, -1, /* shadow */
+            67, -1, /* smoke */
+            68, -1, /* gray glass */
+            69, -1, /* dead eye */
+            70, -1, /* steam */
+            71, -1, /* light eye */
+            72, -1, /* radioactive glow */
+            73, -1, /* miasma */
+            74, -1, /* rustling leaf */
+            75, -1, /* miasma spawner */
+            76, -1, /* strobe off */
+            77, -1, /* vigor spawner */
+            78, -1, /* green glass */
+            79, -1, /* vigor particle */
+            80, -1, /* strobe on */
+            81, -1, /* constant light */
+            82, -1, /* ice glint */
+            83, -1, /* chill particle */
+            84, -1, /* chill spawner */
+            85, -1, /* splash lowest */
+            86, -1, /* splash rise */
+            87, -1, /* splash highest */
+            88, -1, /* splash curl */
+            89, -1, /* metal glint */
+            90, -1, /* blue glass */
+            91, -1, /* speech particle */
+            92, -1, /* speech spawner */
+            93, -1, /* dread spawner */
+            94, -1, /* dread particle */
+            95, -1, /* stored energy */
+            96, -1, /* shock spawner */
+            97, -1, /* shock particle */
+            98, -1, /* crystal glint */
+            99, -1, /* sludge bubble */
+            100, -1, /* purple glass */
+            101, -1, /* toxic sludge */
+            102, -1, /* void */
+            103, -1, /* evil eye */
+            104, -1, /* red glass */
+            105, -1, /* love spawner */
+            106, -1, /* love particle */
+            107, -1, /* flower petals */
+            108, -1, /* clear glass */
+            109, -1, /* sand particle */
+            110, -1, /* sand spawner */
+            111, -1, /* dirt splatter */
+            112, -1, /* lava */
+            113, -1, /* ember */
+            114, -1, /* hot fire */
+            115, -1, /* bright fire */
+            116, -1, /* orange glass */
+            117, -1, /* fluff pieces */
+            118, -1, /* flailing limbs */
+            119, -1, /* ember spawner */
+            120, -1, /* brown glass */
+            121, -1, /* gore splatter */
+            122, -1, /* wood pieces */
+            123, -1, /* stone pieces */
+            124, -1, /* cloth pieces */
+            125, -1, /* yellow glass */
+            126, -1, /* gold glint */
+            127, -1, /* fiery spark */
+
+            128, -1, /* vanishing shadow */
+            129, -1, /* matte leather swap 0 */
+            130, -1, /* matte leather swap 1 */
+            131, -1, /* dull metal swap 0 */
+            132, -1, /* dull metal swap 1 */
+            133, -1, /* scratched metal swap 0 */
+            134, -1, /* scratched metal swap 1 */
+            135, -1, /* vanishing flash */
+            136, -1, /* radiation pulse 0 */
+            137, -1, /* radiation pulse 1 */
+            138, -1, /* radiation pulse 2 */
+            139, -1, /* radiation pulse 3 */
+            140, -1, /* flickering light off */
+            141, -1, /* flickering light on */
+            142, -1, /* cycling light 0 */
+            143, -1, /* cycling light 1 */
+            144, -1, /* cycling light 2 */
+            145, -1, /* cycling light 3 */
+            146, -1, /* gleaming metal */
+            147, -1, /* unused 147 */
+            148, -1, /* unused 148 */
+            149, -1, /* unused 149 */
+            150, -1, /* unused 150 */
+            151, -1, /* unused 151 */
+            152, -1, /* unused 152 */
+            153, -1, /* broken glass */
+            154, -1, /* glowing mark 0 */
+            155, -1, /* glowing mark 1 */
+            156, -1, /* glowing mark 2 */
+            157, -1, /* glowing mark 3 */
+            158, -1, /* unused 158 */
+            159, -1, /* unused 159 */
+            160, -1, /* unused 160 */
+            161, -1, /* unused 161 */
+            162, -1, /* unused 162 */
+            163, -1, /* terminal space 0 */
+            164, -1, /* terminal space 1 */
+            165, -1, /* terminal space 2 */
+            166, -1, /* terminal space 3 */
+            167, -1, /* unused 167 */
+            168, -1, /* unused 168 */
+            169, -1, /* unused 169 */
+            170, -1, /* unused 170 */
+            171, -1, /* unused 171 */
+            172, -1, /* glowing base 0 */
+            173, -1, /* glowing base 1 */
+            174, -1, /* glowing base 2 */
+            175, -1, /* glowing base 3 */
+            176, -1, /* unused 176 */
+            177, -1, /* unused 177 */
+            178, -1, /* unused 178 */
+            179, -1, /* unused 179 */
+            180, -1, /* unused 180 */
+            181, -1, /* unused 181 */
+            182, -1, /* unused 182 */
+            183, -1, /* unused 183 */
+            184, -1, /* unused 184 */
+            185, -1, /* unused 185 */
+            186, -1, /* unused 186 */
+            187, -1, /* unused 187 */
+            188, -1, /* unused 188 */
+            189, -1, /* unused 189 */
+            190, -1, /* unused 190 */
+            191, -1, /* unused 191 */
+
+            192, -1, /* unused 192 */
+            193, -1, /* head to neck */
+            194, -1, /* unused 194 */
+            195, -1, /* unused 195 */
+            196, -1, /* unused 196 */
+            197, -1, /* unused 197 */
+            198, -1, /* unused 198 */
+            199, -1, /* unused 199 */
+            200, -1, /* unused 200 */
+            201, -1, /* primary weapon front */
+            202, -1, /* primary weapon rear */
+            203, -1, /* unused 203 */
+            204, -1, /* unused 204 */
+            205, -1, /* unused 205 */
+            206, -1, /* unused 206 */
+            207, -1, /* unused 207 */
+            208, -1, /* unused 208 */
+            209, -1, /* secondary weapon front */
+            210, -1, /* secondary weapon rear */
+            211, -1, /* unused 211 */
+            212, -1, /* unused 212 */
+            213, -1, /* unused 213 */
+            214, -1, /* unused 214 */
+            215, -1, /* unused 215 */
+            216, -1, /* unused 216 */
+            217, -1, /* unused 217 */
+            218, -1, /* unused 218 */
+            219, -1, /* unused 219 */
+            220, -1, /* unused 220 */
+            221, -1, /* unused 221 */
+            222, -1, /* unused 222 */
+            223, -1, /* unused 223 */
+            224, -1, /* unused 224 */
+            225, -1, /* unused 225 */
+            226, -1, /* unused 226 */
+            227, -1, /* unused 227 */
+            228, -1, /* unused 228 */
+            229, -1, /* unused 229 */
+            230, -1, /* unused 230 */
+            231, -1, /* unused 231 */
+            232, -1, /* unused 232 */
+            233, -1, /* unused 233 */
+            234, -1, /* unused 234 */
+            235, -1, /* unused 235 */
+            236, -1, /* unused 236 */
+            237, -1, /* unused 237 */
+            238, -1, /* unused 238 */
+            239, -1, /* unused 239 */
+            240, -1, /* floor reserved */
+            241, -1, /* unused 241 */
+            242, -1, /* unused 242 */
+            243, -1, /* unused 243 */
+            244, -1, /* unused 244 */
+            245, -1, /* unused 245 */
+            246, -1, /* unused 246 */
+            247, -1, /* unused 247 */
+            248, -1, /* unused 248 */
+            249, -1, /* unused 249 */
+            250, -1, /* unused 250 */
+            251, -1, /* unused 251 */
+            252, -1, /* unused 252 */
+            253, -1, /* unused 253 */
+            254, -1, /* unused 254 */
+            255, -1 /* connector sentinel */
+    );
 
     public static void evolve(byte[][][] model, int frame){
         evolve(STUFFS, model, frame);
