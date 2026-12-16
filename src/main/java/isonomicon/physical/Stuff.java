@@ -762,14 +762,14 @@ public class Stuff {
               7,  50, /* snow */
               8, 149, /* sickly leaf */
               9, 159, /* unripe fruit or bud */
-             10, 202, /* acid */
+             10, 204, /* acid */
              11, 110, /* mold */
              12,  94, /* moss */
              13,  96, /* cactus plant */
              14,  96, /* matte leaf */
              15,  95, /* glossy leaf */
              16, 208, /* succulent plant */
-             17, 204, /* gas */
+             17, 241, /* gas */
              18, 165, /* fine scales */
              19, 164, /* base scales */
              20, 180, /* accented scales */
@@ -828,14 +828,14 @@ public class Stuff {
              72, 161, /* radioactive glow */
              73, 235, /* miasma */
              74,  92, /* rustling leaf */
-             75, 235, /* miasma spawner */
+             75,   0, /* miasma spawner */
              76, 160, /* strobe off */
-             77, 166, /* vigor spawner */
+             77,   0, /* vigor spawner */
              78, 238, /* green glass */
              79, 168, /* vigor particle */
              80, 162, /* strobe on */
              81, 153, /* constant light */
-             82, 55, /* ice glint */
+             82,  55, /* ice glint */
              83, 174, /* chill particle */
              84, 173, /* chill spawner */
              85,  56, /* splash lowest */
@@ -845,7 +845,7 @@ public class Stuff {
              89,  70, /* metal glint */
              90, 244, /* blue glass */
              91, 219, /* speech particle */
-             92, 218, /* speech spawner */
+             92,   0, /* speech spawner */
              93, 200, /* dread spawner */
              94, 199, /* dread particle */
              95, 207, /* stored energy */
@@ -855,32 +855,32 @@ public class Stuff {
              99, 203, /* sludge bubble */
             100, 249, /* purple glass */
             101, 202, /* toxic sludge */
-            102, -1, /* void */
-            103, -1, /* evil eye */
-            104, -1, /* red glass */
-            105, -1, /* love spawner */
-            106, -1, /* love particle */
-            107, -1, /* flower petals */
-            108, -1, /* clear glass */
-            109, -1, /* sand particle */
-            110, -1, /* sand spawner */
-            111, -1, /* dirt splatter */
-            112, -1, /* lava */
-            113, -1, /* ember */
-            114, -1, /* hot fire */
-            115, -1, /* bright fire */
-            116, -1, /* orange glass */
-            117, -1, /* fluff pieces */
-            118, -1, /* flailing limbs */
-            119, -1, /* ember spawner */
-            120, -1, /* brown glass */
-            121, -1, /* gore splatter */
-            122, -1, /* wood pieces */
-            123, -1, /* stone pieces */
-            124, -1, /* cloth pieces */
-            125, -1, /* yellow glass */
-            126, -1, /* gold glint */
-            127, -1, /* fiery spark */
+            102, 196, /* void */
+            103, 113, /* evil eye */
+            104, 220, /* red glass */
+            105,   0, /* love spawner */
+            106, 156, /* love particle */
+            107, 209, /* flower petals */
+            108, 171, /* clear glass */
+            109,  20, /* sand particle */
+            110,   0, /* sand spawner */
+            111,  80, /* dirt splatter */
+            112, 115, /* lava */
+            113, 131, /* ember */
+            114, 132, /* hot fire */
+            115, 141, /* bright fire */
+            116, 226, /* orange glass */
+            117,  84, /* fluff pieces */
+            118, 123, /* flailing limbs */
+            119, 130, /* ember spawner */
+            120, 169, /* brown glass */
+            121, 112, /* gore splatter */
+            122,  23, /* wood pieces */
+            123,  35, /* stone pieces */
+            124, 120, /* cloth pieces */
+            125, 232, /* yellow glass */
+            126, 143, /* gold glint */
+            127, 144, /* fiery spark */
 
             128, -1, /* vanishing shadow */
             129, -1, /* matte leather swap 0 */
