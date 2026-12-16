@@ -706,10 +706,10 @@ public class Stuff {
             new Stuff("unused 224", 224, "Transparency 1.0"),
             new Stuff("unused 225", 225, "Transparency 1.0"), /*row 29; orange*/
             new Stuff("constant orange", 226, "Damage 226"),
-            new Stuff("glowing mark 0", 227, 102, "Roughness 0.0 Reflection 0.0 Emission 0.1", 228, 1),
-            new Stuff("glowing mark 1", 228, 102, "Roughness 0.0 Reflection 0.0 Emission 0.2", 229, 1),
-            new Stuff("glowing mark 2", 229, 102, "Roughness 0.0 Reflection 0.0 Emission 0.3", 230, 1),
-            new Stuff("glowing mark 3", 230, 102, "Roughness 0.0 Reflection 0.0 Emission 0.2", 227, 1),
+            new Stuff("glowing mark 0", 227, 195, "Roughness 0.0 Reflection 0.0 Emission 0.1", 228, 1),
+            new Stuff("glowing mark 1", 228, 195, "Roughness 0.0 Reflection 0.0 Emission 0.2", 229, 1),
+            new Stuff("glowing mark 2", 229, 195, "Roughness 0.0 Reflection 0.0 Emission 0.3", 230, 1),
+            new Stuff("glowing mark 3", 230, 195, "Roughness 0.0 Reflection 0.0 Emission 0.2", 227, 1),
             new Stuff("unused 231", 231, "Transparency 1.0"),
             new Stuff("constant yellow", 232, "Damage 232"),
             new Stuff("primary weapon front", 233, "Transparency 1.0 Damage 233"), /*row 30; lime yellow*/
@@ -724,10 +724,10 @@ public class Stuff {
             new Stuff("unused 242", 242, "Transparency 1.0"),
             new Stuff("unused 243", 243, "Transparency 1.0"),
             new Stuff("constant blue", 244, "Damage 244"),
-            new Stuff("glowing base 0", 245, 100, "Roughness 0.0 Reflection 0.0 Emission 0.2", 246, 1),
-            new Stuff("glowing base 1", 246, 100, "Roughness 0.0 Reflection 0.0 Emission 0.3", 247, 1),
-            new Stuff("glowing base 2", 247, 100, "Roughness 0.0 Reflection 0.0 Emission 0.4", 248, 1),
-            new Stuff("glowing base 3", 248, 100, "Roughness 0.0 Reflection 0.0 Emission 0.3", 245, 1),
+            new Stuff("glowing base 0", 245, 101, "Roughness 0.0 Reflection 0.0 Emission 0.2", 246, 1),
+            new Stuff("glowing base 1", 246, 101, "Roughness 0.0 Reflection 0.0 Emission 0.3", 247, 1),
+            new Stuff("glowing base 2", 247, 101, "Roughness 0.0 Reflection 0.0 Emission 0.4", 248, 1),
+            new Stuff("glowing base 3", 248, 101, "Roughness 0.0 Reflection 0.0 Emission 0.3", 245, 1),
             new Stuff("constant purple", 249, "Damage 249"), /*row 32; violet purple*/
             new Stuff("unused 250", 250, "Transparency 1.0"),
             new Stuff("unused 251", 251, "Transparency 1.0"),
@@ -779,13 +779,13 @@ public class Stuff {
              24,  62, /* wet stone */
              25,  60, /* ice */
              26,  99, /* shining mark */
-             27, 102, /* accented mark */
+             27, 195, /* accented mark */
              28, 101, /* bold mark */
              29, 100, /* deep mark */
              30,   5, /* coal */
              31,  34, /* ore */
              32,  32, /* raw stone */
-             33,  33, /* worked stone */
+             33, 194, /* worked stone */ // misused intentionally in Color Guard assets
              34,  35, /* chipped stone */
              35,  74, /* magic crystal */
              36, 198, /* ectoplasm */
@@ -793,7 +793,7 @@ public class Stuff {
              38, 197, /* apparition */
              39, 139, /* drink */
              40, 187, /* marked cloth */
-             41, 134, /* base cloth */
+             41,  28, /* base cloth */
              42, 188, /* highlight cloth */
              43, 135, /* shiny cloth */
              44,  20, /* sand */
