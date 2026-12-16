@@ -61,6 +61,19 @@ public class Tools3D {
         }
     }
 
+    public static void remap(byte[][][] voxels, IntIntMap remapping) {
+        final int xLimit = voxels.length;
+        final int yLimit = voxels[0].length;
+        final int zLimit = voxels[0][0].length;
+        for (int x = 0; x < xLimit; x++) {
+            for (int y = 0; y < yLimit; y++) {
+                for (int z = 0; z < zLimit; z++) {
+                    voxels[x][y][z] = (byte)remapping.get(voxels[x][y][z] & 255);
+                }
+            }
+        }
+    }
+
     public static void fill(byte[][][] array3d, int value) {
         final int depth = array3d.length;
         final int breadth = depth == 0 ? 0 : array3d[0].length;

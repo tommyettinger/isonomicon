@@ -149,7 +149,7 @@ public class Isomodeler extends ApplicationAdapter {
             }
             int nameStart = Math.max(name.lastIndexOf('/'), name.lastIndexOf('\\')) + 1;
             this.name = name.substring(nameStart, name.indexOf('.', nameStart));
-            voxels = VoxIOExtended.mergeModel(model);
+            voxels = VoxIOExtended.mergeModelSimple(model, 0, 0, 0, 0);
             renderer = new SmudgeRenderer(voxels.length);
             renderer.palette(VoxIO.lastPalette);
             renderer.saturation(0f);
