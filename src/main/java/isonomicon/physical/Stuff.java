@@ -800,22 +800,22 @@ public class Stuff {
              45,  19, /* rubble */
              46,  18, /* dry dirt */
              47,  17, /* wet dirt or mud */
-             48, -1, /* marked fluff */
-             49, -1, /* base fluff */
-             50, -1, /* highlight fluff */
-             51, -1, /* scar */
-             52, -1, /* base skin */
-             53, -1, /* nose */
-             54, -1, /* freckle */
-             55, -1, /* ears */
-             56, -1, /* overripe fruit or rot */
-             57, -1, /* lips blood gore */
-             58, -1, /* knotted wood */
-             59, -1, /* old wood */
-             60, -1, /* fresh wood */
-             61, -1, /* gold */
-             62, -1, /* ripe fruit or flower */
-             63, -1, /* bone beak claw */
+             48,  76, /* marked fluff */
+             49,  83, /* base fluff */
+             50,  78, /* highlight fluff */
+             51, 126, /* scar */
+             52, 123, /* base skin */
+             53, 122, /* nose */
+             54, 124, /* freckle */
+             55, 125, /* ears */
+             56, 109, /* overripe fruit or rot */
+             57, 114, /* lips blood gore */
+             58,  21, /* knotted wood */
+             59,  23, /* old wood */
+             60,  24, /* fresh wood */
+             61, 142, /* gold */
+             62, 158, /* ripe fruit or flower */
+             63,  90, /* bone beak claw */
 
              64, -1, /* dark glass */
              65, -1, /* dark eye */
