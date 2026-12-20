@@ -309,7 +309,9 @@ public class ColorGuardScanner extends ApplicationAdapter {
                     for (int x = 0; x < grid.length; x++) {
                         for (int y = 0; y < grid[x].length; y++) {
                             for (int z = 0; z < grid[x][y].length; z++) {
-                                counts[grid[x][y][z] & 255]++;
+                                final byte v = grid[x][y][z];
+                                counts[v & 255]++;
+                                if(v == -1) System.out.println("Connector Sentinel found at " + fh.path());
                             }
                         }
                     }
