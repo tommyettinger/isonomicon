@@ -722,7 +722,7 @@ public class Stuff {
             new Stuff("floor reserved", 240, 0, "Roughness 0.25 Reflection 0.0 Damage 240"),
             new Stuff("cloud", 241, 15, "Roughness 0.6 Reflection 0.0 Swirl 0.2 Transparency 0.4"), /*row 31; cyan*/
             new Stuff("unused 242", 242, "Transparency 1.0"),
-            new Stuff("unused 243", 243, "Transparency 1.0"),
+            new Stuff("dissipating magic", 243, "Roughness 0.5 Reflection 0.0 Missing 0.05 Rise 0.4 Dapple 0.1 Vary -0.1 Disperse 0.3 Emission 0.07", 0, 2, 243, 7),
             new Stuff("constant blue", 244, "Damage 244"),
             new Stuff("glowing base 0", 245, 101, "Roughness 0.0 Reflection 0.0 Emission 0.2", 246, 1),
             new Stuff("glowing base 1", 246, 101, "Roughness 0.0 Reflection 0.0 Emission 0.3", 247, 1),

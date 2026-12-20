@@ -16,6 +16,7 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.graphics.glutils.FrameBuffer;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.ScreenUtils;
+import com.github.tommyettinger.anim8.FastPNG;
 import isonomicon.app.Specialist;
 import isonomicon.physical.Stuff;
 import isonomicon.visual.Coloring;
@@ -23,14 +24,14 @@ import isonomicon.visual.Coloring;
 import java.io.IOException;
 
 public class StuffNotes extends ApplicationAdapter {
-    public static final boolean WRITING = false;
+    public static final boolean WRITING = true;
     public static final int WIDTH = 8 * 100;
     public static final int HEIGHT = 30 * 32;
     public BitmapFont font;
     public SpriteBatch batch;
     public Texture pixel;
 
-    private PixmapIO.PNG png;
+    private FastPNG png;
 
     private static final Stuff[] STUFFS = Stuff.STUFFS_C;
 
@@ -45,7 +46,7 @@ public class StuffNotes extends ApplicationAdapter {
         px.setColor(Color.WHITE);
         px.fill();
         pixel = new Texture(px);
-        png = new PixmapIO.PNG(1024);
+        png = new FastPNG();
         batch = new SpriteBatch();
         Gdx.input.setInputProcessor(new InputAdapter(){
             @Override
@@ -75,7 +76,7 @@ public class StuffNotes extends ApplicationAdapter {
                 batch.setColor(batch.getColor().set(Coloring.YAM4[i]));
                 batch.draw(pixel, Gdx.graphics.getWidth() * n / 8f, Gdx.graphics.getHeight() * r / 32f, Gdx.graphics.getWidth() / 8f, Gdx.graphics.getHeight() / 32f);
 //                font.setColor(batch.getColor().r + batch.getColor().g + batch.getColor().b >= 1f ? Color.BLACK : Color.WHITE);
-                font.draw(batch, STUFFS[i].name, Gdx.graphics.getWidth() * n / 8f, Gdx.graphics.getHeight() * (r + 0.875f) / 32f, Gdx.graphics.getWidth() / 8f, Align.center, true);
+                font.draw(batch, i + ": " + STUFFS[i].name, Gdx.graphics.getWidth() * n / 8f, Gdx.graphics.getHeight() * (r + 0.875f) / 32f, Gdx.graphics.getWidth() / 8f, Align.center, true);
             }
             r++;
         }
@@ -86,12 +87,8 @@ public class StuffNotes extends ApplicationAdapter {
         fb.end();
 
         if(WRITING) {
-            try {
-                if(!Gdx.files.local("Notes_C_Palette.png").exists())
-                    png.write(Gdx.files.local("Notes_C_Palette.png"), pixmap);
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
+            if(!Gdx.files.local("Notes_C_Palette.png").exists())
+                png.write(Gdx.files.local("Notes_C_Palette.png"), pixmap);
         }
 //        PixmapIO.writePNG(Gdx.files.local("Notes_C_Palette.png"), Pixmap.createFromFrameBuffer(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight()), 6, false);
         ScreenUtils.clear(Color.BLACK);
