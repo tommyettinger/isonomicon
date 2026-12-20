@@ -20,7 +20,7 @@ import isonomicon.visual.Coloring;
  * Index   4 occurred 482 times; it maps to dark eye
  * Index   5 occurred 3319 times; it maps to coal or asphalt
  * Index   6 occurred 170 times; it maps to dark glass
- * Index   7 occurred 26302 times; it maps to dull metal
+ * Index   7 occurred 26310 times; it maps to dull metal
  * Index   8 occurred 0 times; it maps to grim static
  * Index   9 occurred 0 times; it maps to constant gray
  * Index  10 occurred 10566 times; it maps to scratched metal
@@ -30,25 +30,25 @@ import isonomicon.visual.Coloring;
  * Index  14 occurred 0 times; it maps to gleaming metal
  * Index  15 occurred 0 times; it maps to constant white
  * Index  16 occurred 3320 times; it maps to leather
- * Index  17 occurred 4697 times; it maps to wet dirt or mud
+ * Index  17 occurred 4780 times; it maps to wet dirt or mud
  * Index  18 occurred 13345 times; it maps to dry dirt
  * Index  19 occurred 9797 times; it maps to rubble
- * Index  20 occurred 13823 times; it maps to sand
+ * Index  20 occurred 13807 times; it maps to sand
  * Index  21 occurred 2899 times; it maps to knotted wood
  * Index  22 occurred 0 times; it maps to polished wood
- * Index  23 occurred 188 times; it maps to old wood
+ * Index  23 occurred 204 times; it maps to old wood
  * Index  24 occurred 153 times; it maps to fresh wood
  * Index  25 occurred 30 times; it maps to light eye
  * Index  26 occurred 0 times; it maps to dirty cloth
- * Index  27 occurred 21084 times; it maps to rusted metal
+ * Index  27 occurred 21116 times; it maps to rusted metal
  * Index  28 occurred 15336 times; it maps to base cloth
  * Index  29 occurred 0 times; it maps to rope
  * Index  30 occurred 0 times; it maps to ceramic
  * Index  31 occurred 1839 times; it maps to smoke
- * Index  32 occurred 184 times; it maps to raw stone
+ * Index  32 occurred 0 times; it maps to raw stone
  * Index  33 occurred 0 times; it maps to worked stone
  * Index  34 occurred 158 times; it maps to ore
- * Index  35 occurred 152 times; it maps to chipped stone
+ * Index  35 occurred 0 times; it maps to chipped stone
  * Index  36 occurred 168 times; it maps to cycling light 0
  * Index  37 occurred 140 times; it maps to cycling light 1
  * Index  38 occurred 112 times; it maps to cycling light 2
@@ -63,7 +63,7 @@ import isonomicon.visual.Coloring;
  * Index  47 occurred 335 times; it maps to dull metal swap 1
  * Index  48 occurred 1233 times; it maps to scratched metal swap 0
  * Index  49 occurred 1288 times; it maps to scratched metal swap 1
- * Index  50 occurred 15444 times; it maps to snow
+ * Index  50 occurred 15619 times; it maps to snow
  * Index  51 occurred 3060 times; it maps to deep water
  * Index  52 occurred 3990 times; it maps to slow water
  * Index  53 occurred 354 times; it maps to fast water
@@ -81,7 +81,7 @@ import isonomicon.visual.Coloring;
  * Index  65 occurred 0 times; it maps to clean concrete
  * Index  66 occurred 0 times; it maps to terminal space 0
  * Index  67 occurred 0 times; it maps to terminal space 1
- * Index  68 occurred 18 times; it maps to terminal space 2
+ * Index  68 occurred 0 times; it maps to terminal space 2
  * Index  69 occurred 0 times; it maps to terminal space 3
  * Index  70 occurred 0 times; it maps to metal glint
  * Index  71 occurred 0 times; it maps to cursed metal wink
@@ -104,17 +104,17 @@ import isonomicon.visual.Coloring;
  * Index  88 occurred 0 times; it maps to caked mud
  * Index  89 occurred 0 times; it maps to antler or horn
  * Index  90 occurred 760 times; it maps to bone beak claw
- * Index  91 occurred 96 times; it maps to camouflage low
+ * Index  91 occurred 280 times; it maps to camouflage low
  * Index  92 occurred 196 times; it maps to camouflage base
- * Index  93 occurred 72 times; it maps to camouflage high
+ * Index  93 occurred 224 times; it maps to camouflage high
  * Index  94 occurred 3046 times; it maps to moss
  * Index  95 occurred 565 times; it maps to glossy leaf
  * Index  96 occurred 9291 times; it maps to matte leaf
  * Index  97 occurred 0 times; it maps to shiny metal low
  * Index  98 occurred 0 times; it maps to shiny metal base
  * Index  99 occurred 1758 times; it maps to shiny metal high
- * Index 100 occurred 30439 times; it maps to painted metal low
- * Index 101 occurred 199531 times; it maps to painted metal base
+ * Index 100 occurred 30615 times; it maps to painted metal low
+ * Index 101 occurred 199705 times; it maps to painted metal base
  * Index 102 occurred 0 times; it maps to painted metal high
  * Index 103 occurred 0 times; it maps to mollusk body low
  * Index 104 occurred 0 times; it maps to mollusk body base
@@ -166,7 +166,7 @@ import isonomicon.visual.Coloring;
  * Index 150 occurred 0 times; it maps to dried plant high
  * Index 151 occurred 0 times; it maps to fungus gills
  * Index 152 occurred 0 times; it maps to fungus cap
- * Index 153 occurred 2084 times; it maps to constant light
+ * Index 153 occurred 2032 times; it maps to constant light
  * Index 154 occurred 0 times; it maps to pure glow low
  * Index 155 occurred 0 times; it maps to pure glow base
  * Index 156 occurred 0 times; it maps to pure glow high
@@ -184,7 +184,7 @@ import isonomicon.visual.Coloring;
  * Index 168 occurred 0 times; it maps to helpful glow high
  * Index 169 occurred 0 times; it maps to tinted glass
  * Index 170 occurred 0 times; it maps to patina
- * Index 171 occurred 4206 times; it maps to clear glass
+ * Index 171 occurred 4220 times; it maps to clear glass
  * Index 172 occurred 0 times; it maps to rough gem
  * Index 173 occurred 0 times; it maps to chill spawner
  * Index 174 occurred 0 times; it maps to chill particle
@@ -200,15 +200,15 @@ import isonomicon.visual.Coloring;
  * Index 184 occurred 0 times; it maps to glossy plastic low
  * Index 185 occurred 0 times; it maps to glossy plastic base
  * Index 186 occurred 0 times; it maps to glossy plastic high
- * Index 187 occurred 2012 times; it maps to dyed fabric low
+ * Index 187 occurred 1946 times; it maps to dyed fabric low
  * Index 188 occurred 2281 times; it maps to dyed fabric base
  * Index 189 occurred 0 times; it maps to dyed fabric high
  * Index 190 occurred 0 times; it maps to ink low
  * Index 191 occurred 0 times; it maps to ink base
  * Index 192 occurred 0 times; it maps to ink high
  * Index 193 occurred 0 times; it maps to contrast metal low
- * Index 194 occurred 14493 times; it maps to contrast metal base
- * Index 195 occurred 18126 times; it maps to contrast metal high
+ * Index 194 occurred 14533 times; it maps to contrast metal base
+ * Index 195 occurred 18036 times; it maps to contrast metal high
  * Index 196 occurred 0 times; it maps to dark matter low
  * Index 197 occurred 0 times; it maps to dark matter base
  * Index 198 occurred 0 times; it maps to dark matter high
@@ -233,8 +233,8 @@ import isonomicon.visual.Coloring;
  * Index 217 occurred 0 times; it maps to wine
  * Index 218 occurred 0 times; it maps to magic ember spawner
  * Index 219 occurred 0 times; it maps to magic ember
- * Index 220 occurred 60 times; it maps to constant red
- * Index 221 occurred 4 times; it maps to head to neck
+ * Index 220 occurred 130 times; it maps to constant red
+ * Index 221 occurred 33 times; it maps to head to neck
  * Index 222 occurred 0 times; it maps to unused 222
  * Index 223 occurred 0 times; it maps to unused 223
  * Index 224 occurred 0 times; it maps to unused 224
@@ -243,20 +243,20 @@ import isonomicon.visual.Coloring;
  * Index 227 occurred 46 times; it maps to glowing mark 0
  * Index 228 occurred 52 times; it maps to glowing mark 1
  * Index 229 occurred 48 times; it maps to glowing mark 2
- * Index 230 occurred 60 times; it maps to glowing mark 3
+ * Index 230 occurred 54 times; it maps to glowing mark 3
  * Index 231 occurred 0 times; it maps to unused 231
  * Index 232 occurred 309 times; it maps to constant yellow
- * Index 233 occurred 0 times; it maps to primary weapon front
+ * Index 233 occurred 1460 times; it maps to primary weapon front
  * Index 234 occurred 0 times; it maps to primary weapon rear
  * Index 235 occurred 0 times; it maps to miasma
- * Index 236 occurred 0 times; it maps to secondary weapon front
- * Index 237 occurred 0 times; it maps to secondary weapon rear
+ * Index 236 occurred 42 times; it maps to secondary weapon front
+ * Index 237 occurred 32 times; it maps to secondary weapon rear
  * Index 238 occurred 0 times; it maps to constant green
  * Index 239 occurred 0 times; it maps to unused 239
  * Index 240 occurred 0 times; it maps to floor reserved
  * Index 241 occurred 0 times; it maps to cloud
  * Index 242 occurred 0 times; it maps to unused 242
- * Index 243 occurred 0 times; it maps to unused 243
+ * Index 243 occurred 0 times; it maps to dissipating magic
  * Index 244 occurred 0 times; it maps to constant blue
  * Index 245 occurred 0 times; it maps to glowing base 0
  * Index 246 occurred 0 times; it maps to glowing base 1
@@ -268,7 +268,7 @@ import isonomicon.visual.Coloring;
  * Index 252 occurred 0 times; it maps to unused 252
  * Index 253 occurred 0 times; it maps to unused 253
  * Index 254 occurred 0 times; it maps to unused 254
- * Index 255 occurred 73 times; it maps to connector sentinel
+ * Index 255 occurred 79 times; it maps to connector sentinel
  */
 public class ColorGuardScanner extends ApplicationAdapter {
     public long[] counts = new long[256];

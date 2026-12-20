@@ -8,7 +8,6 @@ import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Pixmap;
-import com.badlogic.gdx.graphics.PixmapIO;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -20,8 +19,6 @@ import com.github.tommyettinger.anim8.FastPNG;
 import isonomicon.app.Specialist;
 import isonomicon.physical.Stuff;
 import isonomicon.visual.Coloring;
-
-import java.io.IOException;
 
 public class StuffNotes extends ApplicationAdapter {
     public static final boolean WRITING = true;
@@ -90,7 +87,6 @@ public class StuffNotes extends ApplicationAdapter {
             if(!Gdx.files.local("Notes_C_Palette.png").exists())
                 png.write(Gdx.files.local("Notes_C_Palette.png"), pixmap);
         }
-//        PixmapIO.writePNG(Gdx.files.local("Notes_C_Palette.png"), Pixmap.createFromFrameBuffer(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight()), 6, false);
         ScreenUtils.clear(Color.BLACK);
         batch.begin();
         batch.setColor(Color.WHITE);
