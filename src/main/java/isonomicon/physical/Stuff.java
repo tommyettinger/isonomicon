@@ -784,9 +784,9 @@ public class Stuff {
              29, 100, /* deep mark */
              30,   5, /* coal */
              31,  34, /* ore */
-             32,  32, /* raw stone */
+             32,  91, /* raw stone */ // misused intentionally as camo
              33, 194, /* worked stone */ // misused intentionally in Color Guard assets
-             34,  35, /* chipped stone */
+             34,  93, /* chipped stone */ // misused intentionally as camo
              35,  74, /* magic crystal */
              36, 198, /* ectoplasm */
              37, 104, /* tentacle */

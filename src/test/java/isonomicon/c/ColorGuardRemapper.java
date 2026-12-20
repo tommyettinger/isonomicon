@@ -19,6 +19,7 @@ public class ColorGuardRemapper extends ApplicationAdapter {
     public void create() {
         VoxIOExtended.SCALE = false;
         VoxIOExtended.SOAK = false;
+        VoxIOExtended.GENERAL = true;
         FileHandle[] top = Gdx.files.local("specialized/c/color_guard").list();
         process(top);
         Gdx.app.exit();
