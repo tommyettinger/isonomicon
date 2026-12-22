@@ -94,6 +94,8 @@ public class ColorGuardAssetsCBoxy extends ApplicationAdapter {
         VoxIOExtended.CG_C = true;
         Tools3D.SHADOWS = true;
 
+        EffectGenerator.STUFFS = Stuff.STUFFS_C;
+
         EffectGenerator.missileBody = 10;
         EffectGenerator.missileHead = 194;
         EffectGenerator.shadow = 2;

@@ -15,6 +15,7 @@ import static isonomicon.io.VoxIO.lastMaterials;
 
 public class EffectGenerator {
 
+    public static Stuff[] STUFFS = Stuff.STUFFS_B;
     @FunctionalInterface
     public interface Effect {
         VoxModel[] runEffect(VoxModel[] frames, int which);
@@ -327,7 +328,7 @@ public class EffectGenerator {
                     }
                 }
             }
-            Stuff.evolve(Stuff.STUFFS_B, working, f);
+            Stuff.evolve(STUFFS, working, f);
         }
         return result;
     }
@@ -1365,7 +1366,7 @@ public class EffectGenerator {
                             for (int z = 0; z < gs; z++) {
                                 byte v = grid[x][y][z];
                                 if(v != 0 && (v < shock || v > shock + 1)
-                                        && (1 - (f & 1) != Stuff.STUFFS_B[v & 255].material.getTrait(VoxMaterial.MaterialTrait._frame))){
+                                        && (1 - (f & 1) != STUFFS[v & 255].material.getTrait(VoxMaterial.MaterialTrait._frame))){
                                     int h = IntPointHash.hash256(x>>>1, y>>>1, 12345678);
                                     if(h < 180)
                                         grid[x][y][z] = 76;
@@ -1425,7 +1426,7 @@ public class EffectGenerator {
                             for (int z = 0; z < gs; z++) {
                                 byte v = grid[x][y][z];
                                 if(v != 0 && (v < shock || v > shock + 1)
-                                        && (1 - (f & 1) != Stuff.STUFFS_B[v & 255].material.getTrait(VoxMaterial.MaterialTrait._frame))){
+                                        && (1 - (f & 1) != STUFFS[v & 255].material.getTrait(VoxMaterial.MaterialTrait._frame))){
                                     int h = IntPointHash.hash256(x, y, z, 1234567);
                                     if(h < f * f * 11)
                                         grid[x][y][z] = (byte) (flicker + (h & 1));
@@ -1440,7 +1441,7 @@ public class EffectGenerator {
                             for (int z = 0; z < gs; z++) {
                                 byte v = grid[x][y][z];
                                 if(v != 0 && (v < shock || v > shock + 1)
-                                        && (1 - (f & 1) != Stuff.STUFFS_B[v & 255].material.getTrait(VoxMaterial.MaterialTrait._frame))){
+                                        && (1 - (f & 1) != STUFFS[v & 255].material.getTrait(VoxMaterial.MaterialTrait._frame))){
                                     int h = IntPointHash.hash256(x, y, z, 12345), fr = 16 - f - f;
                                     if(h < fr * fr * 11)
                                         grid[x][y][z] = (byte) (flicker + (h & 1));
