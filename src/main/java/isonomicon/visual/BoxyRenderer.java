@@ -269,8 +269,8 @@ public class BoxyRenderer {
         final float alpha = m.getTrait(VoxMaterial.MaterialTrait._alpha);
         if(alpha >= 1f) return;
         voxel = (byte) stuff.appearsAs;
-        final float flip = m.getTrait(VoxMaterial.MaterialTrait._frame);
-        if(Tools3D.randomizePointRare(vx, vy, vz, frame) < m.getTrait(VoxMaterial.MaterialTrait._metal) || (frame & 1) == flip)
+        if((frame & 1) == m.getTrait(VoxMaterial.MaterialTrait._frame)
+                || Tools3D.randomizePointRare(vx, vy, vz, frame) < m.getTrait(VoxMaterial.MaterialTrait._metal))
             return;
         final float rise = m.getTrait(VoxMaterial.MaterialTrait._rise) * (1.25f + IntPointHash.hash256(vx, vy, vz, 12345) * 0x1.Cp-8f);
         final float flow = m.getTrait(VoxMaterial.MaterialTrait._flow);
@@ -779,7 +779,10 @@ public class BoxyRenderer {
                     for (int z = 0; z < size; z++) {
                         final byte v = colors[x][y][z];
                         if (v != 0){
-                            if(stuffs[Math.min(v & 255, stuffs.length - 1)].material.getTrait(VoxMaterial.MaterialTrait._emit) == 0f){
+                            VoxMaterial m = stuffs[Math.min(v & 255, stuffs.length - 1)].material;
+                            if((frame & 1) != m.getTrait(VoxMaterial.MaterialTrait._frame)
+                                    && m.getTrait(VoxMaterial.MaterialTrait._emit) == 0f
+                                    && Tools3D.randomizePointRare(x, y, z, frame) >= m.getTrait(VoxMaterial.MaterialTrait._metal)) {
                                 blobShadow.current.insert(x + (1 << shrink), y + (1 << shrink));
                             }
                             break;
