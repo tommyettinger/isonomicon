@@ -7,6 +7,8 @@ import com.github.yellowstonegames.core.WeightedTable;
 import com.github.yellowstonegames.grid.LongPointHash;
 import com.github.yellowstonegames.grid.Noise;
 
+import java.util.BitSet;
+
 /**
  * Created by Tommy Ettinger on 5/2/2020.
  */
@@ -719,7 +721,7 @@ public class Stuff {
             new Stuff("secondary weapon rear", 237, "Transparency 1.0 Damage 237 Marker 1"),
             new Stuff("constant green", 238, "Damage 238"),
             new Stuff("unused 239", 239, "Transparency 1.0"),
-            new Stuff("floor reserved", 240, 0, "Roughness 0.25 Reflection 0.0 Damage 240 Marker 1"),
+            new Stuff("floor reserved", 240, 0, "Transparency 1.0 Damage 240 Marker 1"),
             new Stuff("cloud", 241, 15, "Roughness 0.6 Reflection 0.0 Swirl 0.2 Transparency 0.4"), /*row 31; cyan*/
             new Stuff("unused 242", 242, "Transparency 1.0"),
             new Stuff("dissipating magic", 243, "Roughness 0.5 Reflection 0.0 Missing 0.05 Rise 0.4 Dapple 0.1 Vary -0.1 Disperse 0.3 Emission 0.07", 0, 2, 243, 7),
@@ -739,6 +741,9 @@ public class Stuff {
     public static final IntObjectMap<VoxMaterial> MATERIALS_A = new IntObjectMap<>(256);
     public static final IntObjectMap<VoxMaterial> MATERIALS_B = new IntObjectMap<>(256);
     public static final IntObjectMap<VoxMaterial> MATERIALS_C = new IntObjectMap<>(256);
+
+    public static final BitSet INVISIBLE_C = new BitSet(256);
+
     static {
         for (int i = 0; i < STUFFS.length; i++) {
             MATERIALS_A.put(i, STUFFS[i].material);
@@ -747,7 +752,11 @@ public class Stuff {
             MATERIALS_B.put(i, STUFFS_B[i].material);
         }
         for (int i = 0; i < STUFFS_C.length; i++) {
-            MATERIALS_C.put(i, STUFFS_C[i].material);
+            VoxMaterial m = STUFFS_C[i].material;
+            MATERIALS_C.put(i, m);
+            if(m.getTrait(VoxMaterial.MaterialTrait._alpha) >= 1f
+                    || m.getTrait(VoxMaterial.MaterialTrait._frame) >= 1f)
+                INVISIBLE_C.set(i);
         }
     }
 

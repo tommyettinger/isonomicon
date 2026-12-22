@@ -6,6 +6,7 @@ import com.github.tommyettinger.random.EnhancedRandom;
 import com.github.tommyettinger.digital.TrigTools;
 import com.github.tommyettinger.random.WhiskerRandom;
 import com.github.yellowstonegames.grid.IntPointHash;
+import isonomicon.io.extended.VoxIOExtended;
 import isonomicon.io.extended.VoxModel;
 
 import static com.badlogic.gdx.math.MathUtils.ceil;
@@ -89,70 +90,142 @@ public class EffectGenerator {
             int xLimitLow = Integer.MAX_VALUE, xLimitHigh = Integer.MIN_VALUE;
             int yLimitLow = Integer.MAX_VALUE, yLimitHigh = Integer.MIN_VALUE;
             int zLimitLow = Integer.MAX_VALUE, zLimitHigh = Integer.MIN_VALUE;
-            OUTER:
-            for (int x = 0; x < xSize; x++) {
-                for (int y = 0; y < ySize; y++) {
-                    for (int z = 0; z < zSize; z++) {
-                        if((vls[x][y][z] - 1 & 255) < 191){
-                            xLimitLow = x;
-                            break OUTER;
-                        }
-                    }
-                }
-            }
-            OUTER:
-            for (int y = 0; y < ySize; y++) {
-                for (int x = 0; x < xSize; x++) {
-                    for (int z = 0; z < zSize; z++) {
-                        if((vls[x][y][z] - 1 & 255) < 191){
-                            yLimitLow = y;
-                            break OUTER;
-                        }
-                    }
-                }
-            }
-            OUTER:
-            for (int z = 0; z < zSize; z++) {
-                for (int y = 0; y < ySize; y++) {
-                    for (int x = 0; x < xSize; x++) {
-                        if((vls[x][y][z] - 1 & 255) < 191){
-                            zLimitLow = z;
-                            break OUTER;
-                        }
-                    }
-                }
-            }
-
-            OUTER:
-            for (int x = xSize - 1; x >= 0; x--) {
-                for (int y = 0; y < ySize; y++) {
-                    for (int z = 0; z < zSize; z++) {
-                        if((vls[x][y][z] - 1 & 255) < 191){
-                            xLimitHigh = x;
-                            break OUTER;
-                        }
-                    }
-                }
-            }
-
-            OUTER:
-            for (int y = ySize - 1; y >= 0; y--) {
-                for (int x = 0; x < xSize; x++) {
-                    for (int z = 0; z < zSize; z++) {
-                        if((vls[x][y][z] - 1 & 255) < 191){
-                            yLimitHigh = y;
-                            break OUTER;
-                        }
-                    }
-                }
-            }
-            OUTER:
-            for (int z = zSize - 1; z>= 0; z--) {
+            if(VoxIOExtended.CG_C){
+                OUTER:
                 for (int x = 0; x < xSize; x++) {
                     for (int y = 0; y < ySize; y++) {
-                        if((vls[x][y][z] - 1 & 255) < 191){
-                            zLimitHigh = z;
-                            break OUTER;
+                        for (int z = 0; z < zSize; z++) {
+                            if(!Stuff.INVISIBLE_C.get(vls[x][y][z] & 255)) {
+                                xLimitLow = x;
+                                break OUTER;
+                            }
+                        }
+                    }
+                }
+                OUTER:
+                for (int y = 0; y < ySize; y++) {
+                    for (int x = 0; x < xSize; x++) {
+                        for (int z = 0; z < zSize; z++) {
+                            if(!Stuff.INVISIBLE_C.get(vls[x][y][z] & 255)) {
+                                yLimitLow = y;
+                                break OUTER;
+                            }
+                        }
+                    }
+                }
+                OUTER:
+                for (int z = 0; z < zSize; z++) {
+                    for (int y = 0; y < ySize; y++) {
+                        for (int x = 0; x < xSize; x++) {
+                            if(!Stuff.INVISIBLE_C.get(vls[x][y][z] & 255)) {
+                                zLimitLow = z;
+                                break OUTER;
+                            }
+                        }
+                    }
+                }
+
+                OUTER:
+                for (int x = xSize - 1; x >= 0; x--) {
+                    for (int y = 0; y < ySize; y++) {
+                        for (int z = 0; z < zSize; z++) {
+                            if(!Stuff.INVISIBLE_C.get(vls[x][y][z] & 255)) {
+                                xLimitHigh = x;
+                                break OUTER;
+                            }
+                        }
+                    }
+                }
+
+                OUTER:
+                for (int y = ySize - 1; y >= 0; y--) {
+                    for (int x = 0; x < xSize; x++) {
+                        for (int z = 0; z < zSize; z++) {
+                            if(!Stuff.INVISIBLE_C.get(vls[x][y][z] & 255)) {
+                                yLimitHigh = y;
+                                break OUTER;
+                            }
+                        }
+                    }
+                }
+                OUTER:
+                for (int z = zSize - 1; z>= 0; z--) {
+                    for (int x = 0; x < xSize; x++) {
+                        for (int y = 0; y < ySize; y++) {
+                            if(!Stuff.INVISIBLE_C.get(vls[x][y][z] & 255)) {
+                                zLimitHigh = z;
+                                break OUTER;
+                            }
+                        }
+                    }
+                }
+
+            } else {
+                OUTER:
+                for (int x = 0; x < xSize; x++) {
+                    for (int y = 0; y < ySize; y++) {
+                        for (int z = 0; z < zSize; z++) {
+                            if((vls[x][y][z] - 1 & 255) < 191){
+                                xLimitLow = x;
+                                break OUTER;
+                            }
+                        }
+                    }
+                }
+                OUTER:
+                for (int y = 0; y < ySize; y++) {
+                    for (int x = 0; x < xSize; x++) {
+                        for (int z = 0; z < zSize; z++) {
+                            if((vls[x][y][z] - 1 & 255) < 191){
+                                yLimitLow = y;
+                                break OUTER;
+                            }
+                        }
+                    }
+                }
+                OUTER:
+                for (int z = 0; z < zSize; z++) {
+                    for (int y = 0; y < ySize; y++) {
+                        for (int x = 0; x < xSize; x++) {
+                            if((vls[x][y][z] - 1 & 255) < 191){
+                                zLimitLow = z;
+                                break OUTER;
+                            }
+                        }
+                    }
+                }
+
+                OUTER:
+                for (int x = xSize - 1; x >= 0; x--) {
+                    for (int y = 0; y < ySize; y++) {
+                        for (int z = 0; z < zSize; z++) {
+                            if((vls[x][y][z] - 1 & 255) < 191){
+                                xLimitHigh = x;
+                                break OUTER;
+                            }
+                        }
+                    }
+                }
+
+                OUTER:
+                for (int y = ySize - 1; y >= 0; y--) {
+                    for (int x = 0; x < xSize; x++) {
+                        for (int z = 0; z < zSize; z++) {
+                            if((vls[x][y][z] - 1 & 255) < 191){
+                                yLimitHigh = y;
+                                break OUTER;
+                            }
+                        }
+                    }
+                }
+                OUTER:
+                for (int z = zSize - 1; z>= 0; z--) {
+                    for (int x = 0; x < xSize; x++) {
+                        for (int y = 0; y < ySize; y++) {
+                            if((vls[x][y][z] - 1 & 255) < 191){
+                                zLimitHigh = z;
+                                break OUTER;
+                            }
                         }
                     }
                 }
@@ -173,7 +246,7 @@ public class EffectGenerator {
                 for (int y = 0; y < ySize; y++) {
                     for (int z = 0; z < zSize; z++) {
                         byte color = vls[x][y][z];
-                        if ((color - 1 & 255) < 191) {
+                            if ((VoxIOExtended.CG_C && !Stuff.INVISIBLE_C.get(color & 255)) || (!VoxIOExtended.CG_C && (color - 1 & 255) < 191)) {
                             if((color == hotFire || color == yellowFire || color == smoke) && r.nextInt(f1 + f1) >= frames) {
                                 color = (byte) smoke;
                             }
@@ -442,23 +515,23 @@ public class EffectGenerator {
                     for (int ln = 0; ln < launchers.size(); ln++) {
                         long launcher = launchers.get(ln);
                         int lx = ((int) (launcher) & 0xFFFFF), ly = ((int) (launcher >>> 20) & 0xFFFFF), lz = (int) (launcher >>> 40) & 0xFFFFF;
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 18, ly, lz, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly, lz + 8, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly, lz - 8, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly + 8, lz, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly - 8, lz, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly + 5, lz + 5, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly + 5, lz - 5, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly - 5, lz + 5, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly - 5, lz - 5, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 14, ly + 3, lz + 5, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 14, ly + 3, lz - 5, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 14, ly - 3, lz + 5, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 14, ly - 3, lz - 5, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 14, ly + 5, lz + 3, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 14, ly + 5, lz - 3, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 14, ly - 5, lz + 3, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 14, ly - 5, lz - 3, yellowFire - r.next(1), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 18, ly, lz, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly, lz + 8, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly, lz - 8, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly + 8, lz, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly - 8, lz, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly + 5, lz + 5, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly + 5, lz - 5, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly - 5, lz + 5, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly - 5, lz - 5, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 14, ly + 3, lz + 5, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 14, ly + 3, lz - 5, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 14, ly - 3, lz + 5, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 14, ly - 3, lz - 5, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 14, ly + 5, lz + 3, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 14, ly + 5, lz - 3, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 14, ly - 5, lz + 3, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 14, ly - 5, lz - 3, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
                     }
                 }
 
@@ -466,23 +539,23 @@ public class EffectGenerator {
                     for (int ln = 0; ln < launchers.size(); ln++) {
                         long launcher = launchers.get(ln);
                         int lx = ((int) (launcher) & 0xFFFFF), ly = ((int) (launcher >>> 20) & 0xFFFFF), lz = (int) (launcher >>> 40) & 0xFFFFF;
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly, lz, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly, lz + 6, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly, lz - 6, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly + 6, lz, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly - 6, lz, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly + 4, lz + 4, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly + 4, lz - 4, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly - 4, lz + 4, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly - 4, lz - 4, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly + 2, lz + 4, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly + 2, lz - 4, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly - 2, lz + 4, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly - 2, lz - 4, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly + 4, lz + 2, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly + 4, lz - 2, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly - 4, lz + 2, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly - 4, lz - 2, yellowFire - r.next(1), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly, lz, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly, lz + 6, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly, lz - 6, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly + 6, lz, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly - 6, lz, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly + 4, lz + 4, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly + 4, lz - 4, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly - 4, lz + 4, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly - 4, lz - 4, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly + 2, lz + 4, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly + 2, lz - 4, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly - 2, lz + 4, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly - 2, lz - 4, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly + 4, lz + 2, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly + 4, lz - 2, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly - 4, lz + 2, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly - 4, lz - 2, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
                     }
                 }
                 else if(f == 3) {
@@ -591,23 +664,23 @@ public class EffectGenerator {
                     for (int ln = 0; ln < launchers.size(); ln++) {
                         long launcher = launchers.get(ln);
                         int lx = ((int) (launcher) & 0xFFFFF), ly = ((int) (launcher >>> 20) & 0xFFFFF), lz = (int) (launcher >>> 40) & 0xFFFFF;
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 18, ly, lz + 18, yellowFire - r.next(1), chooseFrameBased);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly, lz + 18, yellowFire - r.next(1), chooseFrameBased);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly, lz + 6, yellowFire - r.next(1), chooseFrameBased);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly + 6, lz + 12, yellowFire - r.next(1), chooseFrameBased);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly - 6, lz + 12, yellowFire - r.next(1), chooseFrameBased);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly + 7, lz + 6, yellowFire - r.next(1), chooseFrameBased);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly + 7, lz + 18, yellowFire - r.next(1), chooseFrameBased);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly - 7, lz + 6, yellowFire - r.next(1), chooseFrameBased);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly - 7, lz + 18, yellowFire - r.next(1), chooseFrameBased);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly + 6, lz + 6, yellowFire - r.next(1), chooseFrameBased);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly + 6, lz + 18, yellowFire - r.next(1), chooseFrameBased);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly - 6, lz + 6, yellowFire - r.next(1), chooseFrameBased);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly - 6, lz + 18, yellowFire - r.next(1), chooseFrameBased);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 9, ly + 9, lz + 6, yellowFire - r.next(1), chooseFrameBased);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 9, ly + 9, lz + 12, yellowFire - r.next(1), chooseFrameBased);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 9, ly - 9, lz + 6, yellowFire - r.next(1), chooseFrameBased);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 9, ly - 9, lz + 12, yellowFire - r.next(1), chooseFrameBased);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 18, ly, lz + 18, (r.nextBoolean() ? hotFire : yellowFire), chooseFrameBased);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly, lz + 18, (r.nextBoolean() ? hotFire : yellowFire), chooseFrameBased);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly, lz + 6, (r.nextBoolean() ? hotFire : yellowFire), chooseFrameBased);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly + 6, lz + 12, (r.nextBoolean() ? hotFire : yellowFire), chooseFrameBased);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly - 6, lz + 12, (r.nextBoolean() ? hotFire : yellowFire), chooseFrameBased);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly + 7, lz + 6, (r.nextBoolean() ? hotFire : yellowFire), chooseFrameBased);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly + 7, lz + 18, (r.nextBoolean() ? hotFire : yellowFire), chooseFrameBased);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly - 7, lz + 6, (r.nextBoolean() ? hotFire : yellowFire), chooseFrameBased);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly - 7, lz + 18, (r.nextBoolean() ? hotFire : yellowFire), chooseFrameBased);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly + 6, lz + 6, (r.nextBoolean() ? hotFire : yellowFire), chooseFrameBased);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly + 6, lz + 18, (r.nextBoolean() ? hotFire : yellowFire), chooseFrameBased);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly - 6, lz + 6, (r.nextBoolean() ? hotFire : yellowFire), chooseFrameBased);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly - 6, lz + 18, (r.nextBoolean() ? hotFire : yellowFire), chooseFrameBased);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 9, ly + 9, lz + 6, (r.nextBoolean() ? hotFire : yellowFire), chooseFrameBased);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 9, ly + 9, lz + 12, (r.nextBoolean() ? hotFire : yellowFire), chooseFrameBased);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 9, ly - 9, lz + 6, (r.nextBoolean() ? hotFire : yellowFire), chooseFrameBased);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 9, ly - 9, lz + 12, (r.nextBoolean() ? hotFire : yellowFire), chooseFrameBased);
                     }
                 }
 
@@ -615,23 +688,23 @@ public class EffectGenerator {
                     for (int ln = 0; ln < launchers.size(); ln++) {
                         long launcher = launchers.get(ln);
                         int lx = ((int) (launcher) & 0xFFFFF), ly = ((int) (launcher >>> 20) & 0xFFFFF), lz = (int) (launcher >>> 40) & 0xFFFFF;
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly, lz, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly, lz + 6, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly, lz - 6, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly + 6, lz, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly - 6, lz, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly + 4, lz + 4, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly + 4, lz - 4, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly - 4, lz + 4, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly - 4, lz - 4, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly + 2, lz + 4, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly + 2, lz - 4, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly - 2, lz + 4, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly - 2, lz - 4, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly + 4, lz + 2, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly + 4, lz - 2, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly - 4, lz + 2, yellowFire - r.next(1), choose3of4);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly - 4, lz - 2, yellowFire - r.next(1), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly, lz, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly, lz + 6, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly, lz - 6, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly + 6, lz, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly - 6, lz, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly + 4, lz + 4, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly + 4, lz - 4, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly - 4, lz + 4, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly - 4, lz - 4, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly + 2, lz + 4, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly + 2, lz - 4, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly - 2, lz + 4, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly - 2, lz - 4, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly + 4, lz + 2, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly + 4, lz - 2, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly - 4, lz + 2, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 10, ly - 4, lz - 2, (r.nextBoolean() ? hotFire : yellowFire), choose3of4);
                     }
                 }
                 else if(f == 3) {
@@ -1023,69 +1096,69 @@ public class EffectGenerator {
                     for (int ln = 0; ln < launchers.size(); ln++) {
                         long launcher = launchers.get(ln);
                         int lx = ((int) (launcher) & 0xFFFFF), ly = ((int) (launcher >>> 20) & 0xFFFFF), lz = (int) (launcher >>> 40) & 0xFFFFF;
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly, lz, yellowFire - r.next(1), choose11of12);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly, lz + 8, yellowFire - r.next(1), choose11of12);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly, lz - 2, yellowFire - r.next(1), choose11of12);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly + 6, lz, yellowFire - r.next(1), choose11of12);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly - 6, lz, yellowFire - r.next(1), choose11of12);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly + 4, lz + 5, yellowFire - r.next(1), choose11of12);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly + 4, lz, yellowFire - r.next(1), choose11of12);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly - 4, lz + 5, yellowFire - r.next(1), choose11of12);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly - 4, lz, yellowFire - r.next(1), choose11of12);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly + 2, lz + 6, yellowFire - r.next(1), choose11of12);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly + 2, lz, yellowFire - r.next(1), choose11of12);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly - 2, lz + 6, yellowFire - r.next(1), choose11of12);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly - 2, lz, yellowFire - r.next(1), choose11of12);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly + 4, lz + 4, yellowFire - r.next(1), choose11of12);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly + 4, lz, yellowFire - r.next(1), choose11of12);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly - 4, lz + 4, yellowFire - r.next(1), choose11of12);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly - 4, lz, yellowFire - r.next(1), choose11of12);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 12, ly, lz, (r.nextBoolean() ? hotFire : yellowFire), choose11of12);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly, lz + 8, (r.nextBoolean() ? hotFire : yellowFire), choose11of12);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly, lz - 2, (r.nextBoolean() ? hotFire : yellowFire), choose11of12);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly + 6, lz, (r.nextBoolean() ? hotFire : yellowFire), choose11of12);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly - 6, lz, (r.nextBoolean() ? hotFire : yellowFire), choose11of12);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly + 4, lz + 5, (r.nextBoolean() ? hotFire : yellowFire), choose11of12);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly + 4, lz, (r.nextBoolean() ? hotFire : yellowFire), choose11of12);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly - 4, lz + 5, (r.nextBoolean() ? hotFire : yellowFire), choose11of12);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly - 4, lz, (r.nextBoolean() ? hotFire : yellowFire), choose11of12);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly + 2, lz + 6, (r.nextBoolean() ? hotFire : yellowFire), choose11of12);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly + 2, lz, (r.nextBoolean() ? hotFire : yellowFire), choose11of12);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly - 2, lz + 6, (r.nextBoolean() ? hotFire : yellowFire), choose11of12);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly - 2, lz, (r.nextBoolean() ? hotFire : yellowFire), choose11of12);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly + 4, lz + 4, (r.nextBoolean() ? hotFire : yellowFire), choose11of12);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly + 4, lz, (r.nextBoolean() ? hotFire : yellowFire), choose11of12);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly - 4, lz + 4, (r.nextBoolean() ? hotFire : yellowFire), choose11of12);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 8, ly - 4, lz, (r.nextBoolean() ? hotFire : yellowFire), choose11of12);
                     }
                 }
                 else if(f == 1) {
                     for (int ln = 0; ln < launchers.size(); ln++) {
                         long launcher = launchers.get(ln);
                         int lx = ((int) (launcher) & 0xFFFFF), ly = ((int) (launcher >>> 20) & 0xFFFFF), lz = (int) (launcher >>> 40) & 0xFFFFF;
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 28, ly, lz + 2 , yellowFire - r.next(1), choose10of11);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly, lz + 10, yellowFire - r.next(1), choose10of11);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly, lz     , yellowFire - r.next(1), choose10of11);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly + 6, lz + 2, yellowFire - r.next(1), choose10of11);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly - 6, lz + 2, yellowFire - r.next(1), choose10of11);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly + 4, lz + 8, yellowFire - r.next(1), choose10of11);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly + 4, lz + 2, yellowFire - r.next(1), choose10of11);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly - 4, lz + 8, yellowFire - r.next(1), choose10of11);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly - 4, lz - 2, yellowFire - r.next(1), choose10of11);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly + 2, lz + 8, yellowFire - r.next(1), choose10of11);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly + 2, lz - 2, yellowFire - r.next(1), choose10of11);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly - 2, lz + 8, yellowFire - r.next(1), choose10of11);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly - 2, lz - 2, yellowFire - r.next(1), choose10of11);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly + 4, lz + 6, yellowFire - r.next(1), choose10of11);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly + 4, lz    , yellowFire - r.next(1), choose10of11);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly - 4, lz + 6, yellowFire - r.next(1), choose10of11);
-                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly - 4, lz    , yellowFire - r.next(1), choose10of11);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 28, ly, lz + 2 , (r.nextBoolean() ? hotFire : yellowFire), choose10of11);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly, lz + 10, (r.nextBoolean() ? hotFire : yellowFire), choose10of11);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly, lz     , (r.nextBoolean() ? hotFire : yellowFire), choose10of11);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly + 6, lz + 2, (r.nextBoolean() ? hotFire : yellowFire), choose10of11);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly - 6, lz + 2, (r.nextBoolean() ? hotFire : yellowFire), choose10of11);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly + 4, lz + 8, (r.nextBoolean() ? hotFire : yellowFire), choose10of11);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly + 4, lz + 2, (r.nextBoolean() ? hotFire : yellowFire), choose10of11);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly - 4, lz + 8, (r.nextBoolean() ? hotFire : yellowFire), choose10of11);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly - 4, lz - 2, (r.nextBoolean() ? hotFire : yellowFire), choose10of11);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly + 2, lz + 8, (r.nextBoolean() ? hotFire : yellowFire), choose10of11);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly + 2, lz - 2, (r.nextBoolean() ? hotFire : yellowFire), choose10of11);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly - 2, lz + 8, (r.nextBoolean() ? hotFire : yellowFire), choose10of11);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly - 2, lz - 2, (r.nextBoolean() ? hotFire : yellowFire), choose10of11);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly + 4, lz + 6, (r.nextBoolean() ? hotFire : yellowFire), choose10of11);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly + 4, lz    , (r.nextBoolean() ? hotFire : yellowFire), choose10of11);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly - 4, lz + 6, (r.nextBoolean() ? hotFire : yellowFire), choose10of11);
+                        ShapeGenerator.line(grid, lx, ly, lz, lx + 24, ly - 4, lz    , (r.nextBoolean() ? hotFire : yellowFire), choose10of11);
                     }
                 }
                 else if(f == 2) {
                     for (int ln = 0; ln < launchers.size(); ln++) {
                         long launcher = launchers.get(ln);
                         int lx = ((int) (launcher) & 0xFFFFF), ly = ((int) (launcher >>> 20) & 0xFFFFF), lz = (int) (launcher >>> 40) & 0xFFFFF;
-                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 40, ly, lz + 2 , yellowFire - r.next(1), choose9of10);
-                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly, lz + 10, yellowFire - r.next(1), choose9of10);
-                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly, lz     , yellowFire - r.next(1), choose9of10);
-                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly + 6, lz + 5, yellowFire - r.next(1), choose9of10);
-                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly - 6, lz + 5, yellowFire - r.next(1), choose9of10);
-                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly + 4, lz + 10, yellowFire - r.next(1), choose9of10);
-                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly + 4, lz + 4, yellowFire - r.next(1), choose9of10);
-                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly - 4, lz + 10, yellowFire - r.next(1), choose9of10);
-                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly - 4, lz + 4, yellowFire - r.next(1), choose9of10);
-                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly + 2, lz + 10, yellowFire - r.next(1), choose9of10);
-                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly + 2, lz + 4, yellowFire - r.next(1), choose9of10);
-                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly - 2, lz + 10, yellowFire - r.next(1), choose9of10);
-                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly - 2, lz + 4, yellowFire - r.next(1), choose9of10);
-                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly + 4, lz + 8, yellowFire - r.next(1), choose9of10);
-                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly + 4, lz + 2, yellowFire - r.next(1), choose9of10);
-                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly - 4, lz + 8, yellowFire - r.next(1), choose9of10);
-                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly - 4, lz + 2, yellowFire - r.next(1), choose9of10);
+                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 40, ly, lz + 2 , (r.nextBoolean() ? hotFire : yellowFire), choose9of10);
+                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly, lz + 10, (r.nextBoolean() ? hotFire : yellowFire), choose9of10);
+                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly, lz     , (r.nextBoolean() ? hotFire : yellowFire), choose9of10);
+                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly + 6, lz + 5, (r.nextBoolean() ? hotFire : yellowFire), choose9of10);
+                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly - 6, lz + 5, (r.nextBoolean() ? hotFire : yellowFire), choose9of10);
+                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly + 4, lz + 10, (r.nextBoolean() ? hotFire : yellowFire), choose9of10);
+                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly + 4, lz + 4, (r.nextBoolean() ? hotFire : yellowFire), choose9of10);
+                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly - 4, lz + 10, (r.nextBoolean() ? hotFire : yellowFire), choose9of10);
+                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly - 4, lz + 4, (r.nextBoolean() ? hotFire : yellowFire), choose9of10);
+                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly + 2, lz + 10, (r.nextBoolean() ? hotFire : yellowFire), choose9of10);
+                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly + 2, lz + 4, (r.nextBoolean() ? hotFire : yellowFire), choose9of10);
+                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly - 2, lz + 10, (r.nextBoolean() ? hotFire : yellowFire), choose9of10);
+                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly - 2, lz + 4, (r.nextBoolean() ? hotFire : yellowFire), choose9of10);
+                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly + 4, lz + 8, (r.nextBoolean() ? hotFire : yellowFire), choose9of10);
+                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly + 4, lz + 2, (r.nextBoolean() ? hotFire : yellowFire), choose9of10);
+                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly - 4, lz + 8, (r.nextBoolean() ? hotFire : yellowFire), choose9of10);
+                        ShapeGenerator.line(previousBonus, lx, ly, lz, lx + 36, ly - 4, lz + 2, (r.nextBoolean() ? hotFire : yellowFire), choose9of10);
                     }
                 }
                 if(f >= 2 && f <= 6 && previousBonus != null){
