@@ -93,6 +93,24 @@ public class ColorGuardAssetsCBoxy extends ApplicationAdapter {
         VoxIOExtended.SOAK = false;
         VoxIOExtended.CG_C = true;
         Tools3D.SHADOWS = true;
+
+        EffectGenerator.missileBody = 10;
+        EffectGenerator.missileHead = 194;
+        EffectGenerator.shadow = 2;
+        EffectGenerator.smoke = 31;
+        EffectGenerator.shock = 108;
+        EffectGenerator.ember = 131;
+        EffectGenerator.hotFire = 132;
+        EffectGenerator.yellowFire = 141;
+        EffectGenerator.sparks = 144;
+        EffectGenerator.flicker = 41;
+        EffectGenerator.launch = 233;
+        EffectGenerator.trail = 234;
+        EffectGenerator.glow = 153;
+        EffectGenerator.red = 220;
+        EffectGenerator.terminal = 66;
+        EffectGenerator.alternate = 3;
+
         armies = new String[]{
                 "Dark",
                 "White",

@@ -51,21 +51,23 @@ public class EffectGenerator {
 
     public static final WhiskerRandom r = new WhiskerRandom(123456789L);
 
-    public static final int missileBody = 5;
-    public static final int missileHead = 27;
-    public static final int shadow = 66;
-    public static final int smoke = 67;
-    public static final int shock = 97;
-    public static final int ember = 113;
-    public static final int hotFire = 114;
-    public static final int yellowFire = 115;
-    public static final int sparks = 127;
-    public static final int flicker = 140;
-    public static final int launch = 201;
-    public static final int trail = 202;
-    public static final int glow = 81;
-    public static final int red = 103;
-    public static final int terminal = 163;
+    public static int missileBody = 5;
+    public static int missileHead = 27;
+    public static int shadow = 66;
+    public static int smoke = 67;
+    public static int shock = 97;
+    public static int ember = 113;
+    public static int hotFire = 114;
+    public static int yellowFire = 115;
+    public static int sparks = 127;
+    public static int flicker = 140;
+    public static int launch = 201;
+    public static int trail = 202;
+    public static int glow = 81;
+    public static int red = 103;
+    public static int terminal = 163;
+    /** How far apart primary launch and trail are from the secondary launch and trail. */
+    public static int alternate = 8;
 
 
     public static byte[][][][] fireballAnimation(byte[][][] initial, int frames, int trimLevel, int blowback){
@@ -168,7 +170,7 @@ public class EffectGenerator {
                         byte color = vls[x][y][z];
                         if ((color - 1 & 255) < 191) {
                             if((color == hotFire || color == yellowFire || color == smoke) && r.nextInt(f1 + f1) >= frames) {
-                                color = smoke;
+                                color = (byte) smoke;
                             }
                             float zMove = f1 * ((r.nextFloat() + r.nextFloat()) * 0.8f + 0.3f);
                             float xMove = r.nextFloat(2f) - 1f;
@@ -269,7 +271,7 @@ public class EffectGenerator {
             case 3:
             case 4:
             case 5:
-                return yellowFire;
+                return (byte) yellowFire;
             case 6:
             case 7:
             case 8:
@@ -278,9 +280,9 @@ public class EffectGenerator {
             case 11:
             case 12:
             case 13:
-                return hotFire;
+                return (byte) hotFire;
             default:
-                return smoke;
+                return (byte) smoke;
         }
     }
 
@@ -293,14 +295,14 @@ public class EffectGenerator {
             int z = zInitial + r.nextInt(5);
             for (int f = startFrame, p = 0; p < frames && f < grids.length; f++, p++) {
                 if (p == 0) {
-                    grids[f][x][y][z] = sparks;
+                    grids[f][x][y][z] = (byte) sparks;
                 } else {
                     for (int i = p; i <= p + (big ? p + 3 + n : p); i++) {
                         if(r.next(6) < 50)
                             grids[f]
                                     [Math.min(Math.max(MathUtils.round(x + i * xAngle),  0),  grids[0].length)]
                                     [Math.min(Math.max(MathUtils.round(y + i * yAngle),  0),  grids[0][0].length)]
-                                    [Math.min(Math.max(MathUtils.round(z + i * zAngle),  0),  grids[0][0][0].length)] = sparks;
+                                    [Math.min(Math.max(MathUtils.round(z + i * zAngle),  0),  grids[0][0][0].length)] = (byte) sparks;
                     }
                 }
             }
@@ -317,7 +319,7 @@ public class EffectGenerator {
         final int gridLimit = next[0].grids.size();
         boolean foundAny = false;
         for (int g = 0; g < gridLimit; g++) {
-            LongOrderedSet ls = next[0].markers.get(g).get(launch + which * 8);
+            LongOrderedSet ls = next[0].markers.get(g).get(launch + which * alternate);
             if (ls == null)
                 continue;
             foundAny = true;
@@ -376,7 +378,7 @@ public class EffectGenerator {
         final int gridLimit = next[0].grids.size();
         boolean foundAny = false;
         for (int g = 0; g < gridLimit; g++) {
-            LongOrderedSet ls = next[0].markers.get(g).get(launch + which * 8);
+            LongOrderedSet ls = next[0].markers.get(g).get(launch + which * alternate);
             if (ls == null)
                 continue;
             foundAny = true;
@@ -423,7 +425,7 @@ public class EffectGenerator {
         Choice choose1of2 = ((x, y, z) -> r.nextLong() < 0L);
 
         for (int g = 0; g < gridLimit; g++) {
-            LongOrderedSet ls = next[0].markers.get(g).get(launch + which * 8);
+            LongOrderedSet ls = next[0].markers.get(g).get(launch + which * alternate);
             if (ls == null)
                 continue;
             foundAny = true;
@@ -571,7 +573,7 @@ public class EffectGenerator {
         Choice choose1of2 = ((x, y, z) -> r.nextLong() < 0L);
 
         for (int g = 0; g < gridLimit; g++) {
-            LongOrderedSet ls = next[0].markers.get(g).get(launch + which * 8);
+            LongOrderedSet ls = next[0].markers.get(g).get(launch + which * alternate);
             if (ls == null)
                 continue;
             foundAny = true;
@@ -722,10 +724,10 @@ public class EffectGenerator {
         Choice choose1of2 = ((x, y, z) -> r.nextLong() < 0L);
 
         for (int g = 0; g < gridLimit; g++) {
-            LongOrderedSet ls = next[0].markers.get(g).get(launch + which * 8);
+            LongOrderedSet ls = next[0].markers.get(g).get(launch + which * alternate);
             if (ls == null)
                 continue;
-            LongOrderedSet ts = next[0].markers.get(g).get(trail + which * 8);
+            LongOrderedSet ts = next[0].markers.get(g).get(trail + which * alternate);
             foundAny = true;
             LongList launchers = new LongList(ls.size() >>> 3);
             for (int i = 0; i < ls.size(); i++) {
@@ -894,7 +896,7 @@ public class EffectGenerator {
         Choice choose1of4 = ((x, y, z) -> r.next(2) == 0);
 
         for (int g = 0; g < gridLimit; g++) {
-            LongOrderedSet ls = next[0].markers.get(g).get(launch + which * 8);
+            LongOrderedSet ls = next[0].markers.get(g).get(launch + which * alternate);
             if (ls == null)
                 continue;
             foundAny = true;
@@ -1002,7 +1004,7 @@ public class EffectGenerator {
         Choice choose1of2 = ((x, y, z) -> r.nextLong() < 0L);
 
         for (int g = 0; g < gridLimit; g++) {
-            LongOrderedSet ls = next[0].markers.get(g).get(launch + which * 8);
+            LongOrderedSet ls = next[0].markers.get(g).get(launch + which * alternate);
             if (ls == null)
                 continue;
             foundAny = true;
@@ -1178,7 +1180,7 @@ public class EffectGenerator {
         boolean foundAny = false;
 
         for (int g = 0; g < gridLimit; g++) {
-            LongOrderedSet ls = next[0].markers.get(g).get(launch + which * 8);
+            LongOrderedSet ls = next[0].markers.get(g).get(launch + which * alternate);
             if (ls == null)
                 continue;
             foundAny = true;
@@ -1255,7 +1257,7 @@ public class EffectGenerator {
         Choice choose1of256 = ((x, y, z) -> r.next(8) == 0);
         Choice choose1of512 = ((x, y, z) -> r.next(9) == 0);
         for (int g = 0; g < gridLimit; g++) {
-            LongOrderedSet ls = next[0].markers.get(g).get(launch + which * 8);
+            LongOrderedSet ls = next[0].markers.get(g).get(launch + which * alternate);
             if (ls == null)
                 continue;
             foundAny = true;
@@ -1315,7 +1317,7 @@ public class EffectGenerator {
         Choice choose1of256 = ((x, y, z) -> r.next(8) == 0);
         Choice choose1of512 = ((x, y, z) -> r.next(9) == 0);
         for (int g = 0; g < gridLimit; g++) {
-            LongOrderedSet ls = next[0].markers.get(g).get(launch + which * 8);
+            LongOrderedSet ls = next[0].markers.get(g).get(launch + which * alternate);
             if (ls == null)
                 continue;
             foundAny = true;
@@ -1412,7 +1414,7 @@ public class EffectGenerator {
         Choice choose3of4 = ((x, y, z) -> r.next(2) != 0);
 
         for (int g = 0; g < gridLimit; g++) {
-            LongOrderedSet ls = next[0].markers.get(g).get(launch + which * 8);
+            LongOrderedSet ls = next[0].markers.get(g).get(launch + which * alternate);
             if (ls == null)
                 continue;
             foundAny = true;
@@ -1468,7 +1470,7 @@ public class EffectGenerator {
         boolean foundAny = false;
 
         for (int g = 0; g < gridLimit; g++) {
-            LongOrderedSet ls = next[0].markers.get(g).get(launch + which * 8);
+            LongOrderedSet ls = next[0].markers.get(g).get(launch + which * alternate);
             if (ls == null)
                 continue;
             foundAny = true;
