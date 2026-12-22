@@ -77,7 +77,9 @@ public class VoxMaterial {
 		//19 The material with the greatest priority in a group of pixels is always rendered if greater than 0.
 		_priority("Priority"),
 		//20 used in newer MV instead of a separate MaterialType
-		_type("Type")
+		_type("Type"),
+		//21 used to indicate marker voxels in special renderers, like ColorGuard
+		_marker("Marker"),
 		;
 		
 		public String name;

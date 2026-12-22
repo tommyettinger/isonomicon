@@ -700,7 +700,7 @@ public class Stuff {
             new Stuff("magic ember spawner", 218, "Transparency 1.0", 219, 1, 218, 9),
             new Stuff("magic ember", 219, "Roughness 0.0 Reflection 0.2 Emission 0.45 Missing 0.3 Rise 0.3 Dapple 0.3 Vary 0.4 Disperse -0.1", 219, 8, 218, 7, 31, 1),
             new Stuff("constant red", 220, "Damage 220"), /*start of bold saturation, ungrouped; red*/
-            new Stuff("head to neck", 221, "Transparency 1.0 Damage 221"),
+            new Stuff("head to neck", 221, "Transparency 1.0 Damage 221 Marker 1"),
             new Stuff("unused 222", 222, "Transparency 1.0"),
             new Stuff("unused 223", 223, "Transparency 1.0"),
             new Stuff("unused 224", 224, "Transparency 1.0"),
@@ -712,14 +712,14 @@ public class Stuff {
             new Stuff("glowing mark 3", 230, 195, "Roughness 0.0 Reflection 0.0 Emission 0.2", 227, 1),
             new Stuff("unused 231", 231, "Transparency 1.0"),
             new Stuff("constant yellow", 232, "Damage 232"),
-            new Stuff("primary weapon front", 233, "Transparency 1.0 Damage 233"), /*row 30; lime yellow*/
-            new Stuff("primary weapon rear", 234, "Transparency 1.0 Damage 234"),
+            new Stuff("primary weapon front", 233, "Transparency 1.0 Damage 233 Marker 1"), /*row 30; lime yellow*/
+            new Stuff("primary weapon rear", 234, "Transparency 1.0 Damage 234 Marker 1"),
             new Stuff("miasma", 235, 170, "Roughness 0.6 Reflection 0.0 Swirl 0.35 Transparency 0.3"),
-            new Stuff("secondary weapon front", 236, "Transparency 1.0 Damage 236"),
-            new Stuff("secondary weapon rear", 237, "Transparency 1.0 Damage 237"),
+            new Stuff("secondary weapon front", 236, "Transparency 1.0 Damage 236 Marker 1"),
+            new Stuff("secondary weapon rear", 237, "Transparency 1.0 Damage 237 Marker 1"),
             new Stuff("constant green", 238, "Damage 238"),
             new Stuff("unused 239", 239, "Transparency 1.0"),
-            new Stuff("floor reserved", 240, 0, "Roughness 0.25 Reflection 0.0 Damage 240"),
+            new Stuff("floor reserved", 240, 0, "Roughness 0.25 Reflection 0.0 Damage 240 Marker 1"),
             new Stuff("cloud", 241, 15, "Roughness 0.6 Reflection 0.0 Swirl 0.2 Transparency 0.4"), /*row 31; cyan*/
             new Stuff("unused 242", 242, "Transparency 1.0"),
             new Stuff("dissipating magic", 243, "Roughness 0.5 Reflection 0.0 Missing 0.05 Rise 0.4 Dapple 0.1 Vary -0.1 Disperse 0.3 Emission 0.07", 0, 2, 243, 7),
@@ -734,7 +734,7 @@ public class Stuff {
             new Stuff("unused 252", 252, "Transparency 1.0"),
             new Stuff("unused 253", 253, "Transparency 1.0"),
             new Stuff("unused 254", 254, "Transparency 1.0"),
-            new Stuff("connector sentinel", 255, "Transparency 1.0 Damage 255"),
+            new Stuff("connector sentinel", 255, "Transparency 1.0 Damage 255 Marker 1"),
     };
     public static final IntObjectMap<VoxMaterial> MATERIALS_A = new IntObjectMap<>(256);
     public static final IntObjectMap<VoxMaterial> MATERIALS_B = new IntObjectMap<>(256);

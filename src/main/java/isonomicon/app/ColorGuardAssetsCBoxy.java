@@ -91,6 +91,7 @@ public class ColorGuardAssetsCBoxy extends ApplicationAdapter {
         VoxIOExtended.GENERAL = false;
         VoxIOExtended.SCALE = true;
         VoxIOExtended.SOAK = false;
+        VoxIOExtended.CG_C = true;
         Tools3D.SHADOWS = true;
         armies = new String[]{
                 "Dark",
@@ -258,14 +259,14 @@ public class ColorGuardAssetsCBoxy extends ApplicationAdapter {
                 VoxModel original = voxels.copy();
                 if(DAMAGED > 0f) {
                     for (int j = 0; j < original.grids.size(); j++) {
-                        Stuff.damage(Stuff.STUFFS_B, original.grids.get(j), DAMAGED);
+                        Stuff.damage(Stuff.STUFFS_C, original.grids.get(j), DAMAGED);
                     }
                 }
                 for (int i = 0; i < 4; i++) {
                     voxels = original.copy();
                     for (int f = 0; f < 4; f++) {
                         for (int j = 0; j < voxels.grids.size(); j++) {
-                            Stuff.evolve(Stuff.STUFFS_B, voxels.grids.get(j), f);
+                            Stuff.evolve(Stuff.STUFFS_C, voxels.grids.get(j), f);
                         }
                         renderer.drawModelSimple(voxels, i * 0.25f, 0f, 0f, f, 0.00f, 0.00f, 0.00f);
                         if(png != null){
@@ -333,7 +334,7 @@ public class ColorGuardAssetsCBoxy extends ApplicationAdapter {
                         EffectGenerator.r.setSeed(unit.name.hashCode() ^ which);
                         if(DAMAGED > 0f) {
                             for (int j = 0; j < original.grids.size(); j++) {
-                                Stuff.damage(Stuff.STUFFS_B, original.grids.get(j), DAMAGED);
+                                Stuff.damage(Stuff.STUFFS_C, original.grids.get(j), DAMAGED);
                             }
                         }
                         for (int i = 0; i < 4; i++) {
@@ -341,7 +342,7 @@ public class ColorGuardAssetsCBoxy extends ApplicationAdapter {
                             for (int f = 0; f < frames.length; f++) {
                                 if (f > 0) frames[f] = frames[f - 1].copy();
                                 for (int j = 0; j < frames[f].grids.size(); j++) {
-                                    Stuff.evolve(Stuff.STUFFS_B, frames[f].grids.get(j), f);
+                                    Stuff.evolve(Stuff.STUFFS_C, frames[f].grids.get(j), f);
                                 }
                             }
                             EffectGenerator.Effect effect = EffectGenerator.KNOWN_EFFECTS.get(attack);
@@ -478,7 +479,7 @@ public class ColorGuardAssetsCBoxy extends ApplicationAdapter {
                 VoxModel original = voxels.copy();
                 if(DAMAGED > 0f) {
                     for (int j = 0; j < original.grids.size(); j++) {
-                        Stuff.damage(Stuff.STUFFS_B, original.grids.get(j), DAMAGED);
+                        Stuff.damage(Stuff.STUFFS_C, original.grids.get(j), DAMAGED);
                     }
                 }
 
@@ -486,7 +487,7 @@ public class ColorGuardAssetsCBoxy extends ApplicationAdapter {
                     voxels = original.copy();
                     for (int f = 0; f < 4; f++) {
                         for (int j = 0; j < voxels.grids.size(); j++) {
-                            Stuff.evolve(Stuff.STUFFS_B, voxels.grids.get(j), f);
+                            Stuff.evolve(Stuff.STUFFS_C, voxels.grids.get(j), f);
                         }
                         renderer.drawModelSimple(voxels, i * 0.25f, 0f, 0f, f, 0.00f, 0.00f, 0.00f);
                         if (png != null) {
@@ -549,7 +550,7 @@ public class ColorGuardAssetsCBoxy extends ApplicationAdapter {
                         EffectGenerator.r.setSeed(unit.name.hashCode() ^ which);
                         if(DAMAGED > 0f) {
                             for (int j = 0; j < original.grids.size(); j++) {
-                                Stuff.damage(Stuff.STUFFS_B, original.grids.get(j), DAMAGED);
+                                Stuff.damage(Stuff.STUFFS_C, original.grids.get(j), DAMAGED);
                             }
                         }
                         for (int i = 0; i < 4; i++) {
@@ -557,7 +558,7 @@ public class ColorGuardAssetsCBoxy extends ApplicationAdapter {
                             for (int f = 0; f < frames.length; f++) {
                                 if (f > 0) frames[f] = frames[f - 1].copy();
                                 for (int j = 0; j < frames[f].grids.size(); j++) {
-                                    Stuff.evolve(Stuff.STUFFS_B, frames[f].grids.get(j), f);
+                                    Stuff.evolve(Stuff.STUFFS_C, frames[f].grids.get(j), f);
                                 }
                             }
                             EffectGenerator.Effect effect = EffectGenerator.KNOWN_EFFECTS.get(attack);
@@ -671,8 +672,8 @@ public class ColorGuardAssetsCBoxy extends ApplicationAdapter {
         {
             voxels = new VoxModel();
 //            BoxyRenderer2025.shrink = 1;
-            renderer = new BoxyRenderer(120, Stuff.STUFFS_B);
-            renderer.palette(Coloring.BETTS64);
+            renderer = new BoxyRenderer(120, Stuff.STUFFS_C);
+            renderer.palette(Coloring.YAM4);
             renderer.saturation(0f);
             voxels.links.clear();
             IntObjectMap<float[]> links = new IntObjectMap<>(1);
@@ -709,7 +710,7 @@ public class ColorGuardAssetsCBoxy extends ApplicationAdapter {
 //                    }
 //                }
 //            }
-            Stuff.evolve(Stuff.STUFFS_B, fireSeed, -1);
+            Stuff.evolve(Stuff.STUFFS_C, fireSeed, -1);
             EffectGenerator.r.setSeed(1);
             byte[][][][] explosion = EffectGenerator.fireballAnimation(fireSeed, 12, 3, 0);
             Pixmap pixmap;
@@ -720,7 +721,7 @@ public class ColorGuardAssetsCBoxy extends ApplicationAdapter {
                 for (int f = 0; f < explosion.length; f++) {
                     voxels.grids.clear();
                     voxels.grids.add(explosion[f]);
-//                    Stuff.evolve(Stuff.STUFFS_B, fireSeed, f);
+//                    Stuff.evolve(Stuff.STUFFS_C, fireSeed, f);
 //                    voxels.grids.add(fireSeed);
                     renderer.drawModelSimple(voxels, i * 0.25f, 0f, 0f, f, 0.00f, 0.00f, 0.00f);
                     if(png != null) {
@@ -772,12 +773,13 @@ public class ColorGuardAssetsCBoxy extends ApplicationAdapter {
                     voxels = original.copy();
                     for (int f = 0; f < 1; f++) {
                         renderer.drawModelSimple(voxels, i * 0.25f, 0f, 0f, f, 0.00f, 0.00f, 0.00f);
-                        if (n == 0)
-                            if(png != null) {
+                        if (n == 0) {
+                            if (png != null) {
                                 png.write(Gdx.files.local(outDir + "/lab/Landscape/" + name + "_angle" + i + "_" + f + ".png"), renderer.palettePixmap);
 //                                png.write(Gdx.files.local(outDir + "/lab/Landscape/" + name + "_shadow_angle" + i + "_" + f + ".png"), renderer.shadowPixmap);
                             }
-                        if(LAB_ONLY) continue;
+                            if (LAB_ONLY) continue;
+                        }
 //                        renderer.shadowPixmap.drawPixmap(renderer.palettePixmap, 0, 0);
                         t.draw(renderer.palettePixmap, 0, 0);
                         fb.begin();
@@ -845,8 +847,8 @@ public class ColorGuardAssetsCBoxy extends ApplicationAdapter {
 
             int nameStart = Math.max((name+suffix).lastIndexOf('/'), (name+suffix).lastIndexOf('\\')) + 1;
             this.name = (name+suffix).substring(nameStart, (name+suffix).indexOf('.', nameStart));
-            renderer = new BoxyRenderer(voxels.grids.get(0).length, Stuff.STUFFS_B);
-            renderer.palette(Coloring.BETTS64);
+            renderer = new BoxyRenderer(voxels.grids.get(0).length, Stuff.STUFFS_C);
+            renderer.palette(Coloring.YAM4);
             renderer.saturation(0f);
             
         } catch (FileNotFoundException e) {

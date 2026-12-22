@@ -7,6 +7,7 @@ import com.github.tommyettinger.ds.LongOrderedSet;
 import com.github.tommyettinger.ds.support.util.IntIterator;
 import com.github.yellowstonegames.core.StringTools;
 import isonomicon.io.LittleEndianDataInputStream;
+import isonomicon.physical.Stuff;
 import isonomicon.physical.Tools3D;
 import isonomicon.physical.VoxMaterial;
 
@@ -46,6 +47,11 @@ public class VoxIOExtended {
      * Can be set to false if old or incorrectly-made models need to be loaded.
      */
     public static boolean USE_MATERIALS = true;
+    /**
+     * Should only be set to true when {@link #GENERAL} is false and using {@link isonomicon.physical.Stuff#STUFFS_C}.
+     */
+    public static boolean CG_C = false;
+
     public static int minX = Integer.MAX_VALUE;
     public static int maxX;
     public static int minY = Integer.MAX_VALUE;
@@ -193,8 +199,32 @@ public class VoxIOExtended {
                             //If you are using this as a general .vox parser, use the following line only:
                             if(GENERAL)
                                 voxelData[x][y][z] = color;
-                            else {
-                                //If you are using this as Isonomicon's special parser, also use the following if/else:
+                            else if(CG_C) {
+                                //If you are using this as the ColorGuard effect parser, also use the following if/else:
+                                if (Stuff.STUFFS_C[color & 255].material.getTrait(VoxMaterial.MaterialTrait._marker) == 0) {
+                                    voxelData[x][y][z] = color;
+                                } else // Some materials are used for link markers, and don't show.
+                                {
+                                    float[] ln;
+                                    if ((ln = linkage.get(color)) == null) {
+                                        ln = new float[]{x, y, z, 1f};
+                                    } else {
+                                        ln[0] += x;
+                                        ln[1] += y;
+                                        ln[2] += z;
+                                        ln[3]++;
+                                    }
+                                    linkage.put(color, ln);
+
+                                    LongOrderedSet ls;
+                                    if ((ls = markers.get(color & 255)) == null) {
+                                        ls = new LongOrderedSet(16);
+                                    }
+                                    ls.add(((x & 0xFFFFFL) | (y & 0xFFFFFL) << 20 | (z & 0xFFFFFL) << 40) << 1);
+                                    markers.put(color & 255, ls);
+                                }
+                            } else {
+                                //If you are using this as the ColorGuard effect parser, also use the following if/else:
                                 if ((color & 0xC0) != 0xC0) {
                                     voxelData[x][y][z] = color;
                                 } else // The last 64 indices are used for link markers, and don't show.
