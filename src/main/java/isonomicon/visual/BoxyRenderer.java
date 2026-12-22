@@ -782,6 +782,7 @@ public class BoxyRenderer {
                             VoxMaterial m = stuffs[Math.min(v & 255, stuffs.length - 1)].material;
                             if((frame & 1) != m.getTrait(VoxMaterial.MaterialTrait._frame)
                                     && m.getTrait(VoxMaterial.MaterialTrait._emit) == 0f
+                                    && m.getTrait(VoxMaterial.MaterialTrait._alpha) < 1f
                                     && Tools3D.randomizePointRare(x, y, z, frame) >= m.getTrait(VoxMaterial.MaterialTrait._metal)) {
                                 blobShadow.current.insert(x + (1 << shrink), y + (1 << shrink));
                             }
