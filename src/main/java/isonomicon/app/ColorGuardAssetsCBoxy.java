@@ -109,6 +109,18 @@ public class ColorGuardAssetsCBoxy extends ApplicationAdapter {
         EffectGenerator.glow = 153;
         EffectGenerator.red = 220;
         EffectGenerator.terminal = 66;
+        EffectGenerator.splashHighest = 87;
+        EffectGenerator.splashCurl = 88;
+
+        EffectGenerator.fireToWater.clear();
+        EffectGenerator.fireToWater.putPairsPrimitive(
+                EffectGenerator.hotFire, EffectGenerator.splashCurl,
+                EffectGenerator.ember, EffectGenerator.splashHighest,
+                EffectGenerator.yellowFire, EffectGenerator.splashCurl,
+                EffectGenerator.sparks, EffectGenerator.splashCurl,
+                EffectGenerator.smoke, 0);
+
+
         EffectGenerator.alternate = 3;
 
         armies = new String[]{

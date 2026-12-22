@@ -66,6 +66,11 @@ public class EffectGenerator {
     public static int glow = 81;
     public static int red = 103;
     public static int terminal = 163;
+    public static int splashHighest = 87;
+    public static int splashCurl = 88;
+
+    public static IntIntMap fireToWater = IntIntMap.withPrimitive(hotFire, splashCurl, ember, splashHighest, yellowFire, splashCurl, sparks, splashCurl, smoke, 0);
+
     /** How far apart primary launch and trail are from the secondary launch and trail. */
     public static int alternate = 8;
 
@@ -1633,8 +1638,6 @@ public class EffectGenerator {
         }
         return next;
     }
-
-    static final IntIntMap fireToWater = IntIntMap.withPrimitive(hotFire, 88, ember, 87, yellowFire, 88, sparks, 88, smoke, 0);
 
     public static VoxModel[] torpedoReceiveAnimation(int size, int frames, int distance){
         VoxModel[] next = new VoxModel[frames];
