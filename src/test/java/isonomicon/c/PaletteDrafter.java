@@ -26,7 +26,8 @@ public class PaletteDrafter extends ApplicationAdapter {
     /**
      * Change this if ColorGuardAssets was just run, to match the current date.
      */
-    public static final String outDir = "out/c/special_lab/";
+    public static final String outDir = "out/boxy/cg_c/Dec 22, 2026/shrink2_human/lab/";
+//    public static final String outDir = "out/c/special_lab/";
 
     public static final String vertex = "attribute vec4 a_position;\n" +
             "attribute vec4 a_color;\n" +
@@ -190,10 +191,11 @@ public class PaletteDrafter extends ApplicationAdapter {
 //        String name = "Lomuk";
 //        String name = "Damned";
 //        String name = "Figure";
-        String name = "Pandora";
+//        String name = "Pandora";
+        String name = "Infantry";
 
         images = new Texture[32];
-        for (int a = 0, i = 0; a < 8; a++) {
+        for (int a = 0, i = 0; a < 4; a++) {
             for (int f = 0; f < 4; f++) {
                 images[i++] = new Texture(Gdx.files.local(outDir+name+"/"+name+"_angle"+a+"_"+f+".png"));
             }
@@ -369,7 +371,7 @@ public class PaletteDrafter extends ApplicationAdapter {
         batch.getShader().setUniformi("u_texPalette", 1);
         Gdx.gl.glActiveTexture(GL20.GL_TEXTURE0);
         batch.setColor(0f, 0.5f, 0.5f, 1f);
-        Texture img = images[(int) (TimeUtils.timeSinceMillis(startTime) >>> 8) & 31];
+        Texture img = images[(int) (TimeUtils.timeSinceMillis(startTime) >>> 8) & 15];
         batch.draw(img, 0, 0, img.getWidth(), img.getHeight());
         batch.end();
 
