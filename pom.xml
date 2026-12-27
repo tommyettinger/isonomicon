@@ -68,19 +68,18 @@
     </repositories>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.version>3.8.1</maven.compiler.version>
-        <maven.javadoc.version>3.4.0</maven.javadoc.version>
-        <maven.resources.version>3.2.0</maven.resources.version>
-        <maven.source.version>3.2.1</maven.source.version>
+        <maven.compiler.version>3.16.0</maven.compiler.version>
+        <maven.javadoc.version>3.12.0</maven.javadoc.version>
+        <maven.source.version>3.5.0</maven.source.version>
         <maven.gpg.version>1.6</maven.gpg.version>
         <jdk.version>21</jdk.version>
         <junit.version>4.13.2</junit.version>
         <anim8.version>0.7.0</anim8.version>
-        <squidsquad.version>4.0.13</squidsquad.version><!-- was d9d22db854, before that 9226756bfe, 60828c4a1c, fcf95825bd, fa55957446, 1a58b4cb26 -->
+        <squidsquad.version>4.0.14</squidsquad.version><!-- was d9d22db854, before that 9226756bfe, 60828c4a1c, fcf95825bd, fa55957446, 1a58b4cb26 -->
         <gdx.version>1.14.2</gdx.version>
-        <digital.version>0.10.3</digital.version>
-        <juniper.version>0.11.0</juniper.version>
-        <jdkgdxds.version>2.1.9</jdkgdxds.version>
+        <digital.version>0.10.4</digital.version>
+        <juniper.version>0.11.1</juniper.version>
+        <jdkgdxds.version>2.1.10</jdkgdxds.version>
         <colorful.version>0.10.0</colorful.version>
     </properties>
 
@@ -162,13 +161,13 @@
         <dependency>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-source-plugin</artifactId>
-            <version>3.3.0</version>
+            <version>3.5.0</version>
             <type>maven-plugin</type>
         </dependency>
         <dependency>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-javadoc-plugin</artifactId>
-            <version>3.5.0</version>
+            <version>3.12.0</version>
             <type>maven-plugin</type>
         </dependency>
     </dependencies>
