@@ -28,7 +28,7 @@ public class NoiseRenderer extends ApplicationAdapter {
     private SmudgeRenderer renderer;
     private Noise noise;
 
-    private static final int SMALL_SIZE = 64, MID_SIZE = SMALL_SIZE << 1, LARGE_SIZE = SMALL_SIZE << 2;
+    private static final int SMALL_SIZE = 32, MID_SIZE = SMALL_SIZE << 1, LARGE_SIZE = SMALL_SIZE << 2;
     private byte[][][] tempVoxels = new byte[SMALL_SIZE][SMALL_SIZE][SMALL_SIZE];
     private byte[][][] midVoxels = new byte[MID_SIZE][MID_SIZE][MID_SIZE];
     private byte[][][] voxels = new byte[LARGE_SIZE][LARGE_SIZE][LARGE_SIZE];
@@ -48,7 +48,7 @@ public class NoiseRenderer extends ApplicationAdapter {
 //        noise2 = new FastNoise(-4321, 0x1p-4f, FastNoise.PERLIN_FRACTAL, 2);
         noise.setFractalType(Noise.RIDGED_MULTI);
 //        noise.setFractalType(Noise.FBM);
-        noise.setPointHash(new CubeHash(~noise.getSeed(), 8));
+        noise.setPointHash(new FlawedPointHash.CubeHash(~noise.getSeed(), 8));
         this.name = "Noise_"+Base.BASE36.unsigned(noise.getSeed());
 
         long startTime = TimeUtils.millis();
@@ -122,22 +122,25 @@ public class NoiseRenderer extends ApplicationAdapter {
     }
 
     public void load(int frame) {
-        int sum = 0;
+//        int sum = 0;
         for (int x = 0; x < tempVoxels.length; x++) {
             for (int y = 0; y < tempVoxels[0].length; y++) {
                 for (int z = 0; z < tempVoxels[0][0].length; z++) {
 //                    sum += (tempVoxels[x][y][z] = (byte) ((Float.floatToRawIntBits(noise.getConfiguredNoise(x, y, z, frame)) >> 31) & 81)); // gray-green
 //                    sum += (tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getConfiguredNoise(x, y, z, frame) - 0.875f) >> 31) & 81)); // gray-green
 //                    sum += (tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getConfiguredNoise(x, y, z, frame) - 0.91f) >> 31) & 44)); // gray
-                    sum += (tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getConfiguredNoise(x, y, z, frame * 0.5f) - 0.8f) >> 31) & 175)); // blue
+//                    sum += (tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getConfiguredNoise(x, y, z, frame * 0.5f) - 0.8f) >> 31) & 175)); // blue
 //                    sum += (tempVoxels[x][y][z] = (byte) ((~(Float.floatToRawIntBits(noise.getConfiguredNoise(x, y, z, frame) - 0.92f) >> 31) & 68))); // orange
 //                    sum += (tempVoxels[x][y][z] = (byte) ((~(Float.floatToRawIntBits(noise.getConfiguredNoise(x, y, z, frame) - 0.25f) >> 31) & 68))); // orange fbm
 //                    sum += (tempVoxels[x][y][z] = (byte) ((~(Float.floatToRawIntBits(noise.getConfiguredNoise(x, y, z, frame) - 0.91f) >> 31) & (int)(12 + 2f * noise2.getConfiguredNoise(x, y, z, TrigTools.sin_(frame * 0x1p-6f), TrigTools.cos_(frame * 0x1p-6f)))))); // jungle greenery
 //                    sum += (tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getConfiguredNoise(x, y, z, frame) - 0.91f) >> 31) & (x + y + z + frame & 63))); // rainbow
+//                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getConfiguredNoise(x, y, z, frame * 0.5f) - 0.8f) >> 31) & 175); // blue
+                    tempVoxels[x][y][z] = (byte) ((~(Float.floatToRawIntBits(noise.getConfiguredNoise(x, y, z, frame * 0.5f) - 0.8f) >> 31) & 68)); // orange
                 }
             }
         }
-        System.out.println(sum);
+//        System.out.println(sum);
+        System.out.println();
         Tools3D.simpleScale(tempVoxels, midVoxels);
 //        Tools3D.simpleScale(midVoxels, voxels);
         Tools3D.soakInPlace(midVoxels);
@@ -151,179 +154,4 @@ public class NoiseRenderer extends ApplicationAdapter {
             renderer.saturation(0f);
         }
     }
-    public static class CubeHash extends IPointHash.LongImpl implements FlawedPointHash {
-        private int size = 6;
-        private long mask = (1L << size) - 1L;
-        public CubeHash() {
-        }
-
-        public CubeHash(long state) {
-            super(state);
-        }
-
-        public CubeHash(long state, int size) {
-            super(state);
-            setSize(size);
-        }
-
-        public long getState() {
-            return state;
-        }
-
-        public int getSize() {
-            return 1 << size;
-        }
-
-        public void setSize(int size) {
-            this.size = 32 - Integer.numberOfLeadingZeros(Math.max(1, size));
-            mask = (1L << this.size) - 1L;
-        }
-
-        public long hashLongs(long x, long y, long s) {
-            x &= mask;
-            y &= mask;
-            x *= x * 0xC13FA9A902A6328FL;
-            y *= y * 0x91E10DA5C79E7B1DL;
-            x &= mask;
-            y &= mask;
-            long t;
-            if (x < y) {
-                t = x;
-                x = y;
-                y = t;
-            }
-            x = (x + 0x9E3779B97F4A7C15L ^ x) * (s + y);
-            y = (y + 0x9E3779B97F4A7C15L ^ y) * (x + s);
-            s = (s + 0x9E3779B97F4A7C15L ^ s) * (y + x);
-            return s;
-        }
-
-        public long hashLongs(long x, long y, long z, long s) {
-            x &= mask;
-            y &= mask;
-            z &= mask;
-            x *= x * 0xD1B54A32D192ED03L;
-            y *= y * 0xABC98388FB8FAC03L;
-            z *= z * 0x8CB92BA72F3D8DD7L;
-            x &= mask;
-            y &= mask;
-            z &= mask;
-            long t;
-            if (x < y) {
-                t = x;
-                x = y;
-                y = t;
-            }
-            if(x < z){
-                t = x;
-                x = z;
-                z = t;
-            }
-            if(y < z){
-                t = y;
-                y = z;
-                z = t;
-            }
-            x = (x + 0x9E3779B97F4A7C15L ^ x) * (s + z);
-            y = (y + 0x9E3779B97F4A7C15L ^ y) * (x + s);
-            z = (z + 0x9E3779B97F4A7C15L ^ z) * (y + x);
-            s = (s + 0x9E3779B97F4A7C15L ^ s) * (z + y);
-            return s;
-        }
-
-        public long hashLongs(long x, long y, long z, long w, long s) {
-            x &= mask;
-            y &= mask;
-            z &= mask;
-            w &= mask;
-            x *= x * 0xDB4F0B9175AE2165L;
-            y *= y * 0xBBE0563303A4615FL;
-            z *= z * 0xA0F2EC75A1FE1575L;
-            w *= w * 0x89E182857D9ED689L;
-            x &= mask;
-            y &= mask;
-            z &= mask;
-            w &= mask;
-            long t;
-            if (x < y) {
-                t = x;
-                x = y;
-                y = t;
-            }
-            if(x < z){
-                t = x;
-                x = z;
-                z = t;
-            }
-            if(x < w){
-                t = x;
-                x = w;
-                w = t;
-            }
-            if(y < z){
-                t = y;
-                y = z;
-                z = t;
-            }
-            if(y < w){
-                t = y;
-                y = w;
-                w = t;
-            }
-            if(z < w){
-                t = z;
-                z = w;
-                w = t;
-            }
-            x = (x + 0x9E3779B97F4A7C15L ^ x) * (s + w);
-            y = (y + 0x9E3779B97F4A7C15L ^ y) * (x + s);
-            z = (z + 0x9E3779B97F4A7C15L ^ z) * (y + x);
-            w = (w + 0x9E3779B97F4A7C15L ^ w) * (z + y);
-            s = (s + 0x9E3779B97F4A7C15L ^ s) * (w + z);
-            return s;
-        }
-
-        public long hashLongs(long x, long y, long z, long w, long u, long s) {
-            return hashLongs(x, hashLongs(y, hashLongs(z, hashLongs(w, u, s), s), s), s);
-        }
-
-        public long hashLongs(long x, long y, long z, long w, long u, long v, long s) {
-            return hashLongs(x, hashLongs(y, hashLongs(z, hashLongs(w, hashLongs(u, v, s), s), s), s), s);
-        }
-
-        public long hashLongs(long x, long y, long z, long w, long u, long v, long m, long s) {
-            return hashLongs(x, hashLongs(y, hashLongs(z, hashLongs(w, hashLongs(u, hashLongs(v, m, s), s), s), s), s), s);
-        }
-
-        @Override
-        public int hashWithState(int x, int y, int state) {
-            return (int)(hashLongs(x, y, state) >>> 32);
-        }
-
-        @Override
-        public int hashWithState(int x, int y, int z, int state) {
-            return (int)(hashLongs(x, y, z, state) >>> 32);
-        }
-
-        @Override
-        public int hashWithState(int x, int y, int z, int w, int state) {
-            return (int)(hashLongs(x, y, z, w, state) >>> 32);
-        }
-
-        @Override
-        public int hashWithState(int x, int y, int z, int w, int u, int state) {
-            return (int)(hashLongs(x, y, z, w, u, state) >>> 32);
-        }
-
-        @Override
-        public int hashWithState(int x, int y, int z, int w, int u, int v, int state) {
-            return (int)(hashLongs(x, y, z, w, u, v, state) >>> 32);
-        }
-
-        @Override
-        public int hashWithState(int x, int y, int z, int w, int u, int v, int m, int state) {
-            return (int)(hashLongs(x, y, z, w, u, v, m, state) >>> 32);
-        }
-    }
-
 }
