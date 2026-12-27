@@ -28,7 +28,7 @@ public class NoiseRenderer extends ApplicationAdapter {
     private SmudgeRenderer renderer;
     private INoise noise;
 
-    private static final int SMALL_SIZE = 32, MID_SIZE = SMALL_SIZE << 1, LARGE_SIZE = SMALL_SIZE << 2;
+    private static final int SMALL_SIZE = 33, MID_SIZE = SMALL_SIZE << 1, LARGE_SIZE = SMALL_SIZE << 2;
     private byte[][][] tempVoxels = new byte[SMALL_SIZE][SMALL_SIZE][SMALL_SIZE];
     private byte[][][] midVoxels = new byte[MID_SIZE][MID_SIZE][MID_SIZE];
     private byte[][][] voxels = new byte[LARGE_SIZE][LARGE_SIZE][LARGE_SIZE];
@@ -127,7 +127,7 @@ public class NoiseRenderer extends ApplicationAdapter {
 
     public void load(int frame) {
 //        int sum = 0;
-        float half = (SMALL_SIZE - 1) * 0.5f;
+        int half = (SMALL_SIZE) / 2;
         for (int x = 0; x < tempVoxels.length; x++) {
             for (int y = 0; y < tempVoxels[0].length; y++) {
                 for (int z = 0; z < tempVoxels[0][0].length; z++) {
@@ -139,7 +139,7 @@ public class NoiseRenderer extends ApplicationAdapter {
 //                    sum += (tempVoxels[x][y][z] = (byte) ((~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame) - 0.25f) >> 31) & 68))); // orange fbm
 //                    sum += (tempVoxels[x][y][z] = (byte) ((~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame) - 0.91f) >> 31) & (int)(12 + 2f * noise2.getNoise(x, y, z, TrigTools.sin_(frame * 0x1p-6f), TrigTools.cos_(frame * 0x1p-6f)))))); // jungle greenery
 //                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - 0.8f) >> 31) & (x + y + z + frame & 63)); // rainbow
-                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - 0.8f) >> 31) & ((int)(abs(x - half) + abs(y - half) + abs(z - half)) + frame & 63)); // rainbow
+                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - 0.8f) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame & 63)); // rainbow
 //                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - 0.8f) >> 31) & 175); // blue
 //                    tempVoxels[x][y][z] = (byte) ((~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - 0.8f) >> 31) & 68)); // orange
                 }
