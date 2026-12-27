@@ -42,21 +42,22 @@ public class NoiseRenderer extends ApplicationAdapter {
     @Override
     public void create() {
         System.out.println("Setting up...");
+//        long seed = System.nanoTime();
+        long seed = Base.BASE36.readLong("000XQNC0QHB1G");
 //        noise = new Noise((int)System.nanoTime(), 0x1p-3f, Noise.CUBIC_FRACTAL, 2);
 //        noise = new Noise((int)System.nanoTime(), 0x1p-3f, Noise.CUBIC_FRACTAL, 2);
 //        noise = new Noise(Base.BASE36.readInt("VOXEL2"), 0x1p-2f, Noise.CUBIC_FRACTAL, 2);
 //        noise2 = new FastNoise(-4321, 0x1p-4f, FastNoise.PERLIN_FRACTAL, 2);
 
-        INoise n = new BasicHashNoise((int)System.nanoTime(), new FlawedPointHash.CubeHash((int)(System.nanoTime() >>> 32), 8));
-//        INoise n = new CubicNoise((int)System.nanoTime(), new FlawedPointHash.CubeHash((int)(System.nanoTime() >>> 32), 8));
+//        INoise n = new BasicHashNoise((int)System.nanoTime(), new FlawedPointHash.CubeHash((int)(System.nanoTime() >>> 32), 8));
+        INoise n = new CubicNoise((int)seed, new FlawedPointHash.CubeHash((int)(seed >>> 32), 8));
         noise = new NoiseWrapper(n, 0x1p-3f, NoiseWrapper.RIDGED_MULTI, 2);
 //        noise.setFractalType(Noise.RIDGED_MULTI);
 //        noise.setFractalType(Noise.FBM);
 //        noise.setPointHash(new FlawedPointHash.CubeHash(~noise.getSeed(), 8));
-        this.name = "Noise_"+Base.BASE36.unsigned(noise.getSeed());
+        this.name = "Noise_"+Base.BASE36.unsigned(seed);
 
         long startTime = TimeUtils.millis();
-//        Gdx.files.local("out/vox/").mkdirs();
 //        png = new PixmapIO.PNG();
 //        png8 = new PNG8();
         gif = new AnimatedGif();
@@ -66,20 +67,19 @@ public class NoiseRenderer extends ApplicationAdapter {
 //        apng = new AnimatedPNG();
         gif.setDitherAlgorithm(AppConfig.DITHER);
         gif.setDitherStrength(AppConfig.STRENGTH);
-        Gdx.files.local("out/vox").mkdirs();
         System.out.println("Loading...");
 //        System.out.println("Produced "+SMALL_SIZE+"x"+SMALL_SIZE+"x"+SMALL_SIZE+" noise.");
 
-//            VoxIO.writeVOX("out/" + s, voxels, renderer.palette, VoxIO.lastMaterials);
-//            load("out/"+s);
         Pixmap pixmap;
         Array<Pixmap> pm = new Array<>(MID_SIZE << 2);
         final float fraction = 1f / (MID_SIZE << 2);
         for (int i = 0; i < MID_SIZE << 2; i++) {
             for (int f = 0; f < 1; f++) {
                 System.out.print(i + ": ");
-                if((i & 3) == 0)
+                if((i & 3) == 0) {
                     load(i >>> 2);
+                    VoxIO.writeVOX("out/" + name + '/' + name + "_" + (i >> 2) + ".vox", voxels, renderer.palette, VoxIO.lastMaterials);
+                }
                 pixmap = renderer.drawSplats(voxels, i * fraction, f, VoxIO.lastMaterials);
                 Pixmap p = new Pixmap(pixmap.getWidth(), pixmap.getHeight(), pixmap.getFormat());
                 p.drawPixmap(pixmap, 0, 0);
