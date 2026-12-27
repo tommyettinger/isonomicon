@@ -19,6 +19,8 @@ import isonomicon.physical.VoxMaterial;
 import isonomicon.visual.Coloring;
 import isonomicon.visual.SmudgeRenderer;
 
+import static java.lang.Math.abs;
+
 public class NoiseRenderer extends ApplicationAdapter {
 //    public static final int QUALITY = 48;
     public static final int SCREEN_WIDTH = 512;//640;
@@ -45,8 +47,8 @@ public class NoiseRenderer extends ApplicationAdapter {
 //        noise = new Noise(Base.BASE36.readInt("VOXEL2"), 0x1p-2f, Noise.CUBIC_FRACTAL, 2);
 //        noise2 = new FastNoise(-4321, 0x1p-4f, FastNoise.PERLIN_FRACTAL, 2);
 
-//        INoise n = new BasicHashNoise((int)System.nanoTime(), new FlawedPointHash.CubeHash((int)(System.nanoTime() >>> 32), 8));
-        INoise n = new CubicNoise((int)System.nanoTime(), new FlawedPointHash.CubeHash((int)(System.nanoTime() >>> 32), 8));
+        INoise n = new BasicHashNoise((int)System.nanoTime(), new FlawedPointHash.CubeHash((int)(System.nanoTime() >>> 32), 8));
+//        INoise n = new CubicNoise((int)System.nanoTime(), new FlawedPointHash.CubeHash((int)(System.nanoTime() >>> 32), 8));
         noise = new NoiseWrapper(n, 0x1p-3f, NoiseWrapper.RIDGED_MULTI, 2);
 //        noise.setFractalType(Noise.RIDGED_MULTI);
 //        noise.setFractalType(Noise.FBM);
@@ -125,6 +127,7 @@ public class NoiseRenderer extends ApplicationAdapter {
 
     public void load(int frame) {
 //        int sum = 0;
+        float half = (SMALL_SIZE - 1) * 0.5f;
         for (int x = 0; x < tempVoxels.length; x++) {
             for (int y = 0; y < tempVoxels[0].length; y++) {
                 for (int z = 0; z < tempVoxels[0][0].length; z++) {
@@ -136,8 +139,9 @@ public class NoiseRenderer extends ApplicationAdapter {
 //                    sum += (tempVoxels[x][y][z] = (byte) ((~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame) - 0.25f) >> 31) & 68))); // orange fbm
 //                    sum += (tempVoxels[x][y][z] = (byte) ((~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame) - 0.91f) >> 31) & (int)(12 + 2f * noise2.getNoise(x, y, z, TrigTools.sin_(frame * 0x1p-6f), TrigTools.cos_(frame * 0x1p-6f)))))); // jungle greenery
 //                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - 0.8f) >> 31) & (x + y + z + frame & 63)); // rainbow
+                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - 0.8f) >> 31) & ((int)(abs(x - half) + abs(y - half) + abs(z - half)) + frame & 63)); // rainbow
 //                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - 0.8f) >> 31) & 175); // blue
-                    tempVoxels[x][y][z] = (byte) ((~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - 0.8f) >> 31) & 68)); // orange
+//                    tempVoxels[x][y][z] = (byte) ((~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - 0.8f) >> 31) & 68)); // orange
                 }
             }
         }
