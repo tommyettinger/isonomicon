@@ -156,10 +156,10 @@ public class PaletteDrafter extends ApplicationAdapter {
         groups.put("Food", new int[]{118, 119});
         groups.put("Drink", new int[]{139, 140, 217});
         groups.put("Water", new int[]{51, 52, 53, 56, 57, 58, 59});
-        groups.put("Cold", new int[]{60, 55, 174});
+        groups.put("Cold", new int[]{60, 55, 174, 241});
         groups.put("Earth", new int[]{18, 17, 20, 88});
         groups.put("City", new int[]{65, 63, 64, 19, 3, 5, 61, 30});
-        groups.put("Decay", new int[]{149, 148, 150, 152, 151, 106, 110, 109, 111});
+        groups.put("Decay", new int[]{149, 148, 150, 152, 151, 106, 110, 109, 111, 235});
         groups.put("Cardboard", new int[]{129, 127, 128});
         groups.put("Fabric", new int[]{134, 133, 135, 28, 26, 29, 120, 16, 182, 181, 183, 188, 187, 189});
         groups.put("Camouflage", new int[]{92, 91, 93});
@@ -171,7 +171,7 @@ public class PaletteDrafter extends ApplicationAdapter {
         groups.put("Crystal", new int[]{172, 74, 75});
         groups.put("Eerie", new int[]{8, 72, 71, 199, 215, 214, 216});
         groups.put("Fire", new int[]{132, 141, 131, 144, 31});
-        groups.put("Magic", new int[]{211, 212, 213, 219, 167, 166, 168});
+        groups.put("Magic", new int[]{211, 212, 213, 219, 167, 166, 168, 243});
         groups.put("Science", new int[]{108, 202, 203, 204, });
         groups.put("Light", new int[]{153, 162, 160, 161, 206, 205, 207});
     }

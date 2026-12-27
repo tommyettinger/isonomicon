@@ -716,7 +716,7 @@ public class Stuff {
             new Stuff("constant yellow", 232, "Damage 232"),
             new Stuff("primary weapon front", 233, "Transparency 1.0 Damage 233 Marker 1"), /*row 30; lime yellow*/
             new Stuff("primary weapon rear", 234, "Transparency 1.0 Damage 234 Marker 1"),
-            new Stuff("miasma", 235, 170, "Roughness 0.6 Reflection 0.0 Swirl 0.35 Transparency 0.3"),
+            new Stuff("miasma", 235, "Roughness 0.6 Reflection 0.0 Swirl 0.35 Transparency 0.3"),
             new Stuff("secondary weapon front", 236, "Transparency 1.0 Damage 236 Marker 1"),
             new Stuff("secondary weapon rear", 237, "Transparency 1.0 Damage 237 Marker 1"),
             new Stuff("constant green", 238, "Damage 238"),
