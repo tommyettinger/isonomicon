@@ -69,11 +69,12 @@ public class NoiseRenderer extends ApplicationAdapter {
         gif.setDitherStrength(AppConfig.STRENGTH);
         System.out.println("Loading...");
 //        System.out.println("Produced "+SMALL_SIZE+"x"+SMALL_SIZE+"x"+SMALL_SIZE+" noise.");
-
+        Gdx.files.local("out/" + name + '/').mkdirs();
         Pixmap pixmap;
-        Array<Pixmap> pm = new Array<>(MID_SIZE << 2);
-        final float fraction = 1f / (MID_SIZE << 2);
-        for (int i = 0; i < MID_SIZE << 2; i++) {
+        int frames = Integer.highestOneBit(MID_SIZE) << 2;
+        Array<Pixmap> pm = new Array<>(frames);
+        final float fraction = 1f / (frames);
+        for (int i = 0; i < frames; i++) {
             for (int f = 0; f < 1; f++) {
                 System.out.print(i + ": ");
                 if((i & 3) == 0) {
