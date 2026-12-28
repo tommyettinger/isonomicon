@@ -1027,7 +1027,7 @@ public class Stuff {
 
     static {
         for (int i = 0; i < 256; i++) {
-            STUFFS_YAM[i] = new Stuff(Yam4RGBPalette.NAMES.get(i).replace('_', ' '), i, "Metal", "Roughness 0.6 Reflection 0.4");
+            STUFFS_YAM[i] = new Stuff(Yam4RGBPalette.NAMES.get(i).replace('_', ' '), i, "Roughness 1.0 Reflection 0.0");
         }
     }
 

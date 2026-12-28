@@ -18,6 +18,7 @@ import com.badlogic.gdx.utils.TimeUtils;
 import com.github.tommyettinger.anim8.AnimatedGif;
 import com.github.tommyettinger.digital.Base;
 import com.github.tommyettinger.digital.Hasher;
+import com.github.tommyettinger.digital.TrigTools;
 import com.github.yellowstonegames.core.DescriptiveColorRgb;
 import com.github.yellowstonegames.grid.*;
 import isonomicon.app.AppConfig;
@@ -68,16 +69,16 @@ public class NoiseRendererBoxy extends ApplicationAdapter {
             palPix.drawPixel(i, 0, colors[i+1] = DescriptiveColorRgb.hsl2rgb(0f, 0f, i / 14f, 1f));
         }
         for (int i = 16; i < 80; i++) {
-            palPix.drawPixel(i - 1, 0, colors[i] = DescriptiveColorRgb.hsl2rgb((i - 16) / 64f, 1f, 0.5f, 1f));
+            palPix.drawPixel(i - 1, 0, colors[i] = DescriptiveColorRgb.hsl2rgb((i - 16) / 64f, 1f, 0.5f + TrigTools.sinTurns(i / 16f) * 0.25f, 1f));
         }
         for (int i = 80; i < 112; i++) {
-            palPix.drawPixel(i - 1, 0, colors[i] = DescriptiveColorRgb.hsl2rgb((i - 80) / 32f, 0.25f, 0.5f, 1f));
+            palPix.drawPixel(i - 1, 0, colors[i] = DescriptiveColorRgb.hsl2rgb((i - 80) / 32f, 0.25f, 0.5f + TrigTools.sinTurns(i / 16f) * 0.25f, 1f));
         }
         for (int i = 112; i < 144; i++) {
-            palPix.drawPixel(i - 1, 0, colors[i] = DescriptiveColorRgb.hsl2rgb((i - 112) / 32f, 0.5f, 0.5f, 1f));
+            palPix.drawPixel(i - 1, 0, colors[i] = DescriptiveColorRgb.hsl2rgb((i - 112) / 32f, 0.5f, 0.5f + TrigTools.sinTurns(i / 16f) * 0.25f, 1f));
         }
         for (int i = 144; i < 176; i++) {
-            palPix.drawPixel(i - 1, 0, colors[i] = DescriptiveColorRgb.hsl2rgb((i - 144) / 32f, 0.75f, 0.5f, 1f));
+            palPix.drawPixel(i - 1, 0, colors[i] = DescriptiveColorRgb.hsl2rgb((i - 144) / 32f, 0.75f, 0.5f + TrigTools.sinTurns(i / 16f) * 0.25f, 1f));
         }
         for (int i = 176; i < 208; i++) {
             palPix.drawPixel(i - 1, 0, colors[i] = DescriptiveColorRgb.hsl2rgb((i - 176) / 32f, 0.5f, 0.25f, 1f));
@@ -213,23 +214,24 @@ public class NoiseRendererBoxy extends ApplicationAdapter {
 //                    sum += (tempVoxels[x][y][z] = (byte) ((~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame) - removal) >> 31) & 68))); // orange
 //                    sum += (tempVoxels[x][y][z] = (byte) ((~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame) - 0.25f) >> 31) & 68))); // orange fbm
 //                    sum += (tempVoxels[x][y][z] = (byte) ((~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame) - 0.91f) >> 31) & (int)(12 + 2f * noise2.getNoise(x, y, z, TrigTools.sin_(frame * 0x1p-6f), TrigTools.cos_(frame * 0x1p-6f)))))); // jungle greenery
-//                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (x + y + z + frame & 63)); // rainbow
-//                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame & 63) + 192); // bright rainbow, mixed
-//                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame & 63)); // dull rainbow, mixed
-//                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame & 63) + 16); // dull rainbow, mixed but no grayscale
-//                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame) % 36 + (16 + 60 + 36 + 108)); // only brightest rainbow
-//                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame) % 60 + (16)); // only dullest rainbow
-//                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame) % 36 + (16 + 60)); // only dull rainbow
-//                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame) % 108 + (16 + 60 + 36)); // only bright rainbow
-//                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & 175); // blue
-//                    tempVoxels[x][y][z] = (byte) ((~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & 68)); // orange
+//                    midVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (x + y + z + frame & 63)); // rainbow
+//                    midVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame & 63) + 192); // bright rainbow, mixed
+//                    midVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame & 63)); // dull rainbow, mixed
+//                    midVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame & 63) + 16); // dull rainbow, mixed but no grayscale
+//                    midVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame) % 36 + (16 + 60 + 36 + 108)); // only brightest rainbow
+//                    midVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame) % 60 + (16)); // only dullest rainbow
+//                    midVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame) % 36 + (16 + 60)); // only dull rainbow
+//                    midVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame) % 108 + (16 + 60 + 36)); // only bright rainbow
+//                    midVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & 175); // blue
+//                    midVoxels[x][y][z] = (byte) ((~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & 68)); // orange
 
 // new with palPix
-//                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame & 63) + 16); // brightest rainbow, mid-light
-//                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame & 31) + 80); // dullest rainbow, mid-light
-//                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame & 31) + 112); // dull rainbow, mid-light
-                    midVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame & 31) + 144); // bright rainbow, mid-light
-//                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame & 31) + 176); // dull rainbow, dark
+//                    midVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame & 63) + 16); // brightest rainbow, changing light
+//                    midVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame & 31) + 80); // dullest rainbow, changing light
+//                    midVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame & 31) + 112); // dull rainbow, changing light
+                    midVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame & 31) + 144); // bright rainbow, changing light
+//                    midVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame & 31) + 176); // dull rainbow, dark
+//                    midVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame & 31) + 208); // dull rainbow, light
 
                 }
             }
