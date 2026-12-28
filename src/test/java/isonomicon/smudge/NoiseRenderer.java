@@ -42,8 +42,8 @@ public class NoiseRenderer extends ApplicationAdapter {
     @Override
     public void create() {
         System.out.println("Setting up...");
-//        long seed = System.nanoTime();
-        long seed = Base.BASE36.readLong("000XQNC0QHB1G");
+        long seed = System.nanoTime();
+//        long seed = Base.BASE36.readLong("000XQNC0QHB1G");
 //        noise = new Noise((int)System.nanoTime(), 0x1p-3f, Noise.CUBIC_FRACTAL, 2);
 //        noise = new Noise((int)System.nanoTime(), 0x1p-3f, Noise.CUBIC_FRACTAL, 2);
 //        noise = new Noise(Base.BASE36.readInt("VOXEL2"), 0x1p-2f, Noise.CUBIC_FRACTAL, 2);

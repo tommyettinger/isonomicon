@@ -6,6 +6,7 @@ import com.github.tommyettinger.ds.IntObjectMap;
 import com.github.yellowstonegames.core.WeightedTable;
 import com.github.yellowstonegames.grid.LongPointHash;
 import com.github.yellowstonegames.grid.Noise;
+import isonomicon.visual.Yam4RGBPalette;
 
 import java.util.BitSet;
 
@@ -1021,6 +1022,14 @@ public class Stuff {
             254, -1, /* unused 254 */
             255, 255 /* connector sentinel */
     );
+
+    public static final Stuff[] STUFFS_YAM = new Stuff[256];
+
+    static {
+        for (int i = 0; i < 256; i++) {
+            STUFFS_YAM[i] = new Stuff(Yam4RGBPalette.NAMES.get(i).replace('_', ' '), i, "Metal", "Roughness 0.6 Reflection 0.4");
+        }
+    }
 
     public static void evolve(byte[][][] model, int frame){
         evolve(STUFFS, model, frame);
