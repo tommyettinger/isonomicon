@@ -17,16 +17,14 @@ import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.TimeUtils;
 import com.github.tommyettinger.anim8.AnimatedGif;
 import com.github.tommyettinger.digital.Base;
-import com.github.yellowstonegames.grid.CubicNoise;
-import com.github.yellowstonegames.grid.FlawedPointHash;
-import com.github.yellowstonegames.grid.INoise;
-import com.github.yellowstonegames.grid.NoiseWrapper;
+import com.github.tommyettinger.digital.Hasher;
+import com.github.yellowstonegames.core.DescriptiveColorRgb;
+import com.github.yellowstonegames.grid.*;
 import isonomicon.app.AppConfig;
 import isonomicon.io.extended.VoxIOExtended;
 import isonomicon.physical.Stuff;
 import isonomicon.physical.Tools3D;
 import isonomicon.visual.BoxyRenderer;
-import isonomicon.visual.Coloring;
 import isonomicon.visual.ShaderUtils;
 
 import java.nio.ByteBuffer;
@@ -34,14 +32,13 @@ import java.nio.ByteBuffer;
 import static java.lang.Math.abs;
 
 public class NoiseRendererBoxy extends ApplicationAdapter {
-//    public static final int QUALITY = 48;
     public static final int SCREEN_WIDTH = 512;//640;
     public static final int SCREEN_HEIGHT = 512;//720;
     private BoxyRenderer renderer;
     private INoise noise;
 
-    private static final int SMALL_SIZE = 33, MID_SIZE = SMALL_SIZE << 1, LARGE_SIZE = SMALL_SIZE << 2;
-    private byte[][][] tempVoxels = new byte[SMALL_SIZE][SMALL_SIZE][SMALL_SIZE];
+    private static final int SMALL_SIZE = 32 + 1, MID_SIZE = 64 + 1, LARGE_SIZE = SMALL_SIZE << 2;
+//    private byte[][][] tempVoxels = new byte[SMALL_SIZE][SMALL_SIZE][SMALL_SIZE];
     private byte[][][] midVoxels = new byte[MID_SIZE][MID_SIZE][MID_SIZE];
     private byte[][][] voxels = new byte[LARGE_SIZE][LARGE_SIZE][LARGE_SIZE];
     private String name;
@@ -50,10 +47,11 @@ public class NoiseRendererBoxy extends ApplicationAdapter {
 //    private PNG8 png8;
 //    private AnimatedPNG apng;
 
+    private int[] colors = new int[256];
+
     public NoiseRendererBoxy(String[] args){
         Tools3D.SHADOWS = false;
         VoxIOExtended.GENERAL = true;
-        VoxIOExtended.SCALE = true;
         BoxyRenderer.outline = 2;
         BoxyRenderer.shrink = 0;
     }
@@ -61,20 +59,47 @@ public class NoiseRendererBoxy extends ApplicationAdapter {
     @Override
     public void create() {
         System.out.println("Setting up...");
-        long seed = System.nanoTime();
+        long seed = Hasher.randomize3(System.nanoTime());
         ShaderProgram indexShader = new ShaderProgram(ShaderUtils.stuffSelectVertex, ShaderUtils.stuffSelectFragment);
         if (!indexShader.isCompiled()) throw new GdxRuntimeException("Error compiling shader: " + indexShader.getLog());
         SpriteBatch batch = new SpriteBatch(256, indexShader);
-        Texture palette = new Texture(Gdx.files.local("assets/palettes/c/yam4.png"));
+        Pixmap palPix = new Pixmap(256, 1, Pixmap.Format.RGBA8888);
+        for (int i = 0; i < 15; i++) {
+            palPix.drawPixel(i, 0, colors[i+1] = DescriptiveColorRgb.hsl2rgb(0f, 0f, i / 14f, 1f));
+        }
+        for (int i = 16; i < 80; i++) {
+            palPix.drawPixel(i - 1, 0, colors[i] = DescriptiveColorRgb.hsl2rgb((i - 16) / 64f, 1f, 0.5f, 1f));
+        }
+        for (int i = 80; i < 112; i++) {
+            palPix.drawPixel(i - 1, 0, colors[i] = DescriptiveColorRgb.hsl2rgb((i - 80) / 32f, 0.25f, 0.5f, 1f));
+        }
+        for (int i = 112; i < 144; i++) {
+            palPix.drawPixel(i - 1, 0, colors[i] = DescriptiveColorRgb.hsl2rgb((i - 112) / 32f, 0.5f, 0.5f, 1f));
+        }
+        for (int i = 144; i < 176; i++) {
+            palPix.drawPixel(i - 1, 0, colors[i] = DescriptiveColorRgb.hsl2rgb((i - 144) / 32f, 0.75f, 0.5f, 1f));
+        }
+        for (int i = 176; i < 208; i++) {
+            palPix.drawPixel(i - 1, 0, colors[i] = DescriptiveColorRgb.hsl2rgb((i - 176) / 32f, 0.5f, 0.25f, 1f));
+        }
+        for (int i = 208; i < 240; i++) {
+            palPix.drawPixel(i - 1, 0, colors[i] = DescriptiveColorRgb.hsl2rgb((i - 208) / 32f, 0.5f, 0.75f, 1f));
+        }
+        for (int i = 240; i < 256; i++) {
+            palPix.drawPixel(i - 1, 0, colors[i] = DescriptiveColorRgb.hsl2rgb((i - 240) / 16f, 0.25f, 0.25f, 1f));
+        }
+        Texture palette = new Texture(palPix);
+//        Texture palette = new Texture(Gdx.files.local("assets/palettes/c/yam4.png"));
+
 //        long seed = Base.BASE36.readLong("0000000000000");
 //        noise = new Noise((int)System.nanoTime(), 0x1p-3f, Noise.CUBIC_FRACTAL, 2);
 //        noise = new Noise((int)System.nanoTime(), 0x1p-3f, Noise.CUBIC_FRACTAL, 2);
 //        noise = new Noise(Base.BASE36.readInt("VOXEL2"), 0x1p-2f, Noise.CUBIC_FRACTAL, 2);
 //        noise2 = new FastNoise(-4321, 0x1p-4f, FastNoise.PERLIN_FRACTAL, 2);
 
-//        INoise n = new BasicHashNoise((int)System.nanoTime(), new FlawedPointHash.CubeHash((int)(System.nanoTime() >>> 32), 8));
-        INoise n = new CubicNoise((int)seed, new FlawedPointHash.CubeHash((int)(seed >>> 32), 8));
-        noise = new NoiseWrapper(n, 0x1p-3f, NoiseWrapper.RIDGED_MULTI, 2);
+        INoise n = new BasicHashNoise((int)seed, new FlawedPointHash.CubeHash((int)(seed >>> 32), 8));
+//        INoise n = new CubicNoise((int)seed, new FlawedPointHash.CubeHash((int)(seed >>> 32), 8));
+        noise = new NoiseWrapper(n, 0x1p-4f, NoiseWrapper.RIDGED_MULTI, 2);
 //        noise.setFractalType(Noise.RIDGED_MULTI);
 //        noise.setFractalType(Noise.FBM);
 //        noise.setPointHash(new FlawedPointHash.CubeHash(~noise.getSeed(), 8));
@@ -95,7 +120,7 @@ public class NoiseRendererBoxy extends ApplicationAdapter {
         load(0);
         Texture t = new Texture(renderer.palettePixmap.getWidth(), renderer.palettePixmap.getHeight(), Pixmap.Format.RGBA8888);
         Pixmap pixmap;
-        int frames = Integer.highestOneBit(MID_SIZE) << 2;
+        int frames = Integer.highestOneBit(MID_SIZE) << 3;
         Array<Pixmap> pm = new Array<>(frames);
         final float fraction = 1f / (frames);
         for (int i = 0; i < frames; i++) {
@@ -103,7 +128,7 @@ public class NoiseRendererBoxy extends ApplicationAdapter {
                 System.out.print(i + ": ");
                 if((i & 3) == 0) {
                     load(i >>> 2);
-                    VoxIOExtended.writeVOX("out/boxy/noise/" + name + '/' + name + "_" + (i >> 2) + ".vox", voxels, renderer.palette);
+//                    VoxIOExtended.writeVOX("out/boxy/noise/" + name + '/' + name + "_" + (i >> 2) + ".vox", voxels, colors);
                 }
                 renderer.drawSplats(voxels, i * fraction, f);
                 t.draw(renderer.palettePixmap, 0, 0);
@@ -176,11 +201,11 @@ public class NoiseRendererBoxy extends ApplicationAdapter {
 
     public void load(int frame) {
 //        int sum = 0;
-        final float removal = 0.7f;
-        int half = (SMALL_SIZE) / 2;
-        for (int x = 0; x < tempVoxels.length; x++) {
-            for (int y = 0; y < tempVoxels[0].length; y++) {
-                for (int z = 0; z < tempVoxels[0][0].length; z++) {
+        final float removal = 0.75f;
+        int half = (MID_SIZE) >>> 1;
+        for (int x = 0; x < midVoxels.length; x++) {
+            for (int y = 0; y < midVoxels[0].length; y++) {
+                for (int z = 0; z < midVoxels[0][0].length; z++) {
 //                    sum += (tempVoxels[x][y][z] = (byte) ((Float.floatToRawIntBits(noise.getNoise(x, y, z, frame)) >> 31) & 81)); // gray-green
 //                    sum += (tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame) - 0.875f) >> 31) & 81)); // gray-green
 //                    sum += (tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame) - 0.91f) >> 31) & 44)); // gray
@@ -191,25 +216,33 @@ public class NoiseRendererBoxy extends ApplicationAdapter {
 //                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (x + y + z + frame & 63)); // rainbow
 //                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame & 63) + 192); // bright rainbow, mixed
 //                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame & 63)); // dull rainbow, mixed
-                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame & 63) + 16); // dull rainbow, mixed but no grayscale
+//                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame & 63) + 16); // dull rainbow, mixed but no grayscale
 //                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame) % 36 + (16 + 60 + 36 + 108)); // only brightest rainbow
 //                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame) % 60 + (16)); // only dullest rainbow
 //                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame) % 36 + (16 + 60)); // only dull rainbow
 //                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame) % 108 + (16 + 60 + 36)); // only bright rainbow
 //                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & 175); // blue
 //                    tempVoxels[x][y][z] = (byte) ((~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & 68)); // orange
+
+// new with palPix
+//                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame & 63) + 16); // brightest rainbow, mid-light
+//                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame & 31) + 80); // dullest rainbow, mid-light
+//                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame & 31) + 112); // dull rainbow, mid-light
+                    midVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame & 31) + 144); // bright rainbow, mid-light
+//                    tempVoxels[x][y][z] = (byte) (~(Float.floatToRawIntBits(noise.getNoise(x, y, z, frame * 0.5f) - removal) >> 31) & (((abs(x - half) + abs(y - half) + abs(z - half))) + frame & 31) + 176); // dull rainbow, dark
+
                 }
             }
         }
 //        System.out.println(sum);
         System.out.println();
-        Tools3D.simpleScale(tempVoxels, midVoxels);
+//        Tools3D.simpleScale(tempVoxels, midVoxels);
 //        Tools3D.simpleScale(midVoxels, voxels);
 //        Tools3D.soakInPlace(midVoxels);
         voxels = midVoxels;
         if(renderer == null) {
             renderer = new BoxyRenderer(voxels.length, Stuff.STUFFS_YAM);
-            renderer.palette(Coloring.YAM4);
+            renderer.palette(colors);
             renderer.saturation(0f);
         }
     }
