@@ -6,6 +6,7 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
+import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.*;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -16,6 +17,7 @@ import com.badlogic.gdx.utils.GdxRuntimeException;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.TimeUtils;
 import com.github.tommyettinger.colorful.oklab.ColorTools;
+import com.github.tommyettinger.digital.Base;
 import com.github.tommyettinger.digital.MathTools;
 import com.github.tommyettinger.ds.ObjectObjectOrderedMap;
 import isonomicon.physical.Stuff;
@@ -205,7 +207,10 @@ public class PaletteDrafter extends ApplicationAdapter {
     public void create() {
         font = new BitmapFont(Gdx.files.internal("font.fnt"));
 //        workingPalette = new Pixmap(Gdx.files.internal("palettes/c/BlueFurCyanCrystal.png"));
-        workingPalette = new Pixmap(Gdx.files.internal("palettes/c/yam4mod.png"));
+        FileHandle palHandle = Gdx.files.local("tempPalette.png");
+        if(!palHandle.exists()) palHandle = Gdx.files.internal("palettes/c/yam4mod.png");
+        workingPalette = new Pixmap(palHandle);
+//        workingPalette = new Pixmap(Gdx.files.internal("palettes/c/yam4mod.png"));
         workingOklab = new float[256];
         palettes = new Texture(workingPalette);
         preview = new Pixmap(16, 16, Pixmap.Format.RGBA8888);
@@ -219,11 +224,17 @@ public class PaletteDrafter extends ApplicationAdapter {
 //        String name = "Figure";
 //        String name = "Pandora";
         String name = "Infantry";
+        String name2 = "War_Tank";
 
         images = new Texture[32];
         for (int a = 0, i = 0; a < 4; a++) {
             for (int f = 0; f < 4; f++) {
                 images[i++] = new Texture(Gdx.files.local(outDir+name+"/"+name+"_angle"+a+"_"+f+".png"));
+            }
+        }
+        for (int a = 0, i = 16; a < 4; a++) {
+            for (int f = 0; f < 4; f++) {
+                images[i++] = new Texture(Gdx.files.local(outDir+name2+"/"+name2+"_angle"+a+"_"+f+".png"));
             }
         }
         for (int i = 1; i < 256; i++) {
@@ -260,6 +271,7 @@ public class PaletteDrafter extends ApplicationAdapter {
     public void render() {
         boolean changed = false, regroup = false, switched = false;
         int currentPreview;
+        float currentOklab;
         if(Gdx.input.isKeyJustPressed(Input.Keys.SLASH)){
             System.out.printf("rgba=%08X H=%1.4f S=%1.4f L=%1.4f\n",
                     ColorTools.toRGBA8888(ColorTools.oklabByHSL(H[stuffIndex], S[stuffIndex], L[stuffIndex], 1f)),
@@ -362,7 +374,7 @@ public class PaletteDrafter extends ApplicationAdapter {
                 palettes.draw(workingPalette, 0, 0);
             }
             int gsi = group[stuffIndex];
-            currentPreview = ColorTools.toRGBA8888(ColorTools.oklabByHSL(H[gsi], S[gsi], L[gsi], 1f));
+            currentPreview = ColorTools.toRGBA8888(currentOklab = ColorTools.oklabByHSL(H[gsi], S[gsi], L[gsi], 1f));
         }
         else {
             int gsi = group[stuffIndex];
@@ -381,8 +393,8 @@ public class PaletteDrafter extends ApplicationAdapter {
                 S[gsi] = Math.min(Math.max(S[gsi] + step, 0f), 1f);
                 changed = true;
             }
-            float edited = ColorTools.oklabByHSL(H[gsi], S[gsi], L[gsi], 1f);
-            currentPreview = ColorTools.toRGBA8888(workingOklab[gsi] = edited);
+            currentOklab = ColorTools.oklabByHSL(H[gsi], S[gsi], L[gsi], 1f);
+            currentPreview = ColorTools.toRGBA8888(workingOklab[gsi] = currentOklab);
             if (changed) {
                 workingPalette.drawPixel(gsi - 1 & 255, 0, currentPreview);
                 palettes.draw(workingPalette, 0, 0);
@@ -397,7 +409,7 @@ public class PaletteDrafter extends ApplicationAdapter {
         batch.getShader().setUniformi("u_texPalette", 1);
         Gdx.gl.glActiveTexture(GL20.GL_TEXTURE0);
         batch.setColor(0f, 0.5f, 0.5f, 1f);
-        Texture img = images[(int) (TimeUtils.timeSinceMillis(startTime) >>> 8) & 15];
+        Texture img = images[(int) (TimeUtils.timeSinceMillis(startTime) >>> 8) & 31];
         batch.draw(img, 0, 0, img.getWidth(), img.getHeight());
         batch.end();
 
@@ -411,6 +423,11 @@ public class PaletteDrafter extends ApplicationAdapter {
         batch.setPackedColor(Color.WHITE_FLOAT_BITS);
         font.draw(batch, groups.keyAt(groupIndex), Gdx.graphics.getWidth() * 3 / 8, Gdx.graphics.getHeight() * 15 / 16, Gdx.graphics.getWidth() / 2, Align.left, false);
         font.draw(batch, STUFFS[group[stuffIndex]].name, 0, Gdx.graphics.getHeight() * 14 / 16, Gdx.graphics.getWidth(), Align.center, false);
+        font.draw(batch, "RGBA: 0x" + Base.BASE16.unsigned(currentPreview)
+                + " Hue: " + ColorTools.oklabHue(currentOklab)
+                + " Sat: " + ColorTools.oklabSaturation(currentOklab)
+                + " Lit: " + ColorTools.oklabLightness(currentOklab)
+                , 0, Gdx.graphics.getHeight() * 13 / 16, Gdx.graphics.getWidth(), Align.center, false);
         batch.draw(previewTexture, Gdx.graphics.getWidth() / 2 - 8, Gdx.graphics.getHeight() / 2 + 16);
         batch.end();
     }
