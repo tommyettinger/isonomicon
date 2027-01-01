@@ -133,47 +133,73 @@ public class PaletteDrafter extends ApplicationAdapter {
 
     private final ObjectObjectOrderedMap<String, int[]> groups = new ObjectObjectOrderedMap<>(256);
     {
-        int[] all = new int[215];
+        int[] all = new int[217];
 
-        for (int i = 3, idx = 0; i < 220; i++) {
+        int idx = 0;
+        for (int i = 3; i < 220; i++) {
             // we're removing "constant color" materials here.
             if(i == 9 || i == 15) continue;
             all[idx++] = i;
         }
+        all[idx++] = 235;
+        all[idx++] = 243;
 
         groups.put("All", all);
         groups.put("Skin", new int[]{123, 121, 122, 124, 125, 126, 114});
-        groups.put("Fluff", new int[]{83, 82, 84, 77, 76, 78});
+        groups.put("Fluff", new int[]{83, 82, 84});
+        groups.put("Marked Fluff", new int[]{77, 76, 78});
         groups.put("Eye", new int[]{4, 25, 11, 113});
         groups.put("Body", new int[]{90, 112, 89});
-        groups.put("Scales", new int[]{164, 163, 165, 179, 178, 180});
-        groups.put("Carapace", new int[]{146, 145, 147, 176, 175, 177});
-        groups.put("Mollusk", new int[]{104, 103, 105, 86, 85, 87});
+        groups.put("Dull Scales", new int[]{164, 163, 165});
+        groups.put("Glossy Scales", new int[]{179, 178, 180});
+        groups.put("Dull Carapace", new int[]{146, 145, 147});
+        groups.put("Shiny Carapace", new int[]{176, 175, 177});
+        groups.put("Mollusk", new int[]{104, 103, 105});
+        groups.put("Shell", new int[]{86, 85, 87});
         groups.put("Wood", new int[]{21, 22, 23, 24});
         groups.put("Leaves", new int[]{96, 95, 94});
         groups.put("Fruit", new int[]{158, 157, 159});
         groups.put("Flower", new int[]{209, 208, 210});
-        groups.put("Food", new int[]{118, 119});
+        groups.put("Meat", new int[]{118, 119});
         groups.put("Drink", new int[]{139, 140, 217});
         groups.put("Water", new int[]{51, 52, 53, 56, 57, 58, 59});
         groups.put("Cold", new int[]{60, 55, 174, 241});
         groups.put("Earth", new int[]{18, 17, 20, 88});
-        groups.put("City", new int[]{65, 63, 64, 19, 3, 5, 61, 30});
-        groups.put("Decay", new int[]{149, 148, 150, 152, 151, 106, 110, 109, 111, 235});
+        groups.put("Concrete", new int[]{65, 63, 64});
+        groups.put("City", new int[]{19, 3, 5, 61, 30});
+        groups.put("Dried Plant", new int[]{149, 148, 150});
+        groups.put("Fungus", new int[]{152, 151, 106});
+        groups.put("Rot", new int[]{110, 109, 111});
         groups.put("Cardboard", new int[]{129, 127, 128});
-        groups.put("Fabric", new int[]{134, 133, 135, 28, 26, 29, 120, 16, 182, 181, 183, 188, 187, 189});
+        groups.put("Raw Fabric", new int[]{134, 133, 135});
+        groups.put("Fabric", new int[]{28, 26, 29, 120, 16});
+        groups.put("Durable Fabric", new int[]{182, 181, 183});
+        groups.put("Dyed Fabric", new int[]{188, 187, 189});
         groups.put("Camouflage", new int[]{92, 91, 93});
-        groups.put("Marks", new int[]{80, 79, 81, 191, 190, 192});
-        groups.put("Metal", new int[]{7, 10, 13, 14, 27, 70, 142, 143, 170, 194, 193, 195, 98, 97, 99, 101, 100, 102});
-        groups.put("Stone", new int[]{32, 33, 34, 35, 62, 73, });
-        groups.put("Plastic", new int[]{185, 184, 186, 137, 136, 138, 201});
-        groups.put("Glass", new int[]{171, 169, 54, 6, 12});
+        groups.put("Scuff Marks", new int[]{80, 79, 81});
+        groups.put("Ink", new int[]{191, 190, 192});
+        groups.put("Metal", new int[]{7, 10, 13, 14, 27, 70, 142, 143, 170});
+        groups.put("Contrast Metal", new int[]{194, 193, 195});
+        groups.put("Shiny Metal", new int[]{98, 97, 99});
+        groups.put("Painted Metal", new int[]{101, 100, 102});
+        groups.put("Stone", new int[]{32, 33, 34, 35, 62, });
+        groups.put("Glossy Plastic", new int[]{185, 184, 186});
+        groups.put("Soft Plastic", new int[]{137, 136, 138, 201});
+        groups.put("Glass", new int[]{171, 169, 54, 6, 12, 73, });
         groups.put("Crystal", new int[]{172, 74, 75});
-        groups.put("Eerie", new int[]{8, 72, 71, 199, 215, 214, 216});
-        groups.put("Fire", new int[]{132, 141, 131, 144, 31});
-        groups.put("Magic", new int[]{211, 212, 213, 219, 167, 166, 168, 243});
-        groups.put("Science", new int[]{108, 202, 203, 204, });
-        groups.put("Light", new int[]{153, 162, 160, 161, 206, 205, 207});
+        groups.put("Eerie", new int[]{8, 72, 71, 199});
+        groups.put("Harmful Glow", new int[]{215, 214, 216});
+        groups.put("Helpful Glow", new int[]{167, 166, 168, 243});
+        groups.put("Fire", new int[]{132, 141, 131, 144});
+        groups.put("Smoke", new int[]{31});
+        groups.put("Heat", new int[]{115, 116, 117});
+        groups.put("Magic Fire", new int[]{211, 212, 213, 219});
+        groups.put("Magic Smoke", new int[]{243});
+        groups.put("Shock", new int[]{108});
+        groups.put("Poison", new int[]{202, 203, 204, 235});
+        groups.put("Light", new int[]{153, 162, 161});
+        groups.put("Hard Light", new int[]{206, 205, 207});
+        groups.put("Dark", new int[]{160});
     }
     @Override
     public void create() {
