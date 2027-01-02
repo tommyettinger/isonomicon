@@ -28,7 +28,7 @@ public class PaletteDrafter extends ApplicationAdapter {
     /**
      * Change this if ColorGuardAssets was just run, to match the current date.
      */
-    public static final String outDir = "out/boxy/cg_c/Dec 22, 2026/shrink2_human/lab/";
+    public static final String outDir = "out/boxy/cg_c/Jan 1, 2027/shrink2_human/lab/";
 //    public static final String outDir = "out/c/special_lab/";
 
     public static final String vertex = "attribute vec4 a_position;\n" +
@@ -225,8 +225,9 @@ public class PaletteDrafter extends ApplicationAdapter {
 //        String name = "Pandora";
         String name = "Infantry";
         String name2 = "War_Tank";
-
-        images = new Texture[32];
+        String name3 = "Spy";
+        String name4 = "Cruiser";
+        images = new Texture[64];
         for (int a = 0, i = 0; a < 4; a++) {
             for (int f = 0; f < 4; f++) {
                 images[i++] = new Texture(Gdx.files.local(outDir+name+"/"+name+"_angle"+a+"_"+f+".png"));
@@ -235,6 +236,16 @@ public class PaletteDrafter extends ApplicationAdapter {
         for (int a = 0, i = 16; a < 4; a++) {
             for (int f = 0; f < 4; f++) {
                 images[i++] = new Texture(Gdx.files.local(outDir+name2+"/"+name2+"_angle"+a+"_"+f+".png"));
+            }
+        }
+        for (int a = 0, i = 32; a < 4; a++) {
+            for (int f = 0; f < 4; f++) {
+                images[i++] = new Texture(Gdx.files.local(outDir+name3+"/"+name3+"_angle"+a+"_"+f+".png"));
+            }
+        }
+        for (int a = 0, i = 48; a < 4; a++) {
+            for (int f = 0; f < 4; f++) {
+                images[i++] = new Texture(Gdx.files.local(outDir+name4+"/"+name4+"_angle"+a+"_"+f+".png"));
             }
         }
         for (int i = 1; i < 256; i++) {
@@ -409,7 +420,7 @@ public class PaletteDrafter extends ApplicationAdapter {
         batch.getShader().setUniformi("u_texPalette", 1);
         Gdx.gl.glActiveTexture(GL20.GL_TEXTURE0);
         batch.setColor(0f, 0.5f, 0.5f, 1f);
-        Texture img = images[(int) (TimeUtils.timeSinceMillis(startTime) >>> 8) & 31];
+        Texture img = images[(int) (TimeUtils.timeSinceMillis(startTime) >>> 8) & 63];
         batch.draw(img, 0, 0, img.getWidth(), img.getHeight());
         batch.end();
 
