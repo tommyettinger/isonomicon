@@ -223,29 +223,45 @@ public class PaletteDrafter extends ApplicationAdapter {
 //        String name = "Damned";
 //        String name = "Figure";
 //        String name = "Pandora";
-        String name = "Infantry";
+        String name = "Bazooka";
         String name2 = "War_Tank";
-        String name3 = "Spy";
+        String name3 = "Scout_Tank";
         String name4 = "Cruiser";
-        images = new Texture[64];
+        images = new Texture[128];
         for (int a = 0, i = 0; a < 4; a++) {
-            for (int f = 0; f < 4; f++) {
-                images[i++] = new Texture(Gdx.files.local(outDir+name+"/"+name+"_angle"+a+"_"+f+".png"));
-            }
-        }
-        for (int a = 0, i = 16; a < 4; a++) {
-            for (int f = 0; f < 4; f++) {
-                images[i++] = new Texture(Gdx.files.local(outDir+name2+"/"+name2+"_angle"+a+"_"+f+".png"));
+            for (int f = 0; f < 8; f++) {
+                FileHandle fh = Gdx.files.local(outDir+name+"/"+name+"_Secondary_angle"+a+"_"+f+".png");
+                if(fh.exists())
+                    images[i++] = new Texture(fh);
+                else
+                    images[i++] = new Texture(Gdx.files.local(outDir+name+"/"+name+"_Primary_angle"+a+"_"+f+".png"));
             }
         }
         for (int a = 0, i = 32; a < 4; a++) {
-            for (int f = 0; f < 4; f++) {
-                images[i++] = new Texture(Gdx.files.local(outDir+name3+"/"+name3+"_angle"+a+"_"+f+".png"));
+            for (int f = 0; f < 8; f++) {
+                FileHandle fh = Gdx.files.local(outDir+name2+"/"+name2+"_Secondary_angle"+a+"_"+f+".png");
+                if(fh.exists())
+                    images[i++] = new Texture(fh);
+                else
+                    images[i++] = new Texture(Gdx.files.local(outDir+name2+"/"+name2+"_Primary_angle"+a+"_"+f+".png"));
             }
         }
-        for (int a = 0, i = 48; a < 4; a++) {
-            for (int f = 0; f < 4; f++) {
-                images[i++] = new Texture(Gdx.files.local(outDir+name4+"/"+name4+"_angle"+a+"_"+f+".png"));
+        for (int a = 0, i = 64; a < 4; a++) {
+            for (int f = 0; f < 8; f++) {
+                FileHandle fh = Gdx.files.local(outDir+name3+"/"+name3+"_Secondary_angle"+a+"_"+f+".png");
+                if(fh.exists())
+                    images[i++] = new Texture(fh);
+                else
+                    images[i++] = new Texture(Gdx.files.local(outDir+name3+"/"+name3+"_Primary_angle"+a+"_"+f+".png"));
+            }
+        }
+        for (int a = 0, i = 96; a < 4; a++) {
+            for (int f = 0; f < 8; f++) {
+                FileHandle fh = Gdx.files.local(outDir+name4+"/"+name4+"_Secondary_angle"+a+"_"+f+".png");
+                if(fh.exists())
+                    images[i++] = new Texture(fh);
+                else
+                    images[i++] = new Texture(Gdx.files.local(outDir+name4+"/"+name4+"_Primary_angle"+a+"_"+f+".png"));
             }
         }
         for (int i = 1; i < 256; i++) {
@@ -420,7 +436,7 @@ public class PaletteDrafter extends ApplicationAdapter {
         batch.getShader().setUniformi("u_texPalette", 1);
         Gdx.gl.glActiveTexture(GL20.GL_TEXTURE0);
         batch.setColor(0f, 0.5f, 0.5f, 1f);
-        Texture img = images[(int) (TimeUtils.timeSinceMillis(startTime) >>> 8) & 63];
+        Texture img = images[(int) (TimeUtils.timeSinceMillis(startTime) >>> 8) & 127];
         batch.draw(img, 0, 0, img.getWidth(), img.getHeight());
         batch.end();
 
